@@ -1,0 +1,35 @@
+<book title="설문 집계 (예시)" theme="tray-white" locale="ko-KR">
+  <sheet name="집계" freeze="1,1">
+    <cols>A:180 B:80 C:80 D:90</cols>
+    <grid at="A1" sep="|">
+      문항 | 응답 | 비율 | 비고
+      만족합니다 | 42 | =ROUND(B2/$B$6,3) | 예시
+      보통입니다 | 18 | =ROUND(B3/$B$6,3) | 예시
+      불만족입니다 | 6 | =ROUND(B4/$B$6,3) | 예시
+      무응답 | 4 | =ROUND(B5/$B$6,3) | 예시
+      전체 응답 | =SUM(B2:B5) | =SUM(C2:C5) | 
+      1위 문항 | =INDEX(A2:A5,MATCH(MAX(B2:B5),B2:B5,0)) | =MAX(B2:B5) | 
+    </grid>
+    <style range="A1:D1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A6:D7" bold="true" bg="soft"/>
+    <format range="C2:C6" type="percent" decimals="1"/>
+    <cond range="B2:B5" rule="top-n" value="1" bg="ok-soft" color="ok"/>
+    <cond range="C2:C5" rule="lt" value="10" color="muted"/>
+    <validate range="B2:B5" type="integer" min="0" message="응답 수는 0 이상의 정수"/>
+    <chart type="pie" title="응답 분포" data="집계!A1:A5,집계!B1:B5" at="F2" size="480 320"/>
+    <note ref="C2">비율 = 응답 ÷ 전체 (수식)</note>
+  </sheet>
+  <sheet name="원자료" freeze="1,0">
+    <cols>A:80 B:90 C:140</cols>
+    <grid at="A1" sep="|">
+      번호 | 응답 | 시각
+      1 | 만족합니다 | 2026-12-01
+      2 | 보통입니다 | 2026-12-01
+      3 | 만족합니다 | 2026-12-02
+      4 | 불만족입니다 | 2026-12-02
+      5 | 만족합니다 | 2026-12-03
+    </grid>
+    <style range="A1:C1" bold="true" bg="accent" color="#ffffff"/>
+    <format range="C2:C6" type="date" pattern="yyyy-mm-dd"/>
+  </sheet>
+</book>

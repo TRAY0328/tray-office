@@ -1,0 +1,57 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A small, copyable snippet is worth more than a long description.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From package.json, or the installer name.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Where it happens
+      options:
+        - Slides (.tp.html)
+        - Document (.kg.html)
+        - Spreadsheet (.cs.html)
+        - Video (.cut.html)
+        - App shell / server / CLI
+        - Installer
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Windows 11 23H2, Node 22, Chrome 131
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Smallest snippet or log
+      render: html

@@ -1,0 +1,78 @@
+<doc title="AI-Assisted Document Workflow" subtitle="A sample report written as code" author="TRAY Office"
+     date="2026-12-06" lang="en" doctype="report" numbering="decimal" mode="page" theme="tray-white"
+     size="A4" margin="25 20 25 20">
+
+  <vars>
+    <v name="org">TRAY Studio</v>
+    <v name="team">Document Tools</v>
+    <v name="writer">TRAY Office</v>
+    <v name="submitted">2026. 12. 06.</v>
+  </vars>
+
+  <cover org="{{org}} · {{team}}" subtitle="A sample report written as code" author="{{writer}}" date="{{submitted}}"/>
+
+  <toc depth="3"/>
+
+  <header align="right" rule="true">{{org}} · Report</header>
+  <footer align="center" rule="true">{{team}} · {page} / {pages}</footer>
+
+  <section id="intro" break="page">
+    <h1>Introduction</h1>
+    <p>This report is a working sample of Cogle, the document format of TRAY Office. The source is plain
+      text, so an AI assistant can draft, revise and check it, while a person reads the same file as an
+      A4 page.<fn>All figures in this sample are illustrative.</fn></p>
+    <p>Every paragraph, table and heading below is written in the file itself. Export it to PDF, DOCX,
+      HWPX, Markdown or text without leaving the app.</p>
+
+    <h2>Background</h2>
+    <p>Word processors keep their content in binary packages that are hard to review and hard to
+      diff. A text format keeps the structure visible and the changes small.</p>
+
+    <h2>Scope</h2>
+    <ul>
+      <li>Period: October to December 2026</li>
+      <li>Work: document engine, export pipeline, AI bridge</li>
+      <li>Out of scope: printed distribution</li>
+    </ul>
+  </section>
+
+  <section id="findings" break="page">
+    <h1>Findings</h1>
+    <p>Drafting time fell once the same file served both the AI and the person. See
+      <xref to="tab-results"/> for the measured results and <cite ref="ref1"/> for the method.</p>
+
+    <table id="tab-results" caption="Drafting time per document type" widths="34,22,22,22">
+      <thead><tr><th>Document</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>Report</td><td>180 min</td><td>95 min</td><td>-47%</td></tr>
+        <tr><td>Proposal</td><td>240 min</td><td>120 min</td><td>-50%</td></tr>
+        <tr><td>Meeting note</td><td>40 min</td><td>18 min</td><td>-55%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What changed</h2>
+    <p>The AI edits the source, validates it, and takes a screenshot of the rendered page to check
+      layout before handing it back. Numbers are cited with <xref to="tab-results"/> instead of being
+      retyped, so they cannot drift.</p>
+
+    <callout type="tip" title="Tip">Open the code pane and the page preview side by side. Clicking text in
+      the preview edits only that paragraph.</callout>
+  </section>
+
+  <section id="next" break="page">
+    <h1>Next steps</h1>
+    <ol>
+      <li>Add real measurements for a full quarter.</li>
+      <li>Connect the sheet with <code lang="html">&lt;sheet src="budget.cs.html" range="Budget!A1:E8"/&gt;</code>.</li>
+      <li>Export to HWPX and check it in Hangul.</li>
+    </ol>
+    <p>Questions and corrections are welcome. <ins>This paragraph was added later</ins> to show tracked
+      changes, and <del>this sentence was removed</del>.</p>
+    <math>E = mc^2</math>
+    <keywords>documents, AI, plain text</keywords>
+  </section>
+
+  <bibliography>
+    <ref id="ref1" sort="Tray" year="2026">TRAY. (2026). <i>Writing documents as code</i>. TRAY Studio.</ref>
+  </bibliography>
+</doc>

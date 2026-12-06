@@ -1,0 +1,17 @@
+/* TRAY Office · settings (language) */
+.i18n-gear{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--line,#d7dbe2);background:transparent;color:inherit;border-radius:9px;font-size:15px;line-height:1;cursor:pointer}
+.i18n-gear:hover{background:rgba(0,0,0,.05)}
+.i18n-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(15,18,25,.42);backdrop-filter:blur(3px)}
+.i18n-box{width:min(420px,92vw);background:#fff;color:#16181d;border-radius:16px;padding:26px 26px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.i18n-box h2{margin:0 0 18px;font-size:19px;font-weight:650}
+.i18n-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #eef0f3}
+.i18n-pick{display:flex;gap:8px}
+.i18n-opt{border:1px solid #d7dbe2;background:#fff;color:#16181d;border-radius:9px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.i18n-opt.on{border-color:#4f46e5;background:#4f46e5;color:#fff}
+.i18n-note{margin:10px 0 0;color:#6b7280;font-size:12.5px}
+.i18n-foot{display:flex;justify-content:flex-end;margin-top:18px}
+.i18n-input{width:100%;box-sizing:border-box;border:1px solid #d7dbe2;border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;margin-top:4px}
+.i18n-input:focus{outline:2px solid #4f46e5;outline-offset:1px}
+.home{position:relative}
+.home-settings{position:absolute;top:20px;right:22px;z-index:5}
+.home-settings .i18n-gear{background:#fff;border-color:#e3e6ec}

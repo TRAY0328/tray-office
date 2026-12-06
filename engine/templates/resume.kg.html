@@ -1,0 +1,64 @@
+<doc title="이력서" author="홍길동" date="2026-12-06"
+     doctype="resume" numbering="none" mode="page" theme="tray-white" size="A4" margin="20 18 20 18">
+
+  <vars>
+    <v name="이름">홍길동</v>
+    <v name="생년월일">0000. 00. 00.</v>
+    <v name="연락처">010-0000-0000</v>
+    <v name="이메일">hong@example.com</v>
+    <v name="주소">○○시 ○○구 ○○로 00</v>
+  </vars>
+
+  <header align="right" rule="true"><v name="이름"/> · 이력서</header>
+  <footer align="center" rule="true">{page} / {pages}</footer>
+
+  <section id="r1">
+    <h1>이력서</h1>
+
+    <table widths="18,32,18,32">
+      <tbody>
+        <tr><th>성명</th><td><v name="이름"/></td><th>생년월일</th><td><v name="생년월일"/></td></tr>
+        <tr><th>연락처</th><td><v name="연락처"/></td><th>이메일</th><td><v name="이메일"/></td></tr>
+        <tr><th>주소</th><td colspan="3"><v name="주소"/></td></tr>
+      </tbody>
+    </table>
+
+    <h2>학력</h2>
+    <table widths="24,34,22,20">
+      <thead><tr><th>기간</th><th>학교</th><th>전공</th><th>졸업 구분</th></tr></thead>
+      <tbody>
+        <tr><td>2023. 03. ~ 현재</td><td>○○중학교</td><td>—</td><td>재학</td></tr>
+        <tr><td>0000. 00. ~ 0000. 00.</td><td>○○초등학교</td><td>—</td><td>졸업</td></tr>
+      </tbody>
+    </table>
+
+    <h2>경험·활동</h2>
+    <table widths="24,40,36">
+      <thead><tr><th>기간</th><th>활동</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>2026. 00. ~ 00.</td><td>○○ 프로젝트</td><td>맡은 역할과 성과를 한 줄로</td></tr>
+        <tr><td>2026. 00. ~ 00.</td><td>○○ 공모전</td><td>결과와 배운 점</td></tr>
+      </tbody>
+    </table>
+
+    <h2>자격·수상</h2>
+    <ul>
+      <li>2026. 00. ○○ 자격증 ○급</li>
+      <li>2026. 00. ○○ 공모전 ○○상</li>
+    </ul>
+
+    <h2>자기소개서</h2>
+    <p><b>1. 지원 동기</b> <span class="small">(공백 포함 <field type="text" width="14"/>자 / 500자)</span></p>
+    <p>지원하는 이유와 어떤 점이 잘 맞는지 구체적으로 적습니다.</p>
+
+    <p><b>2. 성장 과정</b> <span class="small">(공백 포함 <field type="text" width="14"/>자 / 500자)</span></p>
+    <p>경험과 그 경험이 남긴 것을 적습니다.</p>
+
+    <p><b>3. 포부</b> <span class="small">(공백 포함 <field type="text" width="14"/>자 / 300자)</span></p>
+    <p>앞으로의 목표를 적습니다.</p>
+
+    <spacer h="8"/>
+    <p class="center">위의 내용은 사실과 틀림없습니다.</p>
+    <p class="center"><v name="이름"/> <field type="sign" label="서명"/></p>
+  </section>
+</doc>

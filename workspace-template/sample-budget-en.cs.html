@@ -1,0 +1,25 @@
+<book title="Q4 Budget" theme="tray-white" locale="en-US" currency="USD">
+  <sheet name="Budget" freeze="1,1" zoom="100">
+    <cols>A:170 B:110 C:110 D:110 E:120 F:90</cols>
+    <grid at="A1" sep="|">
+      Item | Planned | Actual | Variance | Share | Status
+      Salaries | 48000 | 47200 | =C2-B2 | =C2/$C$7 | =IF(D2<0,"Under","Over")
+      Software | 9600 | 10450 | =C3-B3 | =C3/$C$7 | =IF(D3<0,"Under","Over")
+      Hardware | 7200 | 6800 | =C4-B4 | =C4/$C$7 | =IF(D4<0,"Under","Over")
+      Travel | 3400 | 4150 | =C5-B5 | =C5/$C$7 | =IF(D5<0,"Under","Over")
+      Training | 2200 | 1600 | =C6-B6 | =C6/$C$7 | =IF(D6<0,"Under","Over")
+      Total | =SUM(B2:B6) | =SUM(C2:C6) | =C7-B7 | =C7/$C$7 | 
+      Budget cap | 70000 | | | =IF(C7>B8,"Over cap","Within cap") | 
+    </grid>
+    <style range="A1:F1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A7:F7" bold="true" bg="soft"/>
+    <format range="B2:E7" type="currency" decimals="0"/>
+    <format range="E2:E6" type="percent" decimals="1"/>
+    <cond range="D2:D6" rule="lt" value="0" bg="danger-soft" color="danger"/>
+    <chart type="bar" title="Planned vs actual by item" data="Budget!A1:C6" at="H2" size="480 300"/>
+    <note ref="E2">Share of total actual spend</note>
+  </sheet>
+  <names>
+    <name id="cap" ref="Budget!$B$8">70000</name>
+  </names>
+</book>

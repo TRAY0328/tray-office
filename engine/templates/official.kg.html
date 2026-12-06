@@ -1,0 +1,44 @@
+<doc title="공문서 제목" author="홍길동" date="2026-12-06"
+     doctype="official" numbering="korean" mode="page" theme="tray-white" size="A4" margin="20 20 20 20">
+
+  <vars>
+    <v name="기관명">○○○청</v>
+    <v name="부서">△△과</v>
+    <v name="수신">○○○청장</v>
+    <v name="발신명의">○○○청장</v>
+    <v name="담당">홍길동 주무관</v>
+    <v name="연락처">000-0000-0000</v>
+    <v name="시행일">2026. 12. 06.</v>
+  </vars>
+
+  <header align="left" rule="true"><v name="기관명"/> · <v name="부서"/></header>
+  <footer align="center" rule="true">{page} / {pages}</footer>
+
+  <section id="doc1">
+    <p class="official-head"><b><v name="기관명"/></b></p>
+    <table border="false" widths="20,80">
+      <tbody>
+        <tr><td><b>수신</b></td><td><v name="수신"/></td></tr>
+        <tr><td><b>발신</b></td><td><v name="기관명"/> <v name="발신명의"/></td></tr>
+        <tr><td><b>제목</b></td><td><b>○○ 업무 협조 요청</b></td></tr>
+        <tr><td><b>일자</b></td><td><v name="시행일"/></td></tr>
+      </tbody>
+    </table>
+    <hr/>
+
+    <p>1. 관련: <v name="기관명"/>－○○○○ (2026. ○. ○.)</p>
+    <p>2. 귀 기관의 무궁한 발전을 기원합니다.</p>
+    <p>3. 아래와 같이 협조를 요청하니 검토하여 주시기 바랍니다.</p>
+    <p indent="6">가. 사업명: ○○ 사업</p>
+    <p indent="6">나. 기간: 2026. ○. ○. ~ 2026. ○. ○.</p>
+    <p indent="6">다. 요청 사항</p>
+    <p indent="12">1) 담당자 지정 및 연락처 회신</p>
+    <p indent="12">2) 관련 자료 제출 (2026. ○. ○.까지)</p>
+    <p>4. 붙임: 1. 사업 계획서 1부. 2. 서식 1부. 끝.</p>
+
+    <spacer h="10"/>
+    <p class="official-sign"><v name="발신명의"/></p>
+    <hr/>
+    <p class="small">담당: <v name="담당"/> · 전화: <v name="연락처"/> · 이 문서는 전자문서로 발송되었습니다.</p>
+  </section>
+</doc>

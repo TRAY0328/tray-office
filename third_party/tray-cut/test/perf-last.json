@@ -1,0 +1,56 @@
+{
+  "env": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+    "cores": 2,
+    "os": "Linux 6.12.118-guest-1.2",
+    "node": "v22.20.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "runs": [
+    {
+      "label": "분석(probe+무음+음량+장면+프레임+시트)",
+      "ms": 855,
+      "input": "12s 640x360 30fps"
+    },
+    {
+      "label": "분석 재실행(캐시 적중)",
+      "ms": 1
+    },
+    {
+      "label": "프록시(8.5s, 전환+줌+제목+BGM덕킹)",
+      "ms": 1523,
+      "input": "8.5s 타임라인 → 640x360 draft"
+    },
+    {
+      "label": "최종 1080p(8.5s)",
+      "ms": 6402,
+      "input": "8.5s 타임라인 → 1920x1080 30fps medium preset"
+    },
+    {
+      "label": "loudnorm 전후(LUFS)",
+      "before": -28,
+      "after": -14,
+      "truePeakAfter": -12.3
+    },
+    {
+      "label": "덕킹 배경음 레벨(dB)",
+      "voiceNoDuck": -38.6,
+      "voiceDuck": -50.9,
+      "gapNoDuck": -38.7,
+      "gapDuck": -38.7
+    },
+    {
+      "label": "color 전후 YAVG",
+      "before": 122.887,
+      "after": 134.968
+    },
+    {
+      "label": "cut auto",
+      "hadLoudnessIssueBefore": true,
+      "status": "ok",
+      "fixes": [
+        "음량 정규화(loudnorm -14 LUFS) 추가"
+      ]
+    }
+  ]
+}

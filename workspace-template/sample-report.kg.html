@@ -1,0 +1,116 @@
+<doc title="2026년 2분기 사업 보고서" subtitle="제품 개발과 운영 개선 성과" author="천예준"
+     date="2026-12-06" doctype="report" numbering="korean" mode="page" theme="tray-white"
+     font="body" size="A4" margin="25 20 25 20">
+
+  <vars>
+    <v name="기관명">트레이고</v>
+    <v name="부서명">제품개발팀</v>
+    <v name="작성자">천예준</v>
+    <v name="연락처">tray@example.com</v>
+  </vars>
+
+  <cover org="{{기관명}} {{부서명}}" subtitle="제품 개발과 운영 개선 성과"
+         author="{{작성자}}" date="2026. 12. 06."/>
+
+  <toc depth="3"/>
+
+  <header align="right" rule="true">2026년 2분기 사업 보고서 · {{기관명}}</header>
+  <footer align="center" rule="true">{{부서명}} · {page} / {pages}</footer>
+
+  <section id="ch1" break="page">
+    <h1>보고 개요</h1>
+    <p>이 보고서는 {{기관명}} {{부서명}}이 2026년 2분기에 수행한 제품 개발과 운영 개선의 성과를 정리한 것입니다.
+      보고 기간은 2026년 4월 1일부터 6월 30일까지이며, 모든 수치는 내부 운영 지표를 기준으로 작성했습니다.<fn>지표 정의와 산출식은 부록 A에 정리했습니다.</fn></p>
+    <p>2분기의 가장 큰 변화는 문서 작성 도구인 <b>코글</b>의 도입입니다. 기존에는 발표 자료만 코드로 만들 수 있었지만,
+      이제는 보고서·공문·논문·이력서까지 같은 방식으로 작성하고 PDF·한글(hwpx)·워드(docx)로 내보낼 수 있습니다.</p>
+
+    <h2>핵심 요약</h2>
+    <ul>
+      <li>문서 작성 시간이 평균 <mark>38%</mark> 줄었습니다.</li>
+      <li>서식 오류로 인한 재작업이 12건에서 3건으로 감소했습니다.</li>
+      <li>내보내기 형식이 6종(PDF·HTML·docx·hwpx·md·txt)으로 늘었습니다.</li>
+    </ul>
+
+    <h2>성과 지표</h2>
+    <table id="tab1" caption="2분기 주요 지표 요약" widths="30,22,24,24">
+      <thead>
+        <tr><th>지표</th><th>1분기</th><th>2분기</th><th>변화</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>문서 1건 작성 시간</td><td>82분</td><td>51분</td><td align="right">-38%</td></tr>
+        <tr><td>서식 재작업 건수</td><td>12건</td><td>3건</td><td align="right">-75%</td></tr>
+        <tr><td>내보내기 형식</td><td>2종</td><td>6종</td><td align="right">+4종</td></tr>
+        <tr><td>자동 검사 항목</td><td>14개</td><td>31개</td><td align="right">+17개</td></tr>
+      </tbody>
+    </table>
+    <p><xref to="tab1"/>에서 보듯이 모든 지표가 개선되었습니다. 특히 서식 재작업 감소는 검증 자동화의 효과가 컸습니다.</p>
+  </section>
+
+  <section id="ch2" break="page">
+    <h1>주요 작업</h1>
+
+    <h2>문서 엔진</h2>
+    <p>문서는 순수 텍스트(<code>.kg.html</code>)로 작성됩니다. AI는 코드만 쓰고, 엔진이 A4 쪽 나눔·목차·각주·번호를 처리합니다.
+      사람은 미리보기에서 글자를 직접 고칠 수 있고, 그 수정은 코드의 해당 부분에만 반영됩니다.</p>
+
+    <figure id="fig1" caption="분기별 문서 처리량">
+      <img src="images/sample-figure.png" alt="분기별 문서 처리량 막대 그래프" w="150"/>
+    </figure>
+    <p>2분기부터 처리량이 뚜렷하게 늘어난 것을 <xref to="fig1"/>에서 확인할 수 있습니다.</p>
+
+    <h3>차트와 다이어그램</h3>
+    <p>수치 자료는 표로만 두지 않고 차트로 함께 보여 줍니다. 아래 차트는 코드 네 줄로 만들어집니다.</p>
+    <chart id="chart1" type="bar" title="월별 처리 문서 수" labels="4월,5월,6월" values="128,164,211" unit="건" caption="월별 처리 문서 수"/>
+
+    <p>작업 흐름은 다음과 같습니다.</p>
+    <diagram id="flow1" type="flow" flow="기획 -> 작성 -> 검증 -> 내보내기; 검증 -> 수정" caption="문서 작성 흐름"/>
+
+    <h2>검증 자동화</h2>
+    <p>검증기는 태그·속성 오타, 끊어진 참조, 없는 그림 파일, 제목 단계 건너뜀을 줄 번호와 함께 알려 줍니다.<fn>검증 규칙 31개 중 9개는 한국 문서 규칙(번호 체계·붙임·발신 명의)에 대한 것입니다.</fn></p>
+    <callout type="tip" title="AI에게 맡길 때">
+      AI는 <code>doc validate</code> → <code>doc check</code> → <code>doc shot</code> 순서로 스스로 점검할 수 있습니다.
+      사람은 마지막 스크린샷만 확인하면 됩니다.
+    </callout>
+
+    <h2>수식과 코드</h2>
+    <p>논문에 필요한 수식은 TeX 부분집합으로 씁니다. 예를 들어 표본 평균은 다음과 같습니다.</p>
+    <math id="eq1">\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i</math>
+    <p>코드 블록은 줄 단위로 쪽이 넘어가며, 강조할 줄을 지정할 수 있습니다.</p>
+    <code lang="python" title="report.py" lines="2-3">def summarize(rows):
+    total = sum(r["value"] for r in rows)
+    return total / max(1, len(rows))</code>
+  </section>
+
+  <section id="ch3" break="page">
+    <h1>개선 과제</h1>
+    <h2>남은 문제</h2>
+    <ol>
+      <li>구형 <code>.hwp</code> 바이너리는 만들지 않습니다. 필요하면 한글에서 hwpx나 PDF로 저장합니다.</li>
+      <li>코셀(<code>sheet</code>) 연동은 자리만 예약되어 있습니다.</li>
+      <li>한글 프로그램에서 hwpx를 여는 것은 사용자 PC에서 확인해야 합니다.</li>
+    </ol>
+
+    <h2>다음 분기 계획</h2>
+    <table id="tab2" caption="3분기 계획" widths="18,52,30">
+      <thead><tr><th>순서</th><th>과제</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>코셀 연동으로 표를 시트 데이터에 연결</td><td>7월</td></tr>
+        <tr><td>2</td><td>구간별 가로 방향(landscape) 조판</td><td>8월</td></tr>
+        <tr><td>3</td><td>각주 번호 체계 선택(쪽별/문서 전체)</td><td>9월</td></tr>
+      </tbody>
+    </table>
+
+    <h2>결론</h2>
+    <p>2분기에는 문서 작성의 기본기를 완성했습니다. 3분기에는 표와 시트의 연결, 인쇄 조판의 세밀한 제어를 통해
+      실제 업무 문서를 그대로 대체할 수 있도록 만들 계획입니다.<cite ref="tray2026"/></p>
+  </section>
+
+  <bibliography title="참고문헌">
+    <ref id="tray2026" sort="트레이고" year="2026">트레이고. (2026). 『코글 문서 엔진 설계 노트』. 내부 자료.</ref>
+    <ref id="kim2024" sort="김철수" year="2024">김철수. (2024). 『한국형 문서 자동화』. 출판사.</ref>
+  </bibliography>
+
+  <appendix title="부록 A. 지표 정의">
+    <p>문서 1건 작성 시간은 기획 시작부터 최종 내보내기까지의 경과 시간을 말합니다. 측정은 작성자 3인의 평균값입니다.</p>
+  </appendix>
+</doc>

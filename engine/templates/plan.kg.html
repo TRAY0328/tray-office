@@ -1,0 +1,64 @@
+<doc title="사업 계획서" subtitle="2027년 ○○ 사업" author="홍길동" date="2026-12-06"
+     doctype="plan" numbering="korean" mode="page" theme="tray-white" size="A4" margin="22 20 22 20">
+
+  <vars>
+    <v name="사업명">○○ 사업</v>
+    <v name="기관명">○○기관</v>
+    <v name="기간">2027. 01. ~ 2027. 12.</v>
+    <v name="예산">1,200만원</v>
+  </vars>
+
+  <cover org="{{기관명}}" subtitle="2027년 ○○ 사업" author="홍길동" date="2026. 12. 06."/>
+  <toc depth="2"/>
+  <header align="right" rule="true">{{사업명}} 계획서</header>
+  <footer align="center" rule="true">{page} / {pages}</footer>
+
+  <section id="p1" break="page">
+    <h1>사업 개요</h1>
+    <table widths="22,78">
+      <tbody>
+        <tr><th>사업명</th><td><v name="사업명"/></td></tr>
+        <tr><th>추진 기관</th><td><v name="기관명"/></td></tr>
+        <tr><th>사업 기간</th><td><v name="기간"/></td></tr>
+        <tr><th>총 예산</th><td><v name="예산"/></td></tr>
+        <tr><th>목적</th><td>한 문장으로 사업의 목적을 적습니다.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>추진 배경</h2>
+    <p>왜 이 사업이 필요한지 근거와 함께 적습니다.</p>
+
+    <h2>목표</h2>
+    <ul>
+      <li>정량 목표: 이용자 000명, 만족도 00점</li>
+      <li>정성 목표: ○○ 환경 조성</li>
+    </ul>
+  </section>
+
+  <section id="p2">
+    <h1>추진 일정</h1>
+    <diagram id="timeline1" type="timeline" caption="추진 일정">
+      <event date="1월" title="준비">요구 분석과 계획 확정</event>
+      <event date="3월" title="개발">핵심 기능 구현</event>
+      <event date="7월" title="시범 운영">사용자 피드백 반영</event>
+      <event date="11월" title="성과 보고">결과 정리와 확산</event>
+    </diagram>
+
+    <h1>예산</h1>
+    <table id="budget" caption="세부 예산" widths="30,20,20,30">
+      <thead><tr><th>항목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td>인건비</td><td>1식</td><td>600만원</td><td align="right">600만원</td></tr>
+        <tr><td>장비비</td><td>2대</td><td>150만원</td><td align="right">300만원</td></tr>
+        <tr><td>운영비</td><td>—</td><td>—</td><td align="right">300만원</td></tr>
+      </tbody>
+    </table>
+    <p><xref to="budget"/>의 합계는 <v name="예산"/>입니다.</p>
+
+    <h1>기대 효과</h1>
+    <chart type="bar" title="기대 효과(지표별)" labels="시간 절감,오류 감소,만족도" values="38,75,90" unit="%" caption="기대 효과"/>
+    <callout type="tip" title="확산 방안">
+      결과물은 공개 저장소에 공개하고, 사용 안내서를 함께 배포합니다.
+    </callout>
+  </section>
+</doc>

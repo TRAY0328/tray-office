@@ -1,0 +1,18 @@
+<cut title="{{title}}" size="1920x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <!-- 강의: 슬라이드 이미지(또는 HTML)를 장면으로 깔고 나레이션을 얹습니다.
+       슬라이드는 이미지(png)로 내보내 raw/ 에 넣고 <scene src="raw/slide1.png" .../> 로 지정하세요. -->
+  <analyze media="{{main}}" asr="ko" model="small" frames="off"/>
+  <timeline>
+    <track id="V1" type="video">
+      <clip src="{{main}}" auto="silence:0.8"/>
+    </track>
+    <track id="V2" type="overlay">
+      <!-- <scene src="raw/slide1.png" at="0" dur="30"/> -->
+      <title at="1" dur="4" style="title" anim="fade">{{title}}</title>
+    </track>
+    <captions from="{{main}}" style="clean-white" max-chars="24"/>
+  </timeline>
+  <fx target="V1"><denoise audio="true"/><loudnorm target="-16 LUFS" peak="-1.5"/></fx>
+  <output id="main" file="out/{{name}}.mp4" preset="{{preset}}"/>
+</cut>

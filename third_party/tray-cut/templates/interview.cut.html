@@ -1,0 +1,16 @@
+<cut title="{{title}}" size="1920x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <!-- 인터뷰: 화자 분리는 구현되어 있지 않습니다. 발언자 표시는 하단 자막(title)으로 구간마다 직접 넣습니다. -->
+  <analyze media="{{main}}" asr="ko" model="small" frames="scene"/>
+  <timeline>
+    <track id="V1" type="video">
+      <clip src="{{main}}" auto="silence:1.0 filler:ko"/>
+    </track>
+    <track id="V2" type="overlay">
+      <title at="1" dur="3" style="lower-third" anim="up">진행자</title>
+    </track>
+    <captions from="{{main}}" style="youtube-bold" max-chars="20"/>
+  </timeline>
+  <fx target="V1"><denoise audio="true"/><compress threshold="-20dB" ratio="3"/><loudnorm target="-14 LUFS" peak="-1.5"/></fx>
+  <output id="main" file="out/{{name}}.mp4" preset="{{preset}}"/>
+</cut>

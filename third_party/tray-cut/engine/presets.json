@@ -1,0 +1,22 @@
+{
+  "_comment": "출력 프리셋. codec 은 engine/codecs.js 의 키. 수치는 일반 권장값이며 규격은 바뀔 수 있으므로 업로드 전 최신 안내를 확인해야 합니다(확인 필요). 이 파일을 수정하면 렌더에 즉시 반영됩니다.",
+  "youtube-1080p": { "codec": "h264", "width": 1920, "height": 1080, "fps": 30, "x264preset": "medium", "crf": 20, "videoBitrate": "10M", "maxrate": "12M", "bufsize": "20M", "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 2 },
+  "youtube-1080p60": { "codec": "h264", "width": 1920, "height": 1080, "fps": 60, "x264preset": "medium", "crf": 20, "videoBitrate": "12M", "maxrate": "16M", "bufsize": "24M", "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 2 },
+  "youtube-4k": { "codec": "h264", "width": 3840, "height": 2160, "fps": 30, "x264preset": "medium", "crf": 21, "videoBitrate": "35M", "maxrate": "45M", "bufsize": "70M", "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 2 },
+  "shorts-9x16": { "codec": "h264", "width": 1080, "height": 1920, "fps": 30, "x264preset": "medium", "crf": 20, "videoBitrate": "8M", "maxrate": "10M", "bufsize": "16M", "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": 60, "keyintSeconds": 2 },
+  "tiktok-9x16": { "codec": "h264", "width": 1080, "height": 1920, "fps": 30, "x264preset": "medium", "crf": 21, "videoBitrate": "6M", "maxrate": "8M", "bufsize": "12M", "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": 180, "keyintSeconds": 2 },
+  "lecture-1080p": { "codec": "h264", "width": 1920, "height": 1080, "fps": 30, "x264preset": "medium", "crf": 22, "videoBitrate": "6M", "maxrate": "8M", "bufsize": "12M", "audioBitrate": "160k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 2 },
+  "archive-1080p": { "codec": "h264", "width": 1920, "height": 1080, "fps": 30, "x264preset": "slow", "crf": 16, "audioBitrate": "256k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 1 },
+  "archive-prores": { "codec": "prores", "width": 1920, "height": 1080, "fps": 30, "profile": "422", "audioBitrate": "256k", "audioRate": 48000, "maxSeconds": null },
+  "archive-ffv1": { "codec": "ffv1", "width": 1920, "height": 1080, "fps": 30, "profile": 3, "audioRate": 48000, "maxSeconds": null },
+  "web-vp9-1080p": { "codec": "vp9", "width": 1920, "height": 1080, "fps": 30, "crf": 32, "audioBitrate": "128k", "audioRate": 48000, "maxSeconds": null },
+  "web-av1-1080p": { "codec": "av1", "width": 1920, "height": 1080, "fps": 30, "crf": 32, "audioBitrate": "128k", "audioRate": 48000, "maxSeconds": null },
+  "gif-small": { "codec": "gif", "width": 640, "height": 360, "fps": 12, "maxSeconds": 15 },
+  "webp-anim": { "codec": "webp", "width": 960, "height": 540, "fps": 15, "maxSeconds": 15 },
+  "png-seq": { "codec": "png-seq", "width": 1920, "height": 1080, "fps": 30, "maxSeconds": null },
+  "audio-mp3": { "codec": "mp3", "fps": 30, "audioBitrate": "192k", "audioRate": 48000, "maxSeconds": null },
+  "audio-wav": { "codec": "wav", "fps": 30, "audioRate": 48000, "maxSeconds": null },
+  "audio-flac": { "codec": "flac", "fps": 30, "audioRate": 48000, "maxSeconds": null },
+  "audio-opus": { "codec": "opus", "fps": 30, "audioBitrate": "128k", "audioRate": 48000, "maxSeconds": null },
+  "draft": { "codec": "h264", "width": null, "height": null, "fps": null, "maxShortSide": 360, "x264preset": "ultrafast", "crf": 30, "audioBitrate": "96k", "audioRate": 48000, "maxSeconds": null, "keyintSeconds": 2, "_comment": "프록시 미리보기: 최종 출력과 같은 컴파일 경로를 쓰고 마지막에 축소만 한다" }
+}

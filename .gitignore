@@ -1,26 +1,29 @@
 # dependencies
 node_modules/
-.pnp/
-.pnp.js
+.pnpm-store/
 
 # build output
 dist/
-out/
-build/
 release/
-*.exe
-*.blockmap
+out/
+*.asar
 
-# logs and caches
+# app runtime state
+.tray-cut/
+.tray-office/
+exports/
+workspace/
 *.log
-npm-debug.log*
-.cache/
-.eslintcache
 
-# local env and editor files
-.env
-.env.local
+# development captures and scratch files
+/screenshots/
+/test/tmp/
+.scratch/
+tmp/
+
+# editors and OS
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.swp

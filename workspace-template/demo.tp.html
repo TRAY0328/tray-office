@@ -1,0 +1,171 @@
+<deck theme="tray-white" title="TRAY Point — 코드로 만드는 발표" author="TRAY" transition="fade" footer="TRAY Point" numbers="true" progress="true" duration="10">
+
+  <!-- ① 표지 -->
+  <slide layout="title">
+    <particles type="network" count="70"/>
+    <badge anim="down">TRAY OFFICE · 1단계</badge>
+    <h1 anim="up" delay="100">TRAY Point</h1>
+    <p class="sub" anim="up" delay="250">AI가 코드로 만들고, 사람이 발표합니다</p>
+    <notes>
+      안녕하세요. 지금 보시는 이 발표 자료는 전부 코드로 만들어졌습니다.
+      키보드 ← → 로 넘기고, F로 전체화면, P로 발표자 뷰를 엽니다.
+    </notes>
+  </slide>
+
+  <!-- ② 숫자 카운트업 -->
+  <slide>
+    <h2>왜 코드로 만들까요?</h2>
+    <p class="lead" anim="up">슬라이드를 <em>코드</em>로 쓰면 AI가 읽고, 고치고, 검사할 수 있습니다.</p>
+    <spacer h="20"/>
+    <grid cols="3" gap="40" animate="stagger">
+      <box variant="glass"><stat value="4" unit="개" label="내장 테마 · 한 줄로 전환" count="true"/></box>
+      <box variant="glass"><stat value="6" unit="종" label="슬라이드 전환 효과" count="true"/></box>
+      <box variant="glass"><stat value="30" unit="개" label="내장 아이콘" count="true"/></box>
+    </grid>
+    <notes>숫자는 클릭하지 않아도 슬라이드가 나타날 때 0에서부터 올라갑니다.</notes>
+  </slide>
+
+  <!-- ③ 코드 + 클릭 단계 -->
+  <slide layout="two-col">
+    <h2>AI가 쓰는 코드는 이렇게 생겼습니다</h2>
+    <code lang="html" title="deck.tp.html" lines="3,4" anim="left">
+<slide layout="two-col">
+  <h2>핵심 지표</h2>
+  <stat value="32" unit="%" count="true"/>
+  <ul animate="steps">
+    <li>클릭할 때마다</li>
+    <li>하나씩 나타납니다</li>
+  </ul>
+</slide></code>
+    <col gap="26">
+      <callout type="tip" title="핵심" anim="right">코드 한 줄을 바꾸면 화면이 바로 바뀝니다.</callout>
+      <ul animate="steps">
+        <li>글자는 화면에서 클릭해 직접 고칠 수 있어요</li>
+        <li>고친 내용은 코드의 그 부분에만 반영됩니다</li>
+        <li>AI가 파일을 고치면 슬라이드가 실시간으로 바뀝니다</li>
+      </ul>
+    </col>
+    <notes>오른쪽 목록은 클릭(또는 →)할 때마다 하나씩 나타납니다.</notes>
+  </slide>
+
+  <!-- ④ 차트 -->
+  <slide layout="two-col">
+    <h2>차트도 코드 한 줄</h2>
+    <chart type="bar" title="월별 방문자 (예시)" labels="1월,2월,3월,4월,5월,6월" values="120,150,210,180,260,320" unit="명" h="560"/>
+    <chart type="donut" title="기능 사용 비율 (예시)" center="100%" h="560">
+      <d label="발표" v="45"/>
+      <d label="문서" v="30"/>
+      <d label="데이터" v="25"/>
+    </chart>
+    <notes>※ 이 슬라이드의 수치는 모양을 보여 주기 위한 예시 데이터입니다.</notes>
+  </slide>
+
+  <!-- ⑤ 흐름도 -->
+  <slide>
+    <h2>이렇게 동작합니다</h2>
+    <diagram type="flow" h="400">
+      <node id="ai" shape="pill" color="1">AI (Claude Code · Codex)</node>
+      <node id="cli" color="2">CLI · MCP · API</node>
+      <node id="file" shape="round" color="3">덱 코드 (.tp.html)</node>
+      <node id="view" color="5">실시간 화면</node>
+      <node id="talk" shape="pill" color="6">발표</node>
+      <edge from="ai" to="cli"/>
+      <edge from="cli" to="file" label="수정·검증"/>
+      <edge from="file" to="view" label="즉시 반영"/>
+      <edge from="view" to="talk"/>
+      <edge from="view" to="file" label="클릭 편집" dashed="true"/>
+    </diagram>
+    <p class="lead" anim="up" delay="600">AI든 사람이든, 고치는 곳은 항상 <em>같은 코드</em>입니다.</p>
+  </slide>
+
+  <!-- ⑥ 타임라인 -->
+  <slide>
+    <h2>TRAY Office 로드맵</h2>
+    <diagram type="timeline">
+      <event date="1단계" title="코드포인트">AI가 코드로 만드는 발표 자료</event>
+      <event date="2단계" title="코셀">수식이 계산되는 스프레드시트</event>
+      <event date="3단계" title="코글">서식 있는 문서 편집기</event>
+      <event date="이후" title="연동">슬라이드 안에 시트·문서 삽입</event>
+    </diagram>
+  </slide>
+
+  <!-- ⑦ 조직도 -->
+  <slide>
+    <h2>구성</h2>
+    <diagram type="org">
+      <person name="TRAY Office" role="통합 오피스">
+        <person name="코드포인트" role="발표">
+          <person name="엔진" role="렌더·전환"/>
+          <person name="발표 도구" role="노트·펜"/>
+        </person>
+        <person name="코셀" role="데이터 (예정)"/>
+        <person name="코글" role="문서 (예정)"/>
+      </person>
+    </diagram>
+  </slide>
+
+  <!-- ⑧ 수식 -->
+  <slide layout="two-col">
+    <h2>수식도 그대로</h2>
+    <box variant="outline" anim="up"><p class="small">이차방정식의 근</p><math>x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</math></box>
+    <box variant="outline" anim="up" delay="150"><p class="small">등차수열의 합</p><math>\sum_{i=1}^{n} i = \frac{n(n+1)}{2}</math></box>
+    <box variant="outline" anim="up" delay="300"><p class="small">가우스 적분</p><math>\int_0^\infty e^{-x^2}\, dx = \frac{\sqrt{\pi}}{2}</math></box>
+    <box variant="outline" anim="up" delay="450"><p class="small">아인슈타인</p><math>E = mc^2</math></box>
+  </slide>
+
+  <!-- ⑨ 인터랙티브 -->
+  <slide layout="two-col">
+    <h2>발표 중에 누르는 요소들</h2>
+    <reveal>
+      <card title="카드를 눌러 보세요" open="true">클릭하면 펼쳐지고 다시 누르면 접힙니다.</card>
+      <card title="질문 답변용으로 좋아요">미리 준비한 보충 설명을 숨겨 두었다가 필요할 때만 보여 줄 수 있습니다.</card>
+      <card title="코드는 이렇게">&lt;reveal&gt;&lt;card title="…"&gt;…&lt;/card&gt;&lt;/reveal&gt;</card>
+    </reveal>
+    <quiz question="이 슬라이드는 무엇으로 만들어졌을까요?" answer="2">
+      <opt>PowerPoint 파일(.pptx)</opt>
+      <opt>HTML을 닮은 텍스트 코드</opt>
+      <opt>그림 파일</opt>
+    </quiz>
+  </slide>
+
+  <!-- ⑩ 투표 + 탭 -->
+  <slide layout="two-col">
+    <h2>투표와 탭</h2>
+    <poll question="가장 마음에 드는 기능은?">
+      <opt>코드로 만드는 방식</opt>
+      <opt>실시간 화면 반영</opt>
+      <opt>발표자 뷰</opt>
+    </poll>
+    <tabs>
+      <tab title="전환"><ul><li>fade · slide · zoom</li><li>cube · flip · rise</li></ul></tab>
+      <tab title="발표 도구"><ul><li>L 레이저 포인터</li><li>D 펜 · E 지우개</li><li>B 화면 가리기</li></ul></tab>
+      <tab title="내보내기"><ul><li>단일 HTML 파일</li><li>PDF</li></ul></tab>
+    </tabs>
+    <notes>투표는 이 화면 안에서 클릭한 횟수를 세는 방식입니다. (청중 휴대폰 연동은 아닙니다)</notes>
+  </slide>
+
+  <!-- ⑪ 슬라이드별 테마 + 3D 카드 + 파티클 -->
+  <slide layout="center" theme="tray-dark" transition="cube">
+    <particles type="glow" count="4"/>
+    <h2 anim="up">슬라이드마다 다른 분위기</h2>
+    <row gap="40" w="1560" animate="stagger">
+      <box variant="glass" tilt="true"><icon name="rocket" size="64"/><h3>빠르게</h3><p class="small">마우스를 올려 보세요</p></box>
+      <box variant="glass" tilt="true"><icon name="lock" size="64"/><h3>안전하게</h3><p class="small">3D로 기울어집니다</p></box>
+      <box variant="glass" tilt="true"><icon name="sparkles" size="64"/><h3>아름답게</h3><p class="small">저사양에선 자동 절전</p></box>
+    </row>
+  </slide>
+
+  <!-- ⑫ 표 -->
+  <slide>
+    <h2>발표 단축키</h2>
+    <table data="키,동작|→ ↓ Space,다음 (클릭 단계 포함)|← ↑,이전|F,전체화면|P,발표자 뷰|O,슬라이드 개요|L / D,레이저 / 펜|T,테마 바꾸기" anim="up"/>
+  </slide>
+
+  <!-- ⑬ 마무리 -->
+  <slide layout="title" theme="tray-dark" transition="zoom">
+    <particles type="stars" count="150"/>
+    <h1 anim="up">감사합니다</h1>
+    <p class="sub" anim="up" delay="200">다음은 코셀 — 수식이 계산되는 시트</p>
+  </slide>
+
+</deck>

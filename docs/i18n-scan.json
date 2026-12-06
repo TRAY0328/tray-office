@@ -1,0 +1,125 @@
+{
+ "total": 0,
+ "screens": [
+  {
+   "label": "home",
+   "href": "/",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "deck editor",
+   "href": "/?deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "deck: AI panel",
+   "href": "/?deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "deck: export menu",
+   "href": "/?deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "deck: AI chat",
+   "href": "/?deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "deck: present + help",
+   "href": "/?deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "presenter view",
+   "href": "/?view=presenter&deck=welcome-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "document editor",
+   "href": "/?doc=sample-report-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "document: AI panel",
+   "href": "/?doc=sample-report-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "document: export menu",
+   "href": "/?doc=sample-report-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "document: AI chat",
+   "href": "/?doc=sample-report-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "sheet editor",
+   "href": "/?sheet=sample-budget-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "sheet: export menu",
+   "href": "/?sheet=sample-budget-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "sheet: code + add sheet",
+   "href": "/?sheet=sample-budget-en",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video editor",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video: Output",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video: Color",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video: Audio",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video: AI",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  },
+  {
+   "label": "video: new project",
+   "href": "/?cut=Autumn%20vlog",
+   "left": [],
+   "errors": []
+  }
+ ]
+}

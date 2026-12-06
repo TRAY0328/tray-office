@@ -1,0 +1,27 @@
+<book title="2학기 성적표" theme="tray-white" locale="ko-KR" currency="KRW">
+  <sheet name="성적" freeze="1,1" zoom="100">
+    <cols>A:100 B:80 C:80 D:80 E:100 F:80</cols>
+    <grid at="A1" sep="|">
+      이름 | 국어 | 수학 | 영어 | 평균 | 순위
+      김민수 | 85 | 92 | 78 | =AVERAGE(B2:D2) | =RANK(E2,$E$2:$E$4)
+      이서연 | 91 | 88 | 95 | =AVERAGE(B3:D3) | =RANK(E3,$E$2:$E$4)
+      박준호 | 64 | 72 | 58 | =AVERAGE(B4:D4) | =RANK(E4,$E$2:$E$4)
+      과목 평균 | =AVERAGE(B2:B4) | =AVERAGE(C2:C4) | =AVERAGE(D2:D4) | =AVERAGE(E2:E4) | 
+      최고점 | =MAX(B2:B4) | =MAX(C2:C4) | =MAX(D2:D4) | =MAX(E2:E4) | 
+      합격선 | 60 | 60 | 60 | =AVERAGE(B7:D7) | 
+      합격 인원 | =COUNTIF(E2:E4,">=60") | | | | 
+    </grid>
+    <style range="A1:F1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A7:F7" bold="true" bg="soft"/>
+    <format range="B2:E7" type="number" decimals="1"/>
+    <cond range="B2:D4" rule="lt" value="60" bg="danger-soft" color="danger"/>
+    <cond range="E2:E4" rule="ge" value="90" bg="ok-soft" color="ok"/>
+    <validate range="B2:D4" type="number" min="0" max="100" message="0~100 사이 점수를 입력하세요"/>
+    <chart type="bar" title="과목별 평균" data="성적!B1:D1,성적!B5:D5" at="H2" size="480 300"/>
+    <note ref="E2">반올림 없이 평균 (서식에서 소수 1자리로 표시)</note>
+    <filter range="A1:F4" by="E"/>
+  </sheet>
+  <names>
+    <name id="합격선" ref="성적!$B$7">60</name>
+  </names>
+</book>

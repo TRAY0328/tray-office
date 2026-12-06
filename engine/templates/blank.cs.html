@@ -1,0 +1,14 @@
+<book title="새 시트" theme="tray-white" locale="ko-KR" currency="KRW">
+  <sheet name="Sheet1" freeze="1,0">
+    <cols>A:120 B:100 C:100 D:100</cols>
+    <grid at="A1" sep="|">
+      항목 | 값 | 비고
+      예시1 | 10 | 삭제하고 쓰세요
+      예시2 | 20 | 삭제하고 쓰세요
+      합계 | =SUM(B2:B3) | 모든 합계는 수식으로
+      평균 | =AVERAGE(B2:B3) | 
+      개수 | =COUNT(B2:B3) | 
+    </grid>
+    <style range="A1:C1" bold="true" bg="accent" color="#ffffff" align="center"/>
+  </sheet>
+</book>

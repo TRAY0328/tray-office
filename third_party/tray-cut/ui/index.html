@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="tc-token" content="__TOKEN__">
+<meta name="theme-color" content="#0F1115">
+<title>TRAY Cut — 프로 편집기</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5v14L7 12l8-7z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5v14l8-7-8-7z"/></symbol>
+  <symbol id="i-stepb" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-8 6 8 6V6z"/></symbol>
+  <symbol id="i-stepf" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l8 6-8 6V6z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 6l-9 6 9 6V6z"/></symbol>
+  <symbol id="i-end" viewBox="0 0 24 24"><path d="M19 5v14"/><path d="M5 6l9 6-9 6V6z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3V7l-4 3H4z"/><path d="M15.5 9a4 4 0 010 6"/><path d="M18 6.5a7 7 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3V7l-4 3H4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h10l-2.5-2.5M20 13v2a3 3 0 01-3 3H7l2.5 2.5"/></symbol>
+  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+  <symbol id="i-ab" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8l-2 8h4l-2-8zM19 8l-2 8h4l-2-8z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5"/><path d="M4 10h9a6 6 0 010 12h-2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 000 12h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19 5 3z"/></symbol>
+  <symbol id="i-blade" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><path d="M9 8.5L19 17M9 15.5L19 7"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 8h4M14 8h4M6 16h4M14 16h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></symbol>
+  <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M17 10h4"/></symbol>
+  <symbol id="i-insp" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></symbol>
+  <symbol id="i-render" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.5-2"/></symbol>
+</svg>
+
+<div id="app" data-ws="edit">
+
+  <header id="topbar">
+    <div class="brand"><span class="logo">T</span><b>TRAY</b> Cut <em>v2</em></div>
+    <div class="proj">
+      <select id="project" aria-label="프로젝트"></select>
+      <button id="btn-reload" class="icon" title="새로고침"><svg class="ic"><use href="#i-refresh"/></svg></button>
+    </div>
+    <span id="status" class="pill">-</span>
+    <button id="btn-left" class="icon mobile-only" title="미디어"><svg class="ic"><use href="#i-media"/></svg></button>
+    <nav id="workspaces" role="tablist">
+      <button data-ws="edit" class="on" role="tab">편집</button>
+      <button data-ws="color" role="tab">색보정</button>
+      <button data-ws="audio" role="tab">오디오</button>
+      <button data-ws="deliver" role="tab">출력</button>
+    </nav>
+    <span class="spacer"></span>
+    <div class="undo">
+      <button id="btn-undo" class="icon" title="실행 취소 (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+      <button id="btn-redo" class="icon" title="다시 실행 (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
+    </div>
+    <span id="save-state" class="save ok">저장됨</span>
+    <button id="btn-code" class="ghost" title="소스 코드 (\)">코드</button>
+    <button id="btn-ai" class="ghost" title="AI 패널 (A)"><svg class="ic" style="display:inline-block;vertical-align:-2px;margin-right:4px"><use href="#i-spark"/></svg>AI</button>
+    <button id="btn-right" class="icon mobile-only" title="인스펙터"><svg class="ic"><use href="#i-insp"/></svg></button>
+    <button id="btn-render" class="primary" title="미리보기 렌더 (Enter)">미리보기 렌더</button>
+  </header>
+
+  <div id="jobbar" hidden>
+    <span id="job-label">작업</span>
+    <span class="bar"><i id="job-bar"></i></span>
+    <span id="job-pct">0%</span>
+    <button id="job-cancel" class="ghost small">취소</button>
+  </div>
+
+  <main id="main">
+    <aside id="left" class="panel">
+      <div class="panel-head">
+        <span>미디어</span>
+        <input id="media-search" type="search" placeholder="검색" aria-label="미디어 검색">
+      </div>
+      <div id="media-list" class="media-list"></div>
+      <div class="panel-foot">
+        <button id="btn-analyze" class="ghost small">분석</button>
+        <button id="btn-import" class="ghost small">파일 안내</button>
+      </div>
+      <div class="panel-head sub"><span>프로젝트</span></div>
+      <div id="proj-info" class="proj-info"></div>
+    </aside>
+
+    <section id="center">
+      <div id="monitor">
+        <div id="monitor-head">
+          <span class="tag">프로그램</span>
+          <span id="monitor-size" class="muted small"></span>
+          <span class="spacer"></span>
+          <span id="play-state" class="muted small">정지</span>
+        </div>
+        <div id="player" class="idle">
+          <div id="screen">
+            <video id="v" playsinline preload="metadata"></video>
+            <video id="v2" playsinline preload="metadata" muted hidden></video>
+            <button id="big-play" aria-label="재생"><span><svg class="ic"><use href="#i-play"/></svg></span></button>
+            <div id="empty-video" class="empty">
+              <b>미리보기가 아직 없어요</b>
+              <span>“미리보기 렌더”를 누르면 지금 편집이 영상으로 만들어집니다.</span>
+              <button id="btn-render-2" class="primary">미리보기 렌더</button>
+            </div>
+            <div id="spinner" hidden></div>
+            <div id="player-error" hidden></div>
+            <div id="stale" class="badge-stale" hidden>편집이 바뀜 · 미리보기 갱신 필요</div>
+          </div>
+          <div id="pctl">
+            <div id="scrub" role="slider" aria-label="재생 위치" tabindex="0">
+              <div id="scrub-track"><i id="scrub-buf"></i><i id="scrub-fill"></i><b id="scrub-knob"></b></div>
+              <div id="scrub-hover"><img id="scrub-thumb" alt=""><span id="scrub-time" class="mono">0:00</span></div>
+            </div>
+            <div id="pbar">
+              <button id="btn-home" title="처음 (Home)"><svg class="ic"><use href="#i-home"/></svg></button>
+              <button id="btn-prev" title="1프레임 뒤 (←)"><svg class="ic"><use href="#i-stepb"/></svg></button>
+              <button id="btn-play" title="재생/일시정지 (Space)"><svg class="ic"><use href="#i-play"/></svg></button>
+              <button id="btn-next" title="1프레임 앞 (→)"><svg class="ic"><use href="#i-stepf"/></svg></button>
+              <button id="btn-end" title="끝 (End)"><svg class="ic"><use href="#i-end"/></svg></button>
+              <div class="tcs"><span id="timecode" class="tc">00:00:00:00</span><span id="tc-dur" class="tc dur">/ 00:00:00:00</span></div>
+              <span class="spacer"></span>
+              <div id="vol">
+                <button id="btn-mute" title="음소거 (M)"><svg class="ic"><use href="#i-volume"/></svg></button>
+                <input id="vol-range" type="range" min="0" max="1" step="0.01" value="1" aria-label="볼륨">
+              </div>
+              <select id="rate" aria-label="재생 속도"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+              <button id="btn-loop" title="반복 재생"><svg class="ic"><use href="#i-loop"/></svg></button>
+              <button id="btn-ab" title="이전 렌더와 비교"><svg class="ic"><use href="#i-ab"/></svg></button>
+              <button id="btn-fit" title="화면에 맞춤"><svg class="ic"><use href="#i-fit"/></svg></button>
+              <button id="btn-fs" title="전체화면 (F)"><svg class="ic"><use href="#i-fs"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="timeline">
+        <div id="tl-toolbar">
+          <button id="tool-select" class="icon on" title="선택 (V)"><svg class="ic"><use href="#i-select"/></svg></button>
+          <button id="tool-blade" class="icon" title="자르기 (C)"><svg class="ic"><use href="#i-blade"/></svg></button>
+          <span class="sep"></span>
+          <button id="btn-mark-in" class="ghost small" title="인 (I)">인</button>
+          <button id="btn-mark-out" class="ghost small" title="아웃 (O)">아웃</button>
+          <button id="btn-clear-range" class="ghost small">해제</button>
+          <span class="sep"></span>
+          <button id="btn-split" class="ghost small" title="재생헤드에서 분할 (B)"><svg class="ic" style="display:inline-block;vertical-align:-3px;margin-right:4px"><use href="#i-split"/></svg>분할</button>
+          <button id="btn-del" class="ghost small" title="삭제 (Delete)"><svg class="ic" style="display:inline-block;vertical-align:-3px;margin-right:4px"><use href="#i-trash"/></svg>삭제</button>
+          <span class="spacer"></span>
+          <span id="tl-stats" class="muted small"></span>
+          <button id="btn-zoom-out" class="icon" title="축소 (-)"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <input id="zoom" type="range" min="4" max="360" value="60" aria-label="타임라인 줌">
+          <button id="btn-zoom-in" class="icon" title="확대 (+)"><svg class="ic"><use href="#i-plus"/></svg></button>
+          <button id="btn-zoom-fit" class="ghost small" title="전체 보기">전체</button>
+        </div>
+        <div id="tl-body">
+          <div id="tl-heads"></div>
+          <div id="tl-scroll">
+            <div id="tl-inner">
+              <canvas id="ruler" height="28"></canvas>
+              <div id="lanes"></div>
+              <div id="range-box" hidden></div>
+              <div id="playhead" title="재생헤드"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="right" class="panel">
+      <nav id="right-tabs">
+        <button data-rt="insp" class="on">인스펙터</button>
+        <button data-rt="ai">AI</button>
+      </nav>
+      <div id="rt-insp" class="rt on"><div id="inspector"></div></div>
+      <div id="rt-ai" class="rt">
+        <div id="chat-log" aria-live="polite"></div>
+        <div class="ai-examples" id="ai-examples">
+          <button class="chip" data-cmd="silence">무음 다 잘라줘</button>
+          <button class="chip" data-cmd="half">선택 클립 절반 속도로</button>
+          <button class="chip" data-cmd="caption">자막 유튜브 볼드로</button>
+          <button class="chip" data-cmd="loudnorm">음량 -14 LUFS 로</button>
+          <button class="chip" data-cmd="chart">이 데이터로 차트 넣어줘</button>
+        </div>
+        <form id="chat-form"><input id="chat-input" placeholder="AI에게 요청 (예: 3분 20초 구간 절반으로)" autocomplete="off"><button class="primary">보내기</button></form>
+        <div class="ai-status"><span id="ai-dot" class="pill off">AI</span><span class="muted small">채팅은 AI가 연결되면 전달됩니다</span></div>
+      </div>
+    </aside>
+
+    <section id="ws-color" class="workspace">
+      <div class="ws-left">
+        <h3>보정할 클립</h3>
+        <div id="color-clips" class="clip-list"></div>
+        <h3>스코프</h3>
+        <div class="scope-grid">
+          <div class="scope"><span>웨이브폼</span><canvas id="scope-wave" width="320" height="200"></canvas></div>
+          <div class="scope"><span>RGB 퍼레이드</span><canvas id="scope-parade" width="320" height="200"></canvas></div>
+          <div class="scope"><span>벡터스코프</span><canvas id="scope-vector" width="320" height="200"></canvas></div>
+        </div>
+      </div>
+      <div class="ws-center">
+        <div class="compare">
+          <figure><img id="grade-orig" alt="원본"><figcaption>원본</figcaption></figure>
+          <figure><img id="grade-new" alt="보정"><figcaption>보정</figcaption></figure>
+        </div>
+        <div class="hist-row"><canvas id="hist" width="900" height="120"></canvas></div>
+      </div>
+      <div class="ws-right">
+        <h3>색 보정</h3>
+        <div class="wheels">
+          <div class="wheel" data-w="lift"><canvas width="150" height="150"></canvas><label>리프트<small>밝기·색온도</small></label></div>
+          <div class="wheel" data-w="gamma"><canvas width="150" height="150"></canvas><label>감마<small>감마·채도</small></label></div>
+          <div class="wheel" data-w="gain"><canvas width="150" height="150"></canvas><label>게인<small>대비·채도</small></label></div>
+        </div>
+        <div class="sliders" id="color-sliders"></div>
+        <div class="row"><label>LUT</label><input id="lut" placeholder="raw/look.cube"><button id="btn-lut" class="ghost small">적용</button></div>
+        <div class="row"><button id="btn-grade-reset" class="ghost small">초기화</button><button id="btn-grade-preview" class="ghost small">프레임 추출</button></div>
+        <p class="muted small">스코프는 소스 프레임 픽셀에 현재 보정값을 계산해 그립니다. 최종 렌더는 ffmpeg가 처리합니다.</p>
+      </div>
+    </section>
+
+    <section id="ws-audio" class="workspace">
+      <div class="ws-left">
+        <h3>클립</h3>
+        <div id="audio-clips" class="clip-list"></div>
+      </div>
+      <div class="ws-center">
+        <div class="meter-wrap">
+          <div class="meter" id="meter"><i></i><i></i></div>
+          <div class="meter-labels"><span>0</span><span>-6</span><span>-12</span><span>-18</span><span>-24</span><span>-36</span><span>-60</span></div>
+        </div>
+        <div id="audio-video-wrap"><video id="av" playsinline muted></video><div class="empty">화면은 편집 탭에서 재생됩니다</div></div>
+        <div class="row"><button id="btn-audio-analyze" class="ghost">음량 분석</button><span id="audio-loud" class="muted small"></span></div>
+      </div>
+      <div class="ws-right">
+        <h3>음량 정규화</h3>
+        <div class="row"><label>목표 LUFS</label><input id="lufs" type="number" step="0.5" value="-14"></div>
+        <div class="row"><label>트루피크</label><input id="tp" type="number" step="0.5" value="-1.5"></div>
+        <div class="row"><button id="btn-loudnorm" class="primary small">적용</button><button id="btn-loudnorm-off" class="ghost small">해제</button></div>
+        <h3>클립 오디오</h3>
+        <div id="audio-inspector"></div>
+        <div class="row"><button id="btn-duck" class="ghost small">BGM 자동 덕킹 -12dB</button></div>
+      </div>
+    </section>
+
+    <section id="ws-deliver" class="workspace">
+      <div class="ws-left">
+        <h3>해상도·프레임 프리셋</h3>
+        <div id="format-filter" class="chips" style="margin-bottom:10px">
+          <button class="chip on" data-k="video">영상</button>
+          <button class="chip" data-k="image">이미지/GIF</button>
+          <button class="chip" data-k="audio">오디오만</button>
+          <button class="chip" data-k="all">전체</button>
+        </div>
+        <div id="presets" class="preset-list"></div>
+      </div>
+      <div class="ws-center">
+        <h3>렌더 큐</h3>
+        <div id="queue" class="queue"></div>
+        <h3>로그</h3>
+        <pre id="render-log" class="log"></pre>
+      </div>
+      <div class="ws-right">
+        <h3>형식 (코덱·컨테이너)</h3>
+        <div id="codecs" class="codec-grid"></div>
+        <p id="codec-note" class="muted small"></p>
+        <h3>품질</h3>
+        <div id="quality" class="row"></div>
+        <h3>출력 설정</h3>
+        <div id="outputs"></div>
+        <div class="row"><button id="btn-add-output" class="ghost small">출력 추가</button></div>
+        <p class="muted small">렌더는 작업폴더 안에만 씁니다. 완료 후 결과 재생·폴더 열기로 확인하세요.</p>
+        <button id="btn-reveal" class="ghost small"><svg class="ic" style="display:inline-block;vertical-align:-3px;margin-right:4px"><use href="#i-folder"/></svg>폴더 열기</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="code-drawer" hidden>
+    <div class="drawer-head">
+      <b>프로젝트 소스</b><span class="muted small">편집하면 이 파일이 바뀝니다 · 오류가 늘면 저장이 거부됩니다</span>
+      <span class="spacer"></span>
+      <span id="code-err" class="pill"></span>
+      <button id="code-close" class="icon"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <pre id="code"></pre>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="errors" class="errors" hidden></div>
+</div>
+
+<script src="/ui/util.js"></script>
+<script src="/ui/patch.js"></script>
+<script src="/ui/timeline.js"></script>
+<script src="/ui/monitor.js"></script>
+<script src="/ui/inspector.js"></script>
+<script src="/ui/color.js"></script>
+<script src="/ui/audio.js"></script>
+<script src="/ui/deliver.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>

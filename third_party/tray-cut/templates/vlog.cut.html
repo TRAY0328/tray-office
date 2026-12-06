@@ -1,0 +1,25 @@
+<cut title="{{title}}" size="1920x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <!-- 처음 한 번: tray-cut analyze {{name}} --asr ko  (받아쓰기·무음·장면·대표 프레임) -->
+  <analyze media="{{main}}" asr="ko" model="small" frames="scene"/>
+  <timeline>
+    <track id="V1" type="video">
+      <!-- 무음·군더더기를 자동으로 줄인 본편 -->
+      <clip src="{{main}}" auto="silence:0.6 filler:ko"/>
+    </track>
+    <track id="V2" type="overlay">
+      <title at="0.5" dur="3" style="lower-third" anim="up">{{title}}</title>
+    </track>
+    <track id="A1" type="audio">
+      <!-- 배경음이 있으면 아래 줄의 주석을 풀고 src 를 media id 로 바꾸세요 -->
+      <!-- <audio src="bgm" volume="0.25" duck="main:-12dB" fade-in="1" fade-out="3" loop="true"/> -->
+    </track>
+    <captions from="{{main}}" style="youtube-bold" max-chars="18"/>
+  </timeline>
+  <fx target="V1">
+    <color contrast="1.05" saturation="1.08"/>
+    <denoise audio="true"/>
+    <loudnorm target="-14 LUFS" peak="-1.5"/>
+  </fx>
+  <output id="main" file="out/{{name}}.mp4" preset="{{preset}}"/>
+</cut>

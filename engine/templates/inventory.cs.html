@@ -1,0 +1,30 @@
+<book title="재고 관리 (예시)" theme="tray-white" locale="ko-KR" currency="KRW">
+  <sheet name="재고" freeze="1,1">
+    <cols>A:130 B:80 C:80 D:80 E:90 F:110 G:110</cols>
+    <grid at="A1" sep="|">
+      품목 | 입고 | 출고 | 현재고 | 단가 | 재고 금액 | 상태
+      A4 용지 | 120 | 45 | =B2-C2 | 3500 | =D2*E2 | =IF(D2<=10,"부족","정상")
+      볼펜 | 300 | 285 | =B3-C3 | 800 | =D3*E3 | =IF(D3<=10,"부족","정상")
+      형광펜 | 80 | 62 | =B4-C4 | 1200 | =D4*E4 | =IF(D4<=10,"부족","정상")
+      포스트잇 | 60 | 57 | =B5-C5 | 900 | =D5*E5 | =IF(D5<=10,"부족","정상")
+      클립 | 40 | 12 | =B6-C6 | 300 | =D6*E6 | =IF(D6<=10,"부족","정상")
+      합계 | =SUM(B2:B6) | =SUM(C2:C6) | =SUM(D2:D6) | | =SUM(F2:F6) | 
+      부족 품목 수 | =COUNTIF(G2:G6,"부족") | | | | | 
+    </grid>
+    <grid at="A10" sep="|">
+      품목 | 입고 | 출고 | 현재고 | 단가 | 재고 금액 | 상태
+      풀 | 30 | 28 | =B11-C11 | 1000 | =D11*E11 | =IF(D11<=10,"부족","정상")
+      테이프 | 50 | 35 | =B12-C12 | 1500 | =D12*E12 | =IF(D12<=10,"부족","정상")
+      합계 | =SUM(B11:B12) | =SUM(C11:C12) | =SUM(D11:D12) | | =SUM(F11:F12) | 
+    </grid>
+    <style range="A1:G1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A10:G10" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A7:G7" bold="true" bg="soft"/>
+    <format range="E2:F12" type="currency" decimals="0"/>
+    <cond range="D2:D6" rule="le" value="10" bg="danger-soft" color="danger"/>
+    <cond range="G2:G6" rule="contains" value="부족" bg="danger-soft" color="danger"/>
+    <validate range="B2:C6" type="integer" min="0" message="0 이상의 정수"/>
+    <chart type="pie" title="품목별 재고 금액" data="재고!A1:A6,재고!F1:F6" at="I2" size="480 320"/>
+    <note ref="G2">현재고가 10 이하면 부족 — 조건부 서식으로도 표시됩니다.</note>
+  </sheet>
+</book>

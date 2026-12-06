@@ -1,0 +1,14 @@
+<cut title="{{title}}" size="1920x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <analyze media="{{main}}" asr="ko" model="small" frames="scene"/>
+  <timeline>
+    <track id="V1" type="video">
+      <!-- 하이라이트 구간: tray-cut find {{name}} --say "문장" 으로 확인 후 say/to-say 지정 -->
+      <clip src="{{main}}" auto="silence:0.5 filler:ko" fx="zoom:1.0>1.12@ease"/>
+    </track>
+    <captions from="{{main}}" style="shorts-pop" highlight="word" max-chars="10"/>
+  </timeline>
+  <fx target="V1"><loudnorm target="-14 LUFS" peak="-1.5"/></fx>
+  <!-- 60초 이내로. 가로 원본은 배경 블러(blur-bg)로 세로 변환 -->
+  <output id="shorts" file="out/{{name}}.mp4" preset="shorts-9x16" reframe="blur-bg"/>
+</cut>

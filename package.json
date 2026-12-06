@@ -1,0 +1,71 @@
+{
+  "name": "tray-office",
+  "productName": "TRAY Office",
+  "version": "0.3.0",
+  "description": "TRAY Office — AI가 코드로 만들고 사람이 보는 발표(코드포인트)·문서(코글)·시트(코셀)·영상(TRAY Cut). PDF·HTML·docx·hwpx·md·txt·xlsx 내보내기, 영상은 ffmpeg로 렌더.",
+  "main": "electron/main.js",
+  "bin": {
+    "tray-point": "bin/tray-point.js",
+    "tray-doc": "bin/tray-doc.js",
+    "tray-video": "bin/tray-video.js"
+  },
+  "scripts": {
+    "start": "node bin/tray-point.js serve --open",
+    "app": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "test": "node test/run-node.js && node test/run-browser.js",
+    "doc": "node bin/tray-point.js doc list",
+    "video": "node bin/tray-point.js video list"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "dev.tray.office",
+    "asar": false,
+    "productName": "TRAY Office",
+    "files": [
+      "bin/**",
+      "engine/**",
+      "engine/templates/**",
+      "server/**",
+      "electron/**",
+      "third_party/**",
+      "workspace-template/**",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "build/tray-point.cmd",
+        "to": "tray-point.cmd"
+      },
+      {
+        "from": "build/tray-doc.cmd",
+        "to": "tray-doc.cmd"
+      },
+      {
+        "from": "build/tray-video.cmd",
+        "to": "tray-video.cmd"
+      },
+      {
+        "from": "build/tray-office.cmd",
+        "to": "tray-office.cmd"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

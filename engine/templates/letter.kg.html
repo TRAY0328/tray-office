@@ -1,0 +1,36 @@
+<doc title="안내 말씀" author="홍길동" date="2026-12-06"
+     doctype="letter" numbering="none" mode="page" theme="tray-white" size="A4" margin="30 25 30 25" font="serif">
+
+  <vars>
+    <v name="보내는사람">홍길동</v>
+    <v name="받는사람">○○○ 님</v>
+    <v name="기관명">○○기관</v>
+    <v name="날짜">2026년 12월 6일</v>
+  </vars>
+
+  <footer align="center">{page} / {pages}</footer>
+
+  <section id="letter">
+    <p class="letter-date"><v name="날짜"/></p>
+
+    <p class="letter-to">수신: <v name="받는사람"/></p>
+    <p class="letter-subject"><b>제목: ○○ 안내 말씀</b></p>
+    <hr/>
+
+    <p><v name="받는사람"/>께</p>
+    <p>안녕하십니까. 평소 보내 주시는 관심과 협조에 감사드립니다.</p>
+    <p>이번에 ○○과 관련하여 아래와 같이 안내드리오니, 확인하여 주시기 바랍니다.</p>
+
+    <p indent="6">1. 일시: 2026년 00월 00일(○) 00시</p>
+    <p indent="6">2. 장소: ○○</p>
+    <p indent="6">3. 내용: ○○</p>
+
+    <p>궁금하신 점은 <v name="기관명"/> (<field type="text" label="연락처" width="30"/>)로 문의하여 주시기 바랍니다.</p>
+    <p>감사합니다.</p>
+
+    <spacer h="14"/>
+    <p class="letter-sign"><v name="날짜"/></p>
+    <p class="letter-sign"><v name="보내는사람"/> 드림</p>
+    <p class="letter-sign small"><v name="기관명"/></p>
+  </section>
+</doc>

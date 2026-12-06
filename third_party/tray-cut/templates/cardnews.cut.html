@@ -1,0 +1,18 @@
+<cut title="{{title}}" size="1080x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <!-- 카드뉴스 → 영상: slides.json 의 목록(이미지/제목/본문)으로 장면 시퀀스를 자동 구성합니다.
+       슬라이드마다 길이가 같게 나뉘고, 앞뒤로 부드러운 페이드가 들어갑니다. -->
+  <timeline>
+    <track id="V1" type="video">
+      <gap dur="12"/>
+    </track>
+    <track id="V2" type="overlay">
+      <slides src="raw/slides.json" at="0" dur="12"/>
+      <title at="0.3" dur="3" style="plain" anim="pop">{{title}}</title>
+    </track>
+    <track id="A1" type="audio">
+      <!-- <audio src="bgm" volume="0.3" fade-in="1" fade-out="2"/> -->
+    </track>
+  </timeline>
+  <output id="main" file="out/{{name}}.mp4" preset="{{preset}}" reframe="fit"/>
+</cut>

@@ -1,0 +1,30 @@
+<book title="12월 일정표 (예시)" theme="tray-white" locale="ko-KR">
+  <sheet name="일정" freeze="1,0">
+    <cols>A:70 B:90 C:200 D:110 E:100</cols>
+    <grid at="A1" sep="|">
+      순번 | 날짜 | 일정 | 담당 | 남은 일수
+      1 | 2026-12-08 | 기말고사 준비 회의 | 나 | =B2-TODAY()
+      2 | 2026-12-12 | 발표 자료 마감 | 팀장 | =B3-TODAY()
+      3 | 2026-12-20 | 결과 보고서 제출 | 나 | =B4-TODAY()
+      4 | 2026-12-24 | 방학식 | - | =B5-TODAY()
+      5 | 2026-12-31 | 연말 정산 | 나 | =B6-TODAY()
+      6 | 2027-01-06 | 새 학기 시작 | - | =B7-TODAY()
+    </grid>
+    <grid at="A9" sep="|">
+      요약 | 값
+      전체 일정 | =COUNTA(C2:C7)
+      다음 일정 | =MIN(E2:E7)
+      지난 일정 | =COUNTIF(E2:E7,"<0")
+      이번 주 | =COUNTIFS(B2:B7,"<="&TODAY()+7,B2:B7,">="&TODAY())
+    </grid>
+    <style range="A1:E1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A9:B9" bold="true" bg="soft"/>
+    <format range="B2:B7" type="date" pattern="yyyy-mm-dd"/>
+    <format range="E2:E7" type="number" decimals="0"/>
+    <cond range="E2:E7" rule="lt" value="0" color="muted"/>
+    <cond range="E2:E7" rule="le" value="7" bg="warn-soft" color="warn"/>
+    <validate range="B2:B7" type="date" message="날짜를 입력하세요"/>
+    <chart type="bar" title="일정까지 남은 일수" data="일정!C1:C7,일정!E1:E7" at="G2" size="520 300"/>
+    <note ref="E2">날짜가 지나면 음수가 됩니다 (지난 일정).</note>
+  </sheet>
+</book>

@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a capability or a format element
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: Describe the document or presentation you want to produce, not only the button you want.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Slides
+        - Document
+        - Spreadsheet
+        - Video
+        - AI bridge (CLI / MCP)
+        - Export
+        - Interface / language
+    validations:
+      required: true

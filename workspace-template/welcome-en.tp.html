@@ -1,0 +1,104 @@
+<deck theme="tray-white" title="TRAY Office — a document suite written as code" author="TRAY" transition="fade" footer="TRAY Office" numbers="true" progress="true" duration="10">
+
+  <!-- 1 · title -->
+  <slide layout="title">
+    <particles type="network" count="70"/>
+    <badge anim="down">TRAY OFFICE</badge>
+    <h1 anim="up" delay="100">TRAY Office</h1>
+    <p class="sub" anim="up" delay="250">Slides, documents, spreadsheets and video. Written as code, seen on screen.</p>
+    <notes>
+      Every slide in this deck is plain text code.
+      Use ← → to move, F for full screen, P for the presenter view.
+    </notes>
+  </slide>
+
+  <!-- 2 · why code -->
+  <slide>
+    <h2>Why write slides as code?</h2>
+    <p class="lead" anim="up">Plain text is something <em>AI can read, edit and check</em>. The screen is the proof.</p>
+    <spacer h="20"/>
+    <grid cols="3" gap="40" animate="stagger">
+      <box variant="glass"><stat value="4" unit="" label="built-in themes, one line to switch" count="true"/></box>
+      <box variant="glass"><stat value="6" unit="" label="slide transitions" count="true"/></box>
+      <box variant="glass"><stat value="30" unit="" label="built-in icons" count="true"/></box>
+    </grid>
+    <notes>Numbers count up as the slide appears.</notes>
+  </slide>
+
+  <!-- 3 · code + click steps -->
+  <slide layout="two-col">
+    <h2>The code AI writes looks like this</h2>
+    <code lang="html" title="deck.tp.html" lines="3,4" anim="left">
+<slide layout="two-col">
+  <h2>Key metrics</h2>
+  <stat value="32" unit="%" count="true"/>
+  <ul animate="steps">
+    <li>One click at a time</li>
+    <li>each line appears</li>
+  </ul>
+</slide></code>
+    <col gap="26">
+      <stat value="32" unit="%" count="true"/>
+      <ul animate="steps">
+        <li>One click at a time</li>
+        <li>each line appears</li>
+      </ul>
+    </col>
+    <notes>Change one line of code and the screen on the right changes immediately.</notes>
+  </slide>
+
+  <!-- 4 · chart -->
+  <slide layout="two-col">
+    <h2>A chart is one line too</h2>
+    <chart type="bar" title="Monthly visitors (example)" labels="Jan,Feb,Mar,Apr,May,Jun" values="120,180,150,240,300,380" anim="up"/>
+    <chart type="pie" title="Feature usage (example)" labels="Slides,Documents,Sheets" values="45,35,20" anim="up" delay="200"/>
+    <notes>Charts are rendered from the numbers in the code, with no external library.</notes>
+  </slide>
+
+  <!-- 5 · how it works -->
+  <slide>
+    <h2>How it works</h2>
+    <diagram type="flow" h="400">
+      <node id="ai" shape="pill" color="1">AI (Claude Code, Codex)</node>
+      <node id="cli" color="2">CLI / MCP / API</node>
+      <node id="file" shape="round" color="3">deck code (.tp.html)</node>
+      <node id="view" color="5">live screen</node>
+      <node id="talk" shape="pill" color="6">presentation</node>
+      <edge from="ai" to="cli"/>
+      <edge from="cli" to="file" label="edit, validate"/>
+      <edge from="file" to="view" label="instant"/>
+      <edge from="view" to="talk"/>
+      <edge from="view" to="file" label="click to edit" dashed="true"/>
+    </diagram>
+    <p class="lead" anim="up" delay="600">AI or a person, the place to edit is always the <em>same code</em>.</p>
+  </slide>
+
+  <!-- 6 · reveal, quiz -->
+  <slide layout="two-col">
+    <h2>Things you click during a talk</h2>
+    <reveal>
+      <card title="Press a card" open="true">Click to expand, click again to collapse.</card>
+      <card title="Handy for questions">Keep a backup explanation hidden until someone asks.</card>
+      <card title="The code"><reveal><card title="…">…</card></reveal></card>
+    </reveal>
+    <quiz question="What is this slide built from?" answer="2">
+      <opt>A PowerPoint file (.pptx)</opt>
+      <opt>Text code that looks like HTML</opt>
+      <opt>A picture</opt>
+    </quiz>
+  </slide>
+
+  <!-- 7 · shortcuts -->
+  <slide>
+    <h2>Presentation shortcuts</h2>
+    <table data="Key,Action|→ ↓ Space,Next (including click steps)|← ↑,Previous|F,Full screen|P,Presenter view|O,Slide overview|L / D,Laser / pen|T,Change theme" anim="up"/>
+  </slide>
+
+  <!-- 8 · closing -->
+  <slide layout="title" theme="tray-dark" transition="zoom">
+    <particles type="stars" count="150"/>
+    <h1 anim="up">Thank you</h1>
+    <p class="sub" anim="up" delay="200">Next: Cosel, the spreadsheet that calculates</p>
+  </slide>
+
+</deck>

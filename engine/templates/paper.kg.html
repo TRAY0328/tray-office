@@ -1,0 +1,60 @@
+<doc title="논문 제목을 적으세요" author="홍길동" date="2026-12-06"
+     doctype="paper" numbering="decimal" mode="page" theme="tray-white" size="A4" margin="30 25 30 25" font="serif">
+
+  <vars>
+    <v name="소속">○○대학교 ○○학과</v>
+    <v name="저자">홍길동</v>
+    <v name="교신">hong@example.com</v>
+  </vars>
+
+  <header align="right">{title}</header>
+  <footer align="center">{page} / {pages}</footer>
+
+  <section id="front">
+    <h1 value="">논문 제목을 적으세요</h1>
+    <p class="center"><v name="저자"/> · <v name="소속"/> · <v name="교신"/></p>
+    <hr/>
+
+    <abstract title="초록">
+      <p>이 논문은 ○○을 분석하여 △△을 밝힌다. 연구 방법, 주요 결과, 의의를 각각 한 문장으로 요약한다.
+        초록은 200~250단어를 권장하며 인용 표기<fn>초록에는 각주를 쓰지 않는 것이 일반적입니다.</fn>는 본문에 둔다.</p>
+    </abstract>
+    <keywords>문서 자동화, 쪽 나눔, 한국형 조판</keywords>
+
+    <h1>서론</h1>
+    <p>연구의 배경과 문제 의식을 서술한다. 선행 연구<cite ref="kim2024"/>와의 차별점을 밝힌다.</p>
+    <p>본 논문의 기여는 다음과 같다.</p>
+    <ol>
+      <li>첫째 기여</li>
+      <li>둘째 기여</li>
+    </ol>
+
+    <h1>연구 방법</h1>
+    <h2>자료</h2>
+    <p>분석 대상과 수집 방법을 적는다.</p>
+    <h2>절차</h2>
+    <p>실험이나 분석 절차를 순서대로 적는다.</p>
+    <math id="eq1">\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i</math>
+    <p>식 (1)은 표본 평균을 나타낸다.</p>
+
+    <table id="tab1" caption="변수 정의" widths="24,40,36">
+      <thead><tr><th>변수</th><th>정의</th><th>단위</th></tr></thead>
+      <tbody>
+        <tr><td>y</td><td>종속변수</td><td>점</td></tr>
+        <tr><td>x</td><td>설명변수</td><td>개</td></tr>
+      </tbody>
+    </table>
+
+    <h1>결과</h1>
+    <p>결과를 제시하고 <xref to="tab1"/>와 같이 정리한다.</p>
+    <chart id="fig1" type="bar" title="결과 요약" labels="A,B,C" values="12,19,27" caption="결과 비교"/>
+
+    <h1>결론</h1>
+    <p>연구의 의의와 한계를 적고 후속 연구를 제안한다.</p>
+  </section>
+
+  <bibliography title="참고문헌">
+    <ref id="kim2024" sort="김철수" year="2024">김철수. (2024). 『한국형 문서 자동화』. 출판사.</ref>
+    <ref id="lee2023" sort="이영희" year="2023">이영희. (2023). 문서 조판의 이해. 『○○학회지』, 12(3), 45-67.</ref>
+  </bibliography>
+</doc>

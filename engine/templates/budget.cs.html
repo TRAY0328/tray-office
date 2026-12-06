@@ -1,0 +1,33 @@
+<book title="2026년 가계부 (예시)" theme="tray-white" locale="ko-KR" currency="KRW">
+  <sheet name="가계부" freeze="1,1">
+    <cols>A:90 B:110 C:110 D:120 E:110</cols>
+    <grid at="A1" sep="|">
+      월 | 수입 | 지출 | 잔액 | 저축률
+      1월 | 2500000 | 1850000 | =B2-C2 | =ROUND((B2-C2)/B2*100,1)
+      2월 | 2500000 | 1720000 | =B3-C3 | =ROUND((B3-C3)/B3*100,1)
+      3월 | 2650000 | 2010000 | =B4-C4 | =ROUND((B4-C4)/B4*100,1)
+      4월 | 2500000 | 1680000 | =B5-C5 | =ROUND((B5-C5)/B5*100,1)
+      5월 | 2500000 | 1930000 | =B6-C6 | =ROUND((B6-C6)/B6*100,1)
+      6월 | 2800000 | 2100000 | =B7-C7 | =ROUND((B7-C7)/B7*100,1)
+      합계 | =SUM(B2:B7) | =SUM(C2:C7) | =SUM(D2:D7) | =AVERAGE(E2:E7)
+      월평균 | =AVERAGE(B2:B7) | =AVERAGE(C2:C7) | =AVERAGE(D2:D7) | 
+    </grid>
+    <grid at="A11" sep="|">
+      항목 | 금액 | 비고
+      식비 | 620000 | 예시
+      교통 | 180000 | 예시
+      통신 | 65000 | 예시
+      기타 | 320000 | 예시
+      지출 합계 | =SUM(B12:B15) | =IF(B16>C8,"예산 초과","예산 이내")
+    </grid>
+    <style range="A1:E1" bold="true" bg="accent" color="#ffffff" align="center"/>
+    <style range="A8:E9" bold="true" bg="soft"/>
+    <format range="B2:D9" type="currency" decimals="0"/>
+    <format range="E2:E9" type="number" decimals="1"/>
+    <cond range="D2:D7" rule="lt" value="0" bg="danger-soft" color="danger"/>
+    <cond range="E2:E7" rule="ge" value="20" bg="ok-soft" color="ok"/>
+    <validate range="B2:C7" type="number" min="0" message="0 이상 금액"/>
+    <chart type="bar" title="월별 수입·지출" data="가계부!A1:C7" at="G2" size="520 320"/>
+    <note ref="D2">잔액 = 수입 − 지출 (수식)</note>
+  </sheet>
+</book>

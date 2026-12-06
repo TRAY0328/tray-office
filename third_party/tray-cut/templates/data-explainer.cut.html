@@ -1,0 +1,15 @@
+<cut title="{{title}}" size="1920x1080" fps="30" preset="{{preset}}" lang="ko">
+{{media}}
+  <!-- 데이터 설명 영상: <chart> 가 실제 차트 PNG 로 그려져 영상에 올라갑니다.
+       type=bar|line|pie|donut|progress, data="CSV 또는 JSON"(작은따옴표로 감싸면 JSON 따옴표를 그대로 씀) 또는 src="data.csv" -->
+  <timeline>
+    <track id="V1" type="video"><gap dur="20"/></track>
+    <track id="V2" type="overlay">
+      <chart type="bar" src="raw/data.csv" title="{{title}}" at="0.5" dur="6" unit=""/>
+      <!-- <chart type="line" data='[{"label":"1월","value":12},{"label":"2월","value":18}]' title="추이" at="7" dur="6"/> -->
+      <title at="0.5" dur="4" style="lower-third" anim="up">{{title}}</title>
+    </track>
+    <track id="A1" type="audio"><!-- <audio src="narration" volume="1"/> --></track>
+  </timeline>
+  <output id="main" file="out/{{name}}.mp4" preset="{{preset}}"/>
+</cut>
