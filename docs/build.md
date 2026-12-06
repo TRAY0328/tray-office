@@ -78,11 +78,14 @@ info**, then **Run anyway**.
 
 `.github/workflows/build-win.yml` runs on `workflow_dispatch` and on tags matching `v*`:
 
-1. checkout, Node 22 with npm cache
+1. checkout, Node 22
 2. `npm install`
-3. `node test/run-node.js`
-4. `npx electron-builder --win nsis portable --publish never`
-5. upload `dist/*.exe` as the `tray-office-windows` artifact
+3. `npx electron-builder --win nsis portable --publish never`
+4. upload `dist/*.exe` as the `tray-office-windows` artifact
+
+The workflow does not run the test suites: they need a browser and, for the video
+editor, ffmpeg, which the Windows runner does not provide in the same shape as a
+developer machine. Run them locally before tagging (see above).
 
 The workflow does not publish a release. To ship:
 
