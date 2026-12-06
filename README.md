@@ -57,16 +57,18 @@ The app is the renderer. The file is the product.
 
 **Windows 10/11, no account needed**
 
-- Installer: [TRAY-Office-Setup-0.2.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.2.0/TRAY-Office-Setup-0.2.0.exe)
-- Portable: [TRAY-Office-Portable-0.2.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.2.0/TRAY-Office-Portable-0.2.0.exe)
+- Installer: [TRAY-Office-Setup-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Setup-0.3.0.exe) (82.3 MB)
+- Portable: [TRAY-Office-Portable-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Portable-0.3.0.exe) (82.1 MB)
 
 Both builds are unsigned, so SmartScreen shows a warning on first launch: **More info**,
 then **Run anyway**. The installer lets you choose the folder and creates a desktop
 shortcut; the portable file needs no installation.
 
-The published 0.2.0 build covers slides, documents and spreadsheets. The source in this
-repository is 0.3.0 and adds the video editor and the language switch; build it with the
-steps below, or take the next release.
+The 0.3.0 build covers slides, documents, spreadsheets and video, and its interface speaks
+English on non-Korean systems and Korean on Korean ones. Video preview and render need
+`ffmpeg` on `PATH`; see [docs/i18n.md](docs/i18n.md) for the language rules and the
+[release notes](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.0) for what is
+not translated yet.
 
 **From source**
 

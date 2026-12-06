@@ -46,13 +46,15 @@ DOM만 쓰고, 외부 CDN·폰트·API 호출 없이 오프라인에서 그대�
 
 **Windows 10/11, 계정 필요 없음**
 
-- 설치본: [TRAY-Office-Setup-0.2.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.2.0/TRAY-Office-Setup-0.2.0.exe)
-- 포터블: [TRAY-Office-Portable-0.2.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.2.0/TRAY-Office-Portable-0.2.0.exe)
+- 설치본: [TRAY-Office-Setup-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Setup-0.3.0.exe) (82.3 MB)
+- 포터블: [TRAY-Office-Portable-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Portable-0.3.0.exe) (82.1 MB)
 
 서명이 없어 첫 실행 때 SmartScreen 경고가 뜹니다. **추가 정보 → 실행**을 누르면 됩니다.
 
-공개된 0.2.0 빌드는 발표·문서·시트를 담고 있습니다. 이 저장소의 소스는 0.3.0이며 영상
-편집기와 언어 전환이 들어 있습니다. 아래 소스 실행으로 바로 써 보거나 다음 릴리스를 받으세요.
+0.3.0 빌드는 발표·문서·시트·영상을 담고 있고, 한국어 시스템에서는 한국어로, 그 밖에서는
+영어로 동작합니다. 영상 미리보기·렌더에는 `ffmpeg`가 `PATH`에 있어야 합니다. 언어 규칙은
+[docs/i18n.md](docs/i18n.md), 아직 번역하지 않은 부분은
+[릴리스 노트](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.0)에 정리해 두었습니다.
 
 **소스에서 실행**
 
