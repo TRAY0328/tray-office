@@ -1,0 +1,31 @@
+name: attach-release-assets
+
+# One-off helper: takes the Windows build artifact from run 47713661933
+# and attaches the two exe files to the v0.3.0 release.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the Windows build artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download 47713661933 --repo "$GITHUB_REPOSITORY" --name tray-office-windows --dir dist
+
+      - name: Rename to the release asset names
+        run: |
+          mv "dist/TRAY Office Setup 0.3.0.exe" "dist/TRAY-Office-Setup-0.3.0.exe"
+          mv "dist/TRAY Office 0.3.0.exe" "dist/TRAY-Office-Portable-0.3.0.exe"
+          ls -l dist
+
+      - name: Attach to the v0.3.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.3.0 "dist/TRAY-Office-Setup-0.3.0.exe" "dist/TRAY-Office-Portable-0.3.0.exe" --repo "$GITHUB_REPOSITORY" --clobber
