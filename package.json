@@ -33,6 +33,7 @@
       "engine/**",
       "engine/templates/**",
       "server/**",
+      "ui/**",
       "electron/**",
       "third_party/**",
       "workspace-template/**",
