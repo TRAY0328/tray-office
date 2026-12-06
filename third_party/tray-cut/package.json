@@ -4,12 +4,17 @@
   "description": "TRAY Cut - AI가 코드로 편집하는 영상 편집기 (텍스트 프로젝트 .cut.html + CLI)",
   "private": true,
   "license": "UNLICENSED",
-  "bin": { "tray-cut": "bin/tray-cut.js" },
-  "engines": { "node": ">=18" },
+  "bin": {
+    "tray-cut": "bin/tray-cut.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node test/run-node.js",
     "test:browser": "NODE_PATH=$(npm root -g) node test/run-browser.js",
-    "doctor": "node bin/tray-cut.js doctor"
+    "doctor": "node bin/tray-cut.js doctor",
+    "test:captions": "NODE_PATH=$(npm root -g) node test/run-browser-captions.js"
   },
   "dependencies": {}
 }

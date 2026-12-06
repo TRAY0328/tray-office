@@ -71,9 +71,15 @@ function makeCue(ws, maxChars) {
   return { start: ws[0].s, end: ws[ws.length - 1].e, words: ws, lines: wrapWords(ws.map(x => x.w), maxChars) };
 }
 
-/* ---------- SRT ---------- */
+/* ---------- SRT / VTT ---------- */
 function toSrt(cues) {
   return cues.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.lines.join('\n')}\n`).join('\n');
+}
+function vttTime(sec) {
+  return srtTime(sec).replace(',', '.');
+}
+function toVtt(cues) {
+  return 'WEBVTT\n\n' + cues.map((c, i) => `${i + 1}\n${vttTime(c.start)} --> ${vttTime(c.end)}\n${c.lines.join('\n')}\n`).join('\n');
 }
 function parseSrt(text) {
   const cues = [];
@@ -86,6 +92,48 @@ function parseSrt(text) {
     cues.push({ start: a, end: b, lines: ls.slice(ti + 1), words: [] });
   }
   return cues;
+}
+/** VTT 파싱(WEBVTT 헤더·큐 식별자·`align:` 같은 설정 무시) */
+function parseVtt(text) {
+  const body = String(text || '').replace(/^\uFEFF?WEBVTT[^\n]*\n/, '');
+  return parseSrt(body).map(c => ({ ...c, lines: c.lines.map(l => l.replace(/<[^>]*>/g, '')) }));
+}
+
+/**
+ * 자막 큐를 화면에 읽기 좋게 다듬는다.
+ * - 텍스트를 maxChars 폭으로 줄바꿈(maxLines 줄까지)
+ * - 한 큐가 그보다 길면 어절 경계에서 여러 큐로 나누고, 시간은 글자 수 비례로 배분
+ * 반환: [{start, end, text, lines}] (start 오름차순)
+ */
+function reflowCues(cues, { maxChars = 18, maxLines = 2 } = {}) {
+  const out = [];
+  const budget = Math.max(4, maxChars * maxLines);
+  for (const cue of cues || []) {
+    const text = String(cue.text !== undefined ? cue.text : (cue.lines || []).join(' ')).replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const start = Math.max(0, Number(cue.start) || 0);
+    const end = Math.max(start + 0.05, Number(cue.end) || start + 0.05);
+    const words = text.split(' ').filter(Boolean);
+    const parts = []; let cur = [], len = 0;
+    const flush = () => { if (cur.length) { parts.push(cur); cur = []; len = 0; } };
+    for (const w of words) {
+      const add = (cur.length ? 1 : 0) + w.length;
+      if (cur.length && len + add > budget) flush();
+      cur.push(w); len += (cur.length > 1 ? 1 : 0) + w.length;
+      if (/[.?!…。？！]$|[.!?]["'”’)]$/.test(w)) flush();
+    }
+    flush();
+    const total = parts.reduce((a, p) => a + p.join(' ').length, 0) || 1;
+    let acc = 0;
+    for (const p of parts) {
+      const t = p.join(' ');
+      const s = start + (end - start) * (acc / total);
+      acc += t.length;
+      const e = start + (end - start) * (acc / total);
+      out.push({ start: Number(s.toFixed(3)), end: Number(Math.max(s + 0.2, e).toFixed(3)), text: t, lines: wrapWords(p, maxChars) });
+    }
+  }
+  return out;
 }
 
 /* ---------- ASS ---------- */
@@ -171,4 +219,4 @@ function buildAss(opts) {
   return out.join('\n') + '\n';
 }
 
-module.exports = { escAss, assTime, srtTime, parseSrt, toSrt, wrapWords, buildCues, buildAss, CAPTION_STYLES, captionStyle };
+module.exports = { escAss, assTime, srtTime, vttTime, parseSrt, parseVtt, toSrt, toVtt, wrapWords, reflowCues, buildCues, buildAss, CAPTION_STYLES, captionStyle };

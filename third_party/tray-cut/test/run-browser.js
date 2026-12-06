@@ -7,6 +7,10 @@ const { createServer } = require('../server/http');
 const { Workspace } = require('../server/workspace');
 const { makeVideo, makeTone, makeImage } = require('../server/synth');
 const PL = require('../server/pipeline');
+const F = require('../server/ffmpeg');
+const Tx = require('../server/transcribe');
+const HAS_FF = !!(F.findBinary('ffmpeg') && F.findBinary('ffprobe'));
+const ASR_READY = HAS_FF && Tx.asrStatus(Tx.DEFAULT_MODEL).ready;
 
 const OUT = process.env.SHOTS || path.join(__dirname, '..', 'docs', 'screenshots');
 fs.mkdirSync(OUT, { recursive: true });
@@ -14,7 +18,7 @@ const W = process.env.WS || fs.mkdtempSync(path.join(process.env.TRAY_TEST_TMP |
 const ws = new Workspace(W);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rows = []; let n = 0;
-const step = async (name, fn) => { const t = Date.now(); try { await fn(); rows.push({ name, ok: true }); console.log(`  ✓ ${name} (${Date.now() - t}ms)`); } catch (e) { rows.push({ name, ok: false, error: e.message }); console.log(`  ✗ ${name}: ${e.message.split('\n')[0]}`); } };
+const step = async (name, fn) => { const t = Date.now(); try { const r = await fn(); if (r === 'skip') { rows.push({ name, skip: true }); console.log(`  - SKIP ${name}`); return; } rows.push({ name, ok: true }); console.log(`  ✓ ${name} (${Date.now() - t}ms)`); } catch (e) { rows.push({ name, ok: false, error: e.message }); console.log(`  ✗ ${name}: ${e.message.split('\n')[0]}`); } };
 
 async function prepare() {
   if (!fs.existsSync(path.join(W, 'raw', 'main.mp4'))) {
@@ -34,6 +38,17 @@ async function prepare() {
 </cut>`);
   // 분석(받아쓰기 자막) 없이도 되도록 캡션 없음. 음량 측정 파일만 있으면 충분.
   await PL.render(ws, 'e2e', { mode: 'proxy', force: true });
+  /* 받아쓰기 E2E 용: 실제 한국어 음성(고정 픽스처)을 영상에 얹은 프로젝트 */
+  if (ASR_READY) {
+    const speech = path.join(W, 'raw', 'speech.mp4');
+    if (!fs.existsSync(speech)) await F.run(F.requireBinary('ffmpeg'), ['-hide_banner', '-nostdin', '-y', '-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=30:duration=10.1',
+      '-i', path.join(__dirname, 'fixtures', 'ko-short.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', speech]);
+    fs.writeFileSync(path.join(W, 'cap.cut.html'), `<cut title="받아쓰기 E2E" size="640x360" fps="30" preset="youtube-1080p" lang="ko">
+  <media id="voice" src="raw/speech.mp4"/>
+  <timeline><track id="V1" type="video"><clip src="voice"/></track></timeline>
+  <output id="main" file="out/cap.mp4" preset="draft"/>
+</cut>`);
+  }
 }
 
 (async () => {
@@ -41,7 +56,7 @@ async function prepare() {
   await prepare();
   const S = createServer({ root: W, quiet: true }); const info = await S.listen();
   const libs = [process.env.TRAY_CUT_CHROME_LIBS, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':');
-  const browser = await chromium.launch({ env: { ...process.env, ...(libs ? { LD_LIBRARY_PATH: libs } : {}) } });
+  const browser = await chromium.launch({ env: { ...process.env, ...(libs ? { LD_LIBRARY_PATH: libs } : {}) }, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'ko-KR' });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -50,8 +65,8 @@ async function prepare() {
   const box = (tr, i) => page.locator(`#lanes .clip[data-track="${tr}"][data-index="${i}"]`).boundingBox();
 
   await page.goto(info.url + '?p=e2e');
-  await page.waitForFunction(() => window.TC && TC.S.model && TC.S.name === 'e2e', null, { timeout: 25000 });
-  await page.waitForFunction(() => { const v = document.getElementById('v'); return v.readyState >= 1 && v.duration > 2; }, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.TC && TC.S.model && TC.S.name === 'e2e', null, { timeout: 45000 });
+  await page.waitForFunction(() => { const v = document.getElementById('v'); return v.readyState >= 1 && v.duration > 2; }, null, { timeout: 60000 });
   await sleep(500);
 
   await step('열기: 모델·미디어·타임라인·플레이어 준비', async () => {
@@ -122,7 +137,7 @@ async function prepare() {
   });
   await step('색보정: 스코프 캔버스에 실제 픽셀 + 휠 조작이 소스(fx)에 반영', async () => {
     await page.click('#workspaces button[data-ws="color"]');
-    await page.waitForFunction(() => TC.color && TC.color.orig, null, { timeout: 20000 }); await sleep(700);
+    await page.waitForFunction(() => TC.color && TC.color.orig, null, { timeout: 40000 }); await sleep(700);
     const px = await page.evaluate(() => { const c = document.getElementById('scope-vector'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 40) k++; return k; });
     assert.ok(px > 100, '벡터스코프 픽셀 ' + px);
     const wb = await page.locator('.wheel[data-w="gain"] canvas').boundingBox();
@@ -155,6 +170,45 @@ async function prepare() {
     assert.ok(fs.readFileSync(path.join(W, '.tray-cut', 'chat.jsonl'), 'utf8').includes('테스트 메시지'));
     await shot('AI');
   });
+  await step('받아쓰기: 자막 탭 → whisper.cpp 실행(SSE 진행) → 자막 목록이 뜬다', async () => {
+    if (!ASR_READY) return 'skip';
+    await page.selectOption('#project', 'cap');
+    await page.waitForFunction(() => TC.S.name === 'cap' && TC.S.model && TC.S.model.media.some(m => m.id === 'voice'), null, { timeout: 30000 });
+    await page.click('#btn-transcribe-quick');
+    await page.waitForSelector('#rt-cap.on', { timeout: 5000 });
+    await page.waitForFunction(() => /받아쓰기|준비/.test(document.getElementById('cap-status').textContent), null, { timeout: 20000 });
+    await page.click('#btn-transcribe');
+    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length >= 2, null, { timeout: 180000 });
+    const n = await page.locator('#cap-list .cap-row').count();
+    assert.ok(n >= 2, '자막 행 ' + n);
+    assert.match(await page.locator('#cap-status').textContent(), /자막 \d+개/);
+    await shot('받아쓰기-자막목록');
+  });
+  await step('받아쓰기: 자막 클릭 → 재생헤드 이동, 텍스트 수정 → 저장 → .cut.html 에 <captions srt>', async () => {
+    if (!ASR_READY) return 'skip';
+    const start = await page.evaluate(() => TC.captions.state.cues[1].start);
+    await page.locator('#cap-list .cap-row .cap-time').nth(1).click(); await sleep(250);
+    const ph = await page.evaluate(() => TC.S.playhead);
+    assert.ok(Math.abs(ph - start) < 0.2, `재생헤드 ${ph} vs 자막 ${start}`);
+    await page.locator('#cap-list .cap-row textarea').first().fill('안녕하세요? (E2E 수정)');
+    await page.click('#btn-cap-save');
+    await page.waitForFunction(() => /저장됨/.test(document.getElementById('cap-status').textContent), null, { timeout: 20000 });
+    const srt = fs.readFileSync(path.join(W, 'captions', 'cap.voice.ko.srt'), 'utf8');
+    assert.match(srt, /\(E2E 수정\)/);
+    const srcCap = fs.readFileSync(path.join(W, 'cap.cut.html'), 'utf8');
+    assert.match(srcCap, /<captions srt="captions\/cap\.voice\.ko\.srt"/, srcCap);
+    await shot('자막-저장');
+  });
+  await step('받아쓰기: 렌더한 영상에 자막이 실제로 그려진다', async () => {
+    if (!ASR_READY) return 'skip';
+    const r = await PL.render(ws, 'cap', { mode: 'proxy', force: true });
+    assert.match(r.notes.join(' '), /자막 \d+개/);
+    await page.evaluate(() => TC.reload(true)); await sleep(800);
+    await page.evaluate(() => { TC.monitor.pause(); TC.monitor.seek(3.2); }); await sleep(900);
+    await page.locator('#player').screenshot({ path: path.join(OUT, `${String(++n).padStart(2, '0')}-자막-화면.png`) });
+  });
+  /* 모바일/태블릿은 새 컨텍스트를 만든다 — 이 샌드박스의 프로세스 한도 때문에 메인 페이지를 먼저 닫는다 */
+  try { await ctx.close(); } catch (_) { /* */ }
   await step('모바일 390x844: 가로 넘침 없음 + 플레이어/타임라인 표시', async () => {
     const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR' });
     const mp = await m.newPage(); await mp.goto(`${info.url}?p=e2e`);
@@ -177,8 +231,8 @@ async function prepare() {
   });
 
   await browser.close(); await S.close();
-  const pass = rows.filter(r => r.ok).length, fail = rows.length - pass;
-  fs.writeFileSync(path.join(__dirname, 'browser-last.json'), JSON.stringify({ at: new Date().toISOString(), pass, fail, rows }, null, 1));
-  console.log(`\n브라우저 E2E: 통과 ${pass} · 실패 ${fail} · 스크린샷 ${n}장 → ${OUT}`);
+  const pass = rows.filter(r => r.ok).length, fail = rows.filter(r => !r.ok && !r.skip).length, skip = rows.filter(r => r.skip).length;
+  fs.writeFileSync(path.join(__dirname, 'browser-last.json'), JSON.stringify({ at: new Date().toISOString(), pass, fail, skip, rows }, null, 1));
+  console.log(`\n브라우저 E2E: 통과 ${pass} · 실패 ${fail} · 건너뜀 ${skip} · 스크린샷 ${n}장 → ${OUT}`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

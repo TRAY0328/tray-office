@@ -60,9 +60,15 @@ def('doctor', {
       const gpl = /--enable-gpl/.test(ver), lib = /--enable-libx264/.test(ver);
       add('ffmpeg 라이선스', true, gpl ? 'GPL 빌드(--enable-gpl' + (lib ? ', libx264' : '') + ')' : 'LGPL/기타 빌드', gpl ? 'GPL 빌드를 배포(EXE에 동봉)하면 GPL 의무가 생길 수 있습니다: 라이선스 파일·소스 제공 방법 동봉 필요. 법률 판단은 사용자가 확인하세요.' : 'x264 없이는 H.264 인코딩이 불가능할 수 있습니다.', 'info');
     }
-    const asr = Tx.asrStatus('small');
+    const asr = Tx.asrStatus(Tx.DEFAULT_MODEL);
+    const asrSmall = Tx.asrStatus('small');
     add('whisper-cli', !!asr.binary, asr.binary || '없음', '받아쓰기(say, 자막)에 필요합니다. whisper.cpp 의 whisper-cli 를 vendor/ 에 두세요.', asr.binary ? 'ok' : 'warning');
-    add('whisper 모델(small)', !!asr.model, asr.model || '없음', '`tray-cut models pull small` (약 0.5GB 안팎, 크기는 내려받을 때 확인) 또는 수동 설치.', asr.model ? 'ok' : 'warning');
+    add(`whisper 모델(${Tx.DEFAULT_MODEL})`, !!asr.model, asr.model || '없음', '`tray-cut models pull ' + Tx.DEFAULT_MODEL + '` (약 148MB) 또는 수동 설치. 한국어 정확도를 더 원하면 small(약 466MB).', asr.model ? 'ok' : 'warning');
+    if (asr.binary) {
+      const v = await Tx.whisperVersion(asr.binary);
+      add('whisper 버전', !!v, v ? `whisper.cpp ${v} (${asr.binary})` : '버전 확인 실패', '`whisper-cli --version` 이 동작하는 바이너리인지 확인하세요.', v ? 'ok' : 'warning');
+      add('whisper 모델(small, 선택)', !!asrSmall.model, asrSmall.model || '없음', '한국어 정확도가 더 필요할 때만 받으세요(약 466MB).', asrSmall.model ? 'ok' : 'info');
+    }
     const br = PL.findBrowser(); add('브라우저(HTML 장면용)', !!br, br || '없음', 'Chromium/Edge/Chrome 이 있으면 <scene src="….html"> 을 그릴 수 있습니다.', br ? 'ok' : 'warning');
     return { ok: checks.every(c => c.level !== 'error'), node: process.version, platform: process.platform, checks };
   },
@@ -322,6 +328,109 @@ def('faces', {
 });
 def('caps', {
   desc: 'ffmpeg/인코더/필터/브라우저 가용성(JSON)', run: async () => { const c = await CAPS.ffmpegCaps(); const asr = Tx.asrStatus('small'); return { ffmpeg: { path: c.path, version: c.version, filterScript: c.filterScript, filters: { vidstab: !!(c.filters.vidstabdetect && c.filters.vidstabtransform), libass: !!c.filters.ass, drawtext: !!c.filters.drawtext }, encoders: { libx264: !!c.encoders.libx264, libx265: !!c.encoders.libx265, nvenc: !!c.encoders.h264_nvenc, qsv: !!c.encoders.h264_qsv, videotoolbox: !!c.encoders.h264_videotoolbox } }, whisper: { available: !!asr.binary, model: asr.model || null }, chrome: { available: !!require('./pipeline').findBrowser() } }; }, fmt: r => JSON.stringify(r, null, 2)
+});
+
+/* ====================== 받아쓰기 (whisper.cpp) ====================== */
+/** 자막 SRT 저장 경로(작업폴더 기준). 프로젝트·미디어·언어별로 하나씩. */
+function captionsRel(name, media, lang) {
+  const safe = s => String(s || 'ko').replace(/[^\w.-]+/g, '_');
+  return `captions/${name}.${safe(media)}.${safe(lang)}.srt`;
+}
+function writeSrtFile(ctx, rel, srt) {
+  const abs = ctx.ws.safePath(rel);
+  fs.mkdirSync(path.dirname(abs), { recursive: true });
+  const text = /\n$/.test(srt) ? srt : srt + '\n';
+  const tmp = `${abs}.tmp-${process.pid}-${Date.now()}`;
+  fs.writeFileSync(tmp, text);
+  fs.renameSync(tmp, abs);
+  return rel;
+}
+/** .cut.html 의 <captions> 를 srt 파일 참조로 바꿔 프로젝트에 자막을 붙인다 */
+function applyCaptions(ctx, name, rel, style) {
+  const src = ctx.ws.read(name);
+  const out = N.captionsSet(src, { srt: rel, from: '', ...(style ? { style } : {}) });
+  const w = ctx.ws.write(name, out, { reason: 'transcribe-apply' });
+  return { errors: w.errors.length, warnings: w.warnings.length, changed: out !== src };
+}
+function readTranscript(ctx, name, media) {
+  const m = buildModel(ctx.ws.read(name));
+  const id = media || Object.keys(m.media)[0];
+  if (!m.media[id]) throw new CutError(`media "${id}" 가 없습니다. (있는 것: ${Object.keys(m.media).join(', ')})`, { code: 'MEDIA_REF' });
+  const f = path.join(ctx.ws.stateRoot, name, 'analysis', id, 'transcript.json');
+  const tr = PL.readJson(f);
+  return { id, tr, rel: tr ? captionsRel(name, id, tr.language || 'ko') : null };
+}
+
+def('transcribe', {
+  desc: '받아쓰기(로컬 whisper.cpp): 16kHz WAV → whisper-cli(-osrt/-ovtt) → 자막. --media main --lang ko|auto --model base|small --chunk 60 [--apply]',
+  pos: ['project'], flags: { media: 'str', lang: 'str', model: 'str', chunk: 'num', apply: 'bool', style: 'str', 'max-chars': 'num', 'max-lines': 'num' }, long: true,
+  run: async (ctx, a) => {
+    const name = need(a, 'project'); const m = buildModel(ctx.ws.read(name));
+    const id = a.media || Object.keys(m.media)[0];
+    if (!m.media[id]) throw new CutError(`media "${id}" 가 없습니다. (있는 것: ${Object.keys(m.media).join(', ')})`, { code: 'MEDIA_REF' });
+    const abs = ctx.ws.safePath(m.media[id].src, { mustExist: true });
+    const dir = ctx.ws.sub(name, 'analysis', id);
+    const lang = a.lang || Tx.DEFAULT_LANG;
+    const model = a.model || Tx.DEFAULT_MODEL;
+    const tr = await Tx.transcribe(abs, dir, {
+      lang, model, chunkSec: a.chunk, signal: ctx.signal, onProgress: ctx.progress,
+      maxChars: a['max-chars'], maxLines: a['max-lines']
+    });
+    PL.writeJson(path.join(dir, 'transcript.json'), tr);
+    fs.writeFileSync(path.join(dir, 'transcript.srt'), tr.srt);
+    fs.writeFileSync(path.join(dir, 'transcript.vtt'), tr.vtt);
+    const rel = captionsRel(name, id, tr.language || lang);
+    writeSrtFile(ctx, rel, tr.srt);
+    let applied = null;
+    if (a.apply) applied = applyCaptions(ctx, name, rel, a.style || 'youtube-bold');
+    return {
+      media: id, language: tr.language, model, engineVersion: tr.engineVersion, cues: tr.cues.length, words: tr.words.length,
+      chunks: tr.chunks.length, durationSec: Number(tr.duration.toFixed(2)), srtFile: rel, applied,
+      timing: tr.timing, cueList: tr.cues, srt: tr.srt
+    };
+  },
+  fmt: r => `✅ 받아쓰기 완료 — ${r.media} (${r.language}, ${r.model}${r.engineVersion ? ' v' + r.engineVersion : ''})\n   자막 ${r.cues}개 · 단어 ${r.words}개 · 구간 ${r.chunks}개 · ${r.durationSec}초 (${(r.timing.totalMs / 1000).toFixed(1)}초 소요)\n   SRT: ${r.srtFile}${r.applied ? '\n   프로젝트에 자막 적용됨(<captions srt>)' : ''}\n\n` + r.cueList.slice(0, 8).map((c, i) => ` ${String(i + 1).padStart(2)}. [${T.fmtSec(c.start)}~${T.fmtSec(c.end)}] ${c.text}`).join('\n') + (r.cueList.length > 8 ? `\n   … ${r.cueList.length - 8}개 더` : '')
+});
+def('transcribe get', {
+  desc: '받아쓰기 결과·자막 큐 조회 (편집된 SRT 가 있으면 그것을 우선)', pos: ['project'], flags: { media: 'str' },
+  run: (ctx, a) => {
+    const name = need(a, 'project');
+    const { id, tr, rel } = readTranscript(ctx, name, a.media);
+    if (!tr) return { media: id, available: false, status: Tx.asrStatus(Tx.DEFAULT_MODEL), hint: `\`tray-cut transcribe ${name} --media ${id} --lang ko\` 로 받아쓰기를 만드세요.` };
+    const abs = ctx.ws.safePath(rel);
+    const edited = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8') : null;
+    const cues = edited ? require('../engine/captions').parseSrt(edited).map(c => ({ start: c.start, end: c.end, text: c.lines.join(' ').trim(), lines: c.lines })) : tr.cues;
+    return { media: id, available: true, language: tr.language, model: tr.model, engineVersion: tr.engineVersion, chunks: (tr.chunks || []).length, timing: tr.timing, srtFile: rel, edited: !!edited, cues, srt: edited || tr.srt, status: Tx.asrStatus(tr.model || Tx.DEFAULT_MODEL) };
+  },
+  fmt: r => r.available === false ? `받아쓰기 없음 — ${r.hint}` : `■ ${r.media} (${r.language}, ${r.model}) 자막 ${r.cues.length}개 · SRT ${r.srtFile}${r.edited ? ' (편집본)' : ''}\n` + r.cues.slice(0, 40).map((c, i) => ` ${String(i + 1).padStart(2)}. [${T.fmtSec(c.start)}~${T.fmtSec(c.end)}] ${c.text}`).join('\n') + (r.cues.length > 40 ? `\n … ${r.cues.length - 40}개 더` : '')
+});
+
+def('transcribe save', {
+  desc: '자막 저장: 수정한 큐(JSON) 또는 SRT 를 저장하고 --apply 로 프로젝트에 반영 (편집 UI 가 사용)',
+  pos: ['project'], flags: { media: 'str', lang: 'str', cues: 'str', srt: 'str', file: 'str', apply: 'bool', style: 'str', 'max-chars': 'num', 'max-lines': 'num' },
+  run: (ctx, a) => {
+    const name = need(a, 'project');
+    const { id, tr, rel: prevRel } = readTranscript(ctx, name, a.media);
+    if (!tr && !a.srt && a.file === undefined) throw new CutError('받아쓰기 결과가 없습니다. 먼저 transcribe 를 실행하세요.', { code: 'NEED_TRANSCRIPT' });
+    const lang = a.lang || (tr && tr.language) || 'ko';
+    let srt = a.srt;
+    let cues = null;
+    if (a.file !== undefined) srt = fs.readFileSync(ctx.ws.safePath(a.file, { mustExist: true }), 'utf8');
+    if (a.cues !== undefined) {
+      let parsed; try { parsed = typeof a.cues === 'string' ? JSON.parse(a.cues) : a.cues; } catch (e) { throw new CutError('--cues 는 JSON 배열 문자열이어야 합니다.', { code: 'ARGS' }); }
+      if (!Array.isArray(parsed)) throw new CutError('--cues 는 [{start,end,text}] 배열이어야 합니다.', { code: 'ARGS' });
+      const clean = parsed.map(c => ({ start: Math.max(0, Number(c.start) || 0), end: Math.max(Number(c.start) || 0, Number(c.end) || Number(c.start) || 0), text: String(c.text || '').replace(/\s+/g, ' ').trim() })).filter(c => c.text);
+      cues = clean.map(c => ({ ...c, lines: require('../engine/captions').wrapWords(c.text.split(' '), Number(a['max-chars'] || 18)) }));
+      srt = toSrt(cues);
+    }
+    if (srt === undefined) throw new CutError('저장할 자막이 없습니다. --cues 또는 --srt/--file 이 필요합니다.', { code: 'ARGS' });
+    const rel = captionsRel(name, id, lang);
+    writeSrtFile(ctx, rel, srt);
+    let applied = null;
+    if (a.apply) applied = applyCaptions(ctx, name, rel, a.style || 'youtube-bold');
+    return { media: id, srtFile: rel, previous: prevRel, cues: cues ? cues.length : require('../engine/captions').parseSrt(srt).length, applied };
+  },
+  fmt: r => `저장: ${r.srtFile} (자막 ${r.cues}개)${r.applied ? ' · 프로젝트에 적용(<captions srt>)' : ''}`
 });
 
 /* ====================== 메모 ====================== */

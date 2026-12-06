@@ -69,7 +69,7 @@ async function analyze(ws, name, opts = {}) {
     const tick = (label) => progress({ percent: Math.floor((step++ / total) * 100), message: label });
     for (const id of ids) {
       const decl = model.analyze.find(a => a.media === id) || {};
-      const o = { asr: opts.asr ?? decl.asr, model: opts.model ?? decl.model ?? 'small', frames: opts.frames ?? decl.frames ?? 'scene', noiseDb: Number(decl['silence-db'] ?? opts.noiseDb ?? -35), minDur: Number(decl['silence-min'] ?? opts.minDur ?? 0.3), everySec: opts.everySec ?? 5 };
+      const o = { asr: opts.asr ?? decl.asr, model: opts.model ?? decl.model ?? Tx.DEFAULT_MODEL, chunk: opts.chunk ?? decl.chunk, frames: opts.frames ?? decl.frames ?? 'scene', noiseDb: Number(decl['silence-db'] ?? opts.noiseDb ?? -35), minDur: Number(decl['silence-min'] ?? opts.minDur ?? 0.3), everySec: opts.everySec ?? 5 };
       const abs = ws.safePath(model.media[id].src, { mustExist: true });
       const dir = analysisDir(ws, name, id);
       const metaF = path.join(dir, 'meta.json'); const meta = readJson(metaF) || { steps: {} };
@@ -122,13 +122,14 @@ async function analyze(ws, name, opts = {}) {
 
       tick(`${id}: 받아쓰기`);
       if (o.asr && pr.hasAudio) {
-        key = hashOf([mk, 'asr', o.asr, o.model]);
+        key = hashOf([mk, 'asr', o.asr, o.model, o.chunk || Tx.DEFAULT_CHUNK_SEC]);
         if (cached('asr', key, ['transcript.json']) && !opts.force) r.steps.asr = 'cached';
         else {
           try {
-            const tr = await Tx.transcribe(abs, dir, { lang: o.asr, model: o.model, signal });
+            const tr = await Tx.transcribe(abs, dir, { lang: o.asr, model: o.model, chunkSec: o.chunk, signal, onProgress: p => progress({ percent: Math.min(99, Math.round((step / total) * 100 + (p.percent || 0) / total)), message: `${id}: ${p.message || '받아쓰기'}` }) });
             writeJson(path.join(dir, 'transcript.json'), tr);
             fs.writeFileSync(path.join(dir, 'transcript.srt'), Tx.transcriptToSrt(tr));
+            if (tr.vtt) fs.writeFileSync(path.join(dir, 'transcript.vtt'), tr.vtt);
             done('asr', key); r.steps.asr = 'done';
           } catch (e) { if (e instanceof CutError && e.code === 'ASR_UNAVAILABLE') { r.steps.asr = 'unavailable'; r.asrError = e.message; r.asrHint = e.hint; } else throw e; }
         }
@@ -137,6 +138,19 @@ async function analyze(ws, name, opts = {}) {
     progress({ percent: 100, message: '분석 완료' });
   } finally { release(); }
   return report;
+}
+
+/** 자막 기본 글꼴: 플랫폼에 실제로 있는 한글 글꼴을 고른다(없는 이름을 주면 libass 가 글자마다 대체해 간격이 깨진다) */
+function captionFont() {
+  if (process.env.TRAY_CUT_CAPTION_FONT) return process.env.TRAY_CUT_CAPTION_FONT;
+  if (process.platform === 'win32') return 'Malgun Gothic';
+  if (process.platform === 'darwin') return 'Apple SD Gothic Neo';
+  try {
+    const r = require('child_process').spawnSync('fc-match', ['-f', '%{family}', 'Noto Sans CJK KR'], { encoding: 'utf8' });
+    const fam = String(r.stdout || '').split(',')[0].trim();
+    if (fam && !/\.(ttf|otf)$/i.test(fam) && fam !== 'FreeSerif') return fam;
+  } catch (_) { /* fontconfig 없음 */ }
+  return 'Noto Sans CJK KR';
 }
 
 /* ---------------- 장면 에셋(HTML·차트·슬라이드 → PNG) ---------------- */
@@ -289,7 +303,7 @@ async function buildContext(ws, name, model, { dryAssets = false, signal } = {})
     mediaInfo, transcripts: an.transcripts, silences: an.silences, fillers: loadFillers(ws), lock, voiceLevelDb, voiceRmsDb,
     assets: assets.assets, slides: assets.slides, caps, encoders: caps.encoders, filterScript: caps.filterScript, encoder: process.env.TRAY_CUT_ENCODER || 'auto',
     resolvePath: rel => ws.safePath(rel, { mustExist: true }), readText: p => { try { return fs.readFileSync(p, 'utf8'); } catch (_) { return null; } },
-    font: process.platform === 'win32' ? 'Malgun Gothic' : undefined
+    font: captionFont()
   };
   return { ctx, lockFile, analysis: an };
 }
@@ -434,4 +448,4 @@ async function frames(ws, name, { at, count = 1, step = 1, output, signal, small
   } finally { release(); }
 }
 
-module.exports = { loadProject, analyze, probeAll, loadAnalysis, buildContext, resolveProject, plan, render, frames, prepareAssets, prepareStabilize, captureHtml, pickOutput, errorsToCut, analysisDir, readJson, writeJson, loadFillers, findBrowser, presets };
+module.exports = { captionFont, loadProject, analyze, probeAll, loadAnalysis, buildContext, resolveProject, plan, render, frames, prepareAssets, prepareStabilize, captureHtml, pickOutput, errorsToCut, analysisDir, readJson, writeJson, loadFillers, findBrowser, presets };

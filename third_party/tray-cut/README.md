@@ -3,7 +3,7 @@
 영상 편집 결과를 **사람이 읽을 수 있는 텍스트 파일(`.cut.html`)** 로 표현하고, AI(Claude Code 등)가 CLI/HTTP/MCP 로 그 파일을 고쳐서 편집합니다.
 사람은 **읽기 전용 확인 화면**(브라우저)에서 코드·타임라인·미리보기·검수 결과를 보고, **메모와 채팅**으로 수정 요청을 남깁니다.
 
-- 런타임 npm 의존성 **0개** (Node 20+). 외부 프로그램은 `ffmpeg`/`ffprobe`(필수), `whisper-cli`(받아쓰기, 선택)뿐입니다.
+- 런타임 npm 의존성 **0개** (Node 20+). 외부 프로그램은 `ffmpeg`/`ffprobe`(필수), `whisper-cli`(받아쓰기, 선택)뿐입니다 — 둘 다 로컬 실행이고, 모델 파일만 받으면 됩니다(`models/`, gitignore).
 - **원본 미디어는 절대 수정/삭제하지 않습니다.** 모든 경로는 작업폴더 안으로 제한됩니다.
 - 유료 API·클라우드 업로드 없음. 전부 로컬 실행.
 
@@ -68,14 +68,23 @@ claude mcp add tray-cut -- node /경로/tray-cut/bin/tray-cut.js --dir /작업�
 `doctor → new → analyze → transcript/find → clip 편집 → validate → plan → preview → frame/review → render`
 `tray-cut auto` 는 검증→해석→프록시→검수→(결정적) 수정을 최대 N회 반복하고, **오류가 남으면 완료라고 하지 않습니다.**
 
-## 받아쓰기(ASR) 설치 — 수동
-`whisper-cli`(whisper.cpp)를 PATH 또는 `vendor/` 에 두고 `tray-cut models pull small` 로 모델을 받습니다(무료, 용량 큼, 해시 출력).
-※ **이 저장소의 개발 환경에는 whisper-cli 가 없어 실제 ASR 은 검증하지 못했습니다.** 받아쓰기 JSON 정규화와 이후 파이프라인은 픽스처 파일로만 검증했습니다.
+## 받아쓰기(ASR) — 로컬 whisper.cpp (실제 연동·검증됨)
+`whisper-cli`(whisper.cpp)와 ggml 모델만 있으면 **전부 로컬**에서 자막을 만듭니다(클라우드·유료 API 없음).
+
+```bash
+sh scripts/fetch-whisper.sh base            # 리눅스 x64: 프리빌드 + 모델(148MB)
+node bin/tray-cut.js doctor                 # whisper-cli / 모델 / 버전 확인
+node bin/tray-cut.js transcribe demo --media main --lang ko --apply
+```
+Windows 는 `whisper-cli.exe` 를 `vendor\` 에, 모델은 `models\` 에 두면 됩니다. 설치는 **[docs/transcribe.md](docs/transcribe.md)**.
+
+검증: whisper.cpp **v1.9.6**(b5907) + `ggml-base` 기준 한국어 짧은 클립 유사도 0.9333(같은 문장 `small` 0.9778), 영어 1.0, 무음 3초는 자막 0개, 130초 파일 60초 구간 분할에서도 문장 누락 없음(`test/transcribe.js`).
 
 ## 테스트
 ```bash
-npm test                      # node 테스트 (단위 + 실제 ffmpeg 렌더 + 서버/CLI/MCP)
+npm test                      # node 테스트 (단위 + 실제 ffmpeg 렌더 + 서버/CLI/MCP + 받아쓰기 실연동)
 node test/run-browser.js      # 브라우저 E2E + docs/screenshots/*.png 생성 (Playwright 필요)
+node test/run-browser-captions.js   # 받아쓰기 UI 만 빠르게 (Playwright + whisper 필요)
 ```
 측정 환경과 수치는 `test/perf-last.json`, 브라우저 결과는 `test/browser-last.json` 에 기록됩니다.
 
@@ -86,4 +95,5 @@ node test/run-browser.js      # 브라우저 E2E + docs/screenshots/*.png 생성
 - `stabilize` 는 vidstab 2패스가 아니라 1패스 `deshake` 입니다.
 - 덕킹 감쇠량은 합성 사인파로 보정했습니다. 실제 목소리에서는 몇 dB 차이가 날 수 있습니다.
 - 화자 분리, 얼굴 추적, `<chart>` 직접 연결은 미구현입니다.
+- 받아쓰기 정확도는 모델에 달렸습니다(`base` 148MB / `small` 466MiB). 기본 `base`, 중요 영상은 `small` 또는 사람 검수 권장.
 - Electron/Windows EXE 패키징, NVENC 가속은 이 환경(Linux, GPU 없음)에서 검증하지 못했습니다.

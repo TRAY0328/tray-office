@@ -370,3 +370,31 @@ button.mobile-only{display:none !important}
   #zoom{width:72px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.001s!important}}
+
+/* ── 자막(받아쓰기) 패널 ── */
+#rt-cap{padding:0}
+#cap-head{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:12px 14px 6px;border-bottom:1px solid var(--line-soft)}
+#cap-head label{color:var(--muted);font-size:11.5px;font-weight:600}
+#cap-head select{width:100%;padding:4px 8px;font-size:12.5px}
+#cap-actions{padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+#cap-status{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap-progress{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--fg-2)}
+.cap-progress .bar{flex:1;height:4px;background:var(--panel-3);border-radius:99px;overflow:hidden}
+.cap-progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .16s linear}
+.cap-progress .mono{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.cap-list{flex:1;min-height:0;overflow:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.cap-row{display:grid;grid-template-columns:56px 1fr 22px;gap:6px;align-items:start;padding:5px 4px;border-radius:8px;border:1px solid transparent}
+.cap-row:hover{background:var(--panel-2)}
+.cap-row.on{border-color:var(--accent-line);background:var(--accent-dim)}
+.cap-time{font-family:var(--mono);font-size:10.5px;color:var(--accent-2);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:3px 0;text-align:center;line-height:1.35;white-space:nowrap}
+.cap-time:hover{border-color:var(--accent-line)}
+.cap-row textarea{width:100%;resize:none;overflow:hidden;padding:4px 6px;font-size:12.5px;line-height:1.45;background:transparent;border:1px solid transparent;border-radius:6px;min-height:26px}
+.cap-row textarea:hover{border-color:var(--line)}
+.cap-row textarea:focus{background:var(--app);border-color:var(--accent)}
+.cap-row.dirty textarea{color:var(--warn)}
+.cap-del{border:none;background:none;color:var(--muted-2);padding:2px;font-size:14px;line-height:1}
+.cap-del:hover{color:var(--danger);background:none}
+.cap-empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.75}
+.cap-note{margin:4px 10px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--muted);font-size:11.5px;line-height:1.6}
+#cap-foot{display:flex;gap:6px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+#cap-foot .spacer{flex:1}

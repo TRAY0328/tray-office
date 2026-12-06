@@ -89,6 +89,7 @@
       <div id="media-list" class="media-list"></div>
       <div class="panel-foot">
         <button id="btn-analyze" class="ghost small">분석</button>
+        <button id="btn-transcribe-quick" class="ghost small" title="받아쓰기(자막) 패널 열기">받아쓰기</button>
         <button id="btn-import" class="ghost small">파일 안내</button>
       </div>
       <div class="panel-head sub"><span>프로젝트</span></div>
@@ -179,9 +180,41 @@
     <aside id="right" class="panel">
       <nav id="right-tabs">
         <button data-rt="insp" class="on">인스펙터</button>
+        <button data-rt="cap">자막</button>
         <button data-rt="ai">AI</button>
       </nav>
       <div id="rt-insp" class="rt on"><div id="inspector"></div></div>
+      <div id="rt-cap" class="rt">
+        <div id="cap-head">
+          <label for="cap-media">미디어</label>
+          <select id="cap-media" aria-label="받아쓸 미디어"></select>
+          <label for="cap-lang">언어</label>
+          <select id="cap-lang" aria-label="언어">
+            <option value="ko">한국어 (ko)</option>
+            <option value="auto">자동 감지</option>
+            <option value="en">English (en)</option>
+            <option value="ja">日本語 (ja)</option>
+          </select>
+          <label for="cap-model">모델</label>
+          <select id="cap-model" aria-label="모델">
+            <option value="base">base · 148MB</option>
+            <option value="small">small · 466MB</option>
+          </select>
+        </div>
+        <div id="cap-actions" class="row">
+          <button id="btn-transcribe" class="primary small">받아쓰기</button>
+          <button id="btn-cap-apply" class="ghost small" title="저장한 SRT 를 .cut.html 의 <captions srt> 로 붙입니다">자막 적용</button>
+          <span id="cap-status" class="muted small">-</span>
+        </div>
+        <div id="cap-progress" class="cap-progress" hidden><span class="bar"><i id="cap-bar"></i></span><span id="cap-pct" class="mono">0%</span><button id="cap-cancel" class="ghost small">취소</button></div>
+        <div id="cap-list" class="cap-list" aria-live="polite"></div>
+        <div id="cap-foot">
+          <button id="btn-cap-save" class="primary small">자막 저장</button>
+          <button id="btn-cap-add" class="ghost small" title="재생헤드 위치에 큐 추가">+ 큐</button>
+          <span class="spacer"></span>
+          <span id="cap-count" class="muted small">자막 없음</span>
+        </div>
+      </div>
       <div id="rt-ai" class="rt">
         <div id="chat-log" aria-live="polite"></div>
         <div class="ai-examples" id="ai-examples">
@@ -306,6 +339,7 @@
 <script src="/ui/color.js"></script>
 <script src="/ui/audio.js"></script>
 <script src="/ui/deliver.js"></script>
+<script src="/ui/captions.js"></script>
 <script src="/ui/app.js"></script>
 </body>
 </html>

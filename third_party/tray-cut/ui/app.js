@@ -37,6 +37,7 @@
     else TC.hideErrors();
     TC.patch.setSaveState('ok');
     TC.refreshAll({ keepPlayhead });
+    if (TC.captions) { TC.captions.syncMediaSelect(); if (S.rightTab === 'cap') TC.captions.load(); }
     TC.monitor.load();
     TC.monitor.seek(t);
     void App.loadCaps();
@@ -261,7 +262,9 @@
     S.rightTab = t;
     document.querySelectorAll('#right-tabs button').forEach(b => b.classList.toggle('on', b.dataset.rt === t));
     $('rt-insp').classList.toggle('on', t === 'insp');
+    $('rt-cap').classList.toggle('on', t === 'cap');
     $('rt-ai').classList.toggle('on', t === 'ai');
+    if (t === 'cap' && TC.captions) TC.captions.open();
   }
   document.querySelectorAll('#right-tabs button').forEach(b => b.onclick = () => setRightTab(b.dataset.rt));
   $('btn-ai').onclick = () => { setWs('edit'); $('right').style.display = ''; setRightTab('ai'); };
@@ -271,6 +274,7 @@
   $('btn-render').onclick = () => App.renderJob('preview', { project: S.name });
   $('btn-render-2').onclick = () => App.renderJob('preview', { project: S.name });
   $('btn-analyze').onclick = () => App.renderJob('analyze', { project: S.name, frames: 'scene' });
+  $('btn-transcribe-quick').onclick = () => { setWs('edit'); $('right').style.display = ''; $('right').classList.add('open'); setRightTab('cap'); };
   $('btn-import').onclick = () => TC.toast('작업폴더의 raw/ 에 영상·음악·이미지를 넣고 ⟳ 새로고침 하세요');
   $('btn-undo').onclick = () => TC.patch.undo();
   $('btn-redo').onclick = () => TC.patch.redo();
@@ -392,7 +396,7 @@
 
   /* ───────── 부트 ───────── */
   (async () => {
-    TC.timeline.init(); TC.monitor.init(); TC.inspector; TC.color.init(); TC.audio.init(); TC.deliver.init();
+    TC.timeline.init(); TC.monitor.init(); TC.inspector; TC.color.init(); TC.audio.init(); TC.deliver.init(); TC.captions.init();
     $('media-search').oninput = renderMediaPool;
     try {
       const ok = await App.loadProjects();

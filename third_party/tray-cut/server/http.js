@@ -57,13 +57,14 @@ function createServer({ root, port = 0, host = '127.0.0.1', quiet = false }) {
   } catch (_) { /* 감시 불가 환경: 새로고침으로 대체 */ }
 
   /* ---- 잡 ---- */
-  function startJob(name, args) {
+  function startJob(name, args, hooks = {}) {
     const spec = COMMANDS[name];
     const id = crypto.randomBytes(5).toString('hex');
     const ac = new AbortController();
     const job = { id, command: name, args: { ...args, stdin: undefined }, status: 'running', progress: { percent: 0, message: '시작' }, startedAt: Date.now(), ac };
     jobs.set(id, job);
-    const emit = () => bus.publish('job', publicJob(job));
+    if (hooks.onStart) { try { hooks.onStart(publicJob(job)); } catch (_) { /* */ } }
+    const emit = () => { bus.publish('job', publicJob(job)); if (hooks.onProgress) { try { hooks.onProgress(publicJob(job)); } catch (_) { /* */ } } };
     const ctx = { ws, signal: ac.signal, progress: p => { job.progress = { ...job.progress, ...p }; emit(); }, log: m => bus.publish('job-log', { id, message: m }) };
     emit();
     (async () => {
@@ -73,7 +74,7 @@ function createServer({ root, port = 0, host = '127.0.0.1', quiet = false }) {
       } catch (e) {
         job.status = e && e.code === 'CANCELLED' ? 'cancelled' : 'error'; job.error = errJson(e);
         if (job.status === 'error' && !(e instanceof CutError)) console.error(e);
-      } finally { job.endedAt = Date.now(); if (running === id) running = null; emit(); announce(job); }
+      } finally { job.endedAt = Date.now(); if (running === id) running = null; emit(); announce(job); if (hooks.onDone) { try { hooks.onDone(publicJob(job)); } catch (_) { /* */ } } }
     })();
     return job;
   }
@@ -154,11 +155,11 @@ function createServer({ root, port = 0, host = '127.0.0.1', quiet = false }) {
       let m;
       if (req.method === 'GET' && p === '/api/capabilities') {
         const caps = await C.ffmpegCaps();
-        const asr = Tx.asrStatus('small');
+        const asr = Tx.asrStatus(Tx.DEFAULT_MODEL); const asrSmall = Tx.asrStatus('small');
         const chrome = PL.findBrowser();
         return send(res, 200, {
           ffmpeg: { path: caps.path, version: caps.version, filters: { vidstab: !!(caps.filters.vidstabdetect && caps.filters.vidstabtransform), libass: !!caps.filters.ass, drawtext: !!caps.filters.drawtext }, encoders: { libx264: !!caps.encoders.libx264, libx265: !!caps.encoders.libx265, nvenc: !!caps.encoders.h264_nvenc, hevcNvenc: !!caps.encoders.hevc_nvenc, qsv: !!caps.encoders.h264_qsv, vaapi: !!caps.encoders.h264_vaapi, videotoolbox: !!caps.encoders.h264_videotoolbox }, filterScript: caps.filterScript },
-          whisper: { available: !!asr.binary, model: asr.model || null },
+          whisper: { available: !!(asr.binary && asr.model), binary: !!asr.binary, model: asr.model || null, engine: 'whisper.cpp', version: asr.binary ? await Tx.whisperVersion(asr.binary) : null, models: { base: !!asr.model, small: !!asrSmall.model } },
           chrome: { available: !!chrome, path: chrome || null },
           codecs: Object.fromEntries(Object.entries(CODECS.CODECS).map(([k, c]) => {
             const a = CODECS.codecAvailable({ key: k, ...c }, caps.encoders);
@@ -246,6 +247,55 @@ function createServer({ root, port = 0, host = '127.0.0.1', quiet = false }) {
         const rel = url.searchParams.get('path') || ''; const abs = ws.safePath(rel, { mustExist: true });
         const inState = path.relative(ws.stateRoot, abs); if (inState.startsWith('..') || !/\.(png|jpe?g)$/i.test(abs)) return send(res, 403, { error: '.tray-cut 안의 이미지(png/jpg)만 제공합니다.' });
         return serveFile(req, res, abs);
+      }
+
+      /* ---- 받아쓰기 (whisper.cpp) ---- */
+      if (req.method === 'GET' && p === '/api/transcribe/status') {
+        const models = {};
+        for (const m of ['base', 'small']) { const s = Tx.asrStatus(m); models[m] = { ready: s.ready, model: s.model, binary: s.binary, missing: s.missing }; }
+        return send(res, 200, { models, defaultModel: Tx.DEFAULT_MODEL, defaultLang: Tx.DEFAULT_LANG, chunkSec: Tx.DEFAULT_CHUNK_SEC, modelsDir: Tx.modelDirs()[0] });
+      }
+      if (req.method === 'GET' && p === '/api/transcribe') {
+        const project = url.searchParams.get('project'); if (!project) return send(res, 400, { error: 'project 가 필요합니다.' });
+        try { return send(res, 200, await COMMANDS['transcribe get'].run({ ws }, { project, media: url.searchParams.get('media') || undefined })); }
+        catch (e) { return send(res, e instanceof CutError ? 400 : 500, errJson(e)); }
+      }
+      if (req.method === 'POST' && p === '/api/transcribe/save') {
+        const body = await readBody(req);
+        if (!body.project) return send(res, 400, { error: 'project 가 필요합니다.' });
+        if (!Array.isArray(body.cues) && typeof body.srt !== 'string') return send(res, 400, { error: 'cues(배열) 또는 srt(문자열) 가 필요합니다.' });
+        try {
+          const args = { project: body.project, media: body.media, lang: body.lang, cues: Array.isArray(body.cues) ? JSON.stringify(body.cues) : undefined, srt: typeof body.srt === 'string' ? body.srt : undefined, apply: !!body.apply, style: body.style };
+          const out = await COMMANDS['transcribe save'].run({ ws }, args);
+          if (body.apply) bus.publish('file', { project: body.project, mtime: Date.now(), by: 'ui' });
+          return send(res, 200, out);
+        } catch (e) { return send(res, e instanceof CutError ? 400 : 500, errJson(e)); }
+      }
+      if (req.method === 'POST' && p === '/api/transcribe') {
+        const body = await readBody(req);
+        if (!body.project) return send(res, 400, { error: 'project 가 필요합니다.' });
+        if (running && jobs.get(running) && jobs.get(running).status === 'running') return send(res, 409, { error: '다른 작업이 실행 중입니다(동시 실행 상한 1).', code: 'BUSY', job: publicJob(jobs.get(running)) });
+        const args = {
+          project: body.project, media: body.media, lang: body.lang || Tx.DEFAULT_LANG, model: body.model || Tx.DEFAULT_MODEL,
+          chunk: body.chunkSec !== undefined ? Number(body.chunkSec) : undefined, apply: !!body.apply, style: body.style
+        };
+        /* SSE 로 진행률을 직접 받는 모드(POST + text/event-stream) */
+        if (body.stream) {
+          res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+          let closed = false;
+          const w = (ev, data) => { if (!closed) { try { res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`); } catch (_) { closed = true; } } };
+          let job = null;
+          job = startJob('transcribe', args, {
+            onStart: j => w('start', { id: j.id, command: 'transcribe', project: args.project }),
+            onProgress: j => w('progress', { id: j.id, status: j.status, progress: j.progress }),
+            onDone: j => { if (!closed) { w('done', j); res.end(); closed = true; } }
+          });
+          running = job.id;
+          req.on('close', () => { if (!closed && job.status === 'running') job.ac.abort(); closed = true; });
+          return;
+        }
+        const job = startJob('transcribe', args); running = job.id;
+        return send(res, 202, { job: publicJob(job) });
       }
 
       /* ---- 명령 ---- */

@@ -1,7 +1,7 @@
 # TRAY Cut 최종 보고서
 
-작성 기준: 2026-12-06 · 개발/검증 환경: Linux 6.18, Intel Xeon 2.1GHz 4코어, Node 22.23, ffmpeg 6.1.1(GPL 빌드), Chromium(Playwright).
-**Windows 11 실기, GPU, whisper-cli 는 이 환경에 없어 검증하지 못했습니다.**
+작성 기준: 2026-12-06 · 개발/검증 환경: Linux 6.18, Intel Xeon 2.1GHz 2코어(공유·부하 있음), Node 22.20, ffmpeg 7.0.2-static(GPL 빌드), Chromium(Playwright).
+**Windows 11 실기, GPU 는 이 환경에 없어 검증하지 못했습니다. whisper-cli 는 2026-12-07 에 실제 연동·검증했습니다(맨 끝 5절).**
 
 ## 1. 구현 완료 (실제 실행·테스트로 확인)
 - `.cut.html` 문법/파서(위치 보존 최소 수정), 검증(did-you-mean, 오류 증가 편집 거부), 시간 표기(초/분:초/프레임).
@@ -20,14 +20,14 @@
 - `stabilize`: vidstab 2패스가 아니라 1패스 `deshake`(품질 한계, 계획 출력에 안내).
 - 덕킹 감쇠량: 음성 레벨(LUFS) 기반 계산. 합성 사인파로 보정·검증했고 실제 목소리에서는 오차가 있을 수 있음.
 - 슬라이드/카드뉴스/데이터 설명 템플릿: 이미지 장면 지정 방식만(차트·진행바 자동 생성 없음).
-- 받아쓰기 연동: whisper.cpp JSON 정규화·모델 내려받기 코드는 있으나 실제 바이너리 연동은 미확인(아래 4).
+- 받아쓰기 연동: **2026-12-07 실제 whisper.cpp 연동·검증 완료**(맨 끝 "5. 받아쓰기 실연동").
 
 ## 3. 미구현
 - 화자 분리, 얼굴 추적, `<chart>` 직접 연결, 슬라이드 자동 선택.
 - Windows EXE / Electron 패키징, NVENC 등 하드웨어 인코딩.
 
 ## 4. 검증되지 않은 것 (코드는 있으나 이 환경에서 확인 불가)
-- 실제 **whisper-cli 받아쓰기**(픽스처 JSON 으로만 해석·자막 파이프라인 검증).
+- ~~실제 whisper-cli 받아쓰기~~ → **2026-12-07 해결**(맨 끝 5절: 실제 음성 4케이스·API·UI 검증).
 - `--agent "claude -p"` 실연동(모의 에이전트 스크립트로만 검증), `claude mcp add` 등록 절차.
 - Windows 경로/UNC/드라이브 처리의 실기 동작(경로 검사 로직은 단위 테스트로 확인).
 - 유튜브 최신 업로드 권장 스펙(프리셋 값은 일반적 권장값이며 최신 여부 미확인).
@@ -134,3 +134,65 @@
 `test/unit.js` "한 줄 트랙(인라인): 들여쓰기는 공백만 · 분할 패치가 트랙을 복제하지 않는다",
 `test/run-browser.js` "회귀: 한 줄 트랙에서 오른쪽 트림 직후·전환 뒤 클립 분할도 저장된다"(서버 검증 오류 0까지 확인),
 `test/media.js` "전환 없는 이어붙이기(concat) 뒤에 전환이 와도 렌더된다 — 분할 직후 타임라인"(길이·A/V 싱크 확인).
+
+---
+
+---
+
+## 5. 받아쓰기(whisper.cpp) 실연동 — 2026-12-07 (이번 작업)
+
+이전 보고서의 "whisper-cli 가 없어 실제 ASR 미검증" 항목을 닫았습니다. **프리빌드 바이너리로 실제 음성을 받아써 자막을 만들고, UI·API·테스트·문서까지 붙였습니다.**
+
+### 5-1. 확보한 것
+
+| 항목 | 값 |
+|---|---|
+| 바이너리 | `vendor/whisper.cpp-b5907-linux-x64/whisper-cli` (**whisper.cpp v1.9.6**, b5907 공식 프리빌드) + 실행 래퍼 `vendor/whisper-cli` |
+| 공유 라이브러리 | 같은 폴더의 `libwhisper.so`·`libggml*.so` + `libgomp.so.1`(Debian `libgomp1`, 이 배포판에 없어서 추가) |
+| 모델 | `models/ggml-base.bin` 148MB, `models/ggml-small.bin` 487.6MB (둘 다 `models/` 는 .gitignore) |
+| 무결성 | base `60ed5bc3…fba2efe`, small `1be3a9b2…ffea987b` — `models pull` 이 자동 대조 |
+| 빌드 | 이 환경에 cmake/컴파일러가 **없어 소스 빌드는 못 했고**, 공식 리눅스 프리빌드로 검증했습니다. Windows 는 `whisper-bin-x64.zip` 을 `vendor\` 에 두는 절차를 문서화 |
+
+### 5-2. 파이프라인
+원본 → ffmpeg **16kHz mono WAV** → 무음 경계로 정렬한 **60초 구간**(`-ot`/`-d`, 절대 시간) → `whisper-cli -ojf -osrt -ovtt -pp` → SRT/VTT 파싱 + JSON 토큰(단어 시간) → 줄바꿈·큐 분할 → `transcript.json/.srt/.vtt` → `captions/<프로젝트>.<미디어>.<언어>.srt` → `<captions srt="…">`.
+- 한국어 `-l ko`, 자동 감지 `-l auto` 모두 확인(자동 감지로 영어 en 판별).
+- 무음 구간은 whisper 에 넣지 않고, 거의 전부 무음인 큐는 버려 환각(`[두 번째]`)을 막습니다.
+- 긴 파일은 무음 가운데로 경계를 옮겨 말이 잘리지 않게 합니다(130초 파일에서 39개 큐, 문장 누락 없음).
+
+### 5-3. API · UI · CLI
+- `POST /api/transcribe`(202 작업) + `stream:true` 면 **진행률 SSE**(`start`→`progress`→`done`), `GET /api/transcribe`, `POST /api/transcribe/save`, `GET /api/transcribe/status`.
+- CLI `transcribe`(`--media --lang --model --chunk --apply`), `transcribe get`, `transcribe save`, `models pull`.
+- 편집 화면 오른쪽 **자막 탭**: 미디어/언어/모델 선택 → 받아쓰기(진행률·취소) → 자막 목록 → **시간 클릭으로 재생헤드 이동** → 텍스트 수정 → **저장(.cut.html 에 `<captions srt>` 적용)**, 큐 추가/삭제.
+
+### 5-4. 테스트 (실제 음성)
+| 케이스 | 결과 |
+|---|---|
+| 한국어 짧은 클립 `-l ko` (10.05초) | 큐 3개, 단어 11개, 원문 유사도 **0.9333**, 언어 ko |
+| 영어 클립 `-l auto` (11초) | 언어 **en**, 유사도 **1.0**, 큐 4개 |
+| 무음 3초 | **큐 0개, SRT 빈 문자열** (환각 없음) |
+| 130.65초(한국어 13회 반복) | 구간 **3개**(경계 59.98·120.32초), 큐 **39개**, 유사도 0.9231, 경계 근처 자막 누락 없음 |
+| API | SSE 진행 이벤트 ≥3, `done` 결과, 작업 폴링, 저장/적용 후 `validate` 오류 0, 토큰 없으면 401 |
+| 브라우저 E2E | 받아쓰기 → 목록 → 클릭 이동 → 수정 → 저장 → 렌더에 자막 그려짐 (스크린샷 10~13) |
+| 브라우저 전체 | **17 통과 / 0 실패** (기존 14 + 받아쓰기 3), 스크린샷 13장 |
+| 받아쓰기 전용 E2E(`test/run-browser-captions.js`) | **6 통과 / 0 실패** (whisper 2.9초, 10초 음성) |
+
+모델 균형(같은 음성·같은 CPU, 부하 있음):
+
+| 모델 | 크기 | 한국어 유사도 | 10초 음성 처리 | 영어 |
+|---|---|---|---|---|
+| base | 148MB | 0.9333 (`받아쓰기`→`받았으기`) | 2.8~6.1초 | 1.0 |
+| small | 487.6MB | **0.9778** | 13.9초 | 1.0 |
+
+→ 기본 `base`, 정확도가 중요하면 `small` (문서·doctor 안내에 반영).
+
+### 5-5. 이번에 고친 것
+- `server/transcribe.js` 재작성: 프리빌드 탐색(래퍼·하위 폴더), 구간 계획, SRT/VTT 파싱, 무음 스킵·환각 필터, 진행률, 모델 해시 검증, `models/` 우선.
+- `engine/captions.js`: `toVtt`·`parseVtt`·`reflowCues`(18자·2줄).
+- 서버: 받아쓰기 전용 라우트 + 작업 훅(`onStart/onProgress/onDone`), 능력 응답에 whisper 버전·모델 상태.
+- UI: `ui/captions.js`, 자막 탭, 미디어 패널의 받아쓰기 버튼.
+- 자막 기본 글꼴: 리눅스에서 `Malgun Gothic` 이 없어 글자마다 대체되던 문제 → `fc-match` 로 설치된 한글 글꼴(Noto Sans CJK KR) 선택, `TRAY_CUT_CAPTION_FONT` 로 덮어쓰기 가능. (Windows 는 기존대로 Malgun Gothic)
+- 테스트: `test/transcribe.js`(9), `test/server-asr.js`(5), 브라우저 3단계 + 전용 실행기 → **node 186 통과 / 0 실패**, **브라우저 17 통과 / 0 실패**.
+
+### 5-6. 남은 한계
+- base 한국어 정확도(고유명사·띄어쓰기), 화자 분리 없음, SRT 편집본은 단어별 카라오케 없음, CPU 속도(이 환경 1.6×~0.7× 실시간), Windows 실기 미검증.
+- 이 샌드박스는 **동시 프로세스/스레드 제한**이 있어 Chromium·ffmpeg 가 간헐 `EAGAIN`/`pthread_create` 로 실패합니다(같은 원인으로 브라우저 E2E 의 색보정·모바일 단계가 간헐 실패). 제품 코드 문제가 아니며, 일반 PC 에서는 해당 없습니다.

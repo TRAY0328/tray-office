@@ -1,15 +1,32 @@
 # 이 폴더는 TRAY Cut 원본 사본입니다 (vendor)
 
 - 원본: `work/tray-cut-src/tray-cut` (읽기 전용 원본)
-- **복사 시각: 2026-12-07 (v2 기준 재복사)** — 이전 사본은 2026-12-06(v1)이었습니다.
+- **복사 시각: 2026-12-07 07:09 (v2 + 분할 수정 + 받아쓰기 연동 기준 재복사)** — 이전 사본은 같은 날 01:20의 v2(받아쓰기 이전)였습니다.
 - 복사 시점: 원본 `REPORT.md` 의 "TRAY Cut v2 — 엔진 강화 + 프로 편집 UI (2026-12-07)" 상태
   (`package.json` version 은 원본 그대로 **0.1.0**)
 - `docs/` (스크린샷 2.6MB)는 필요 없어 제외했습니다. 나머지는 그대로입니다.
-  (`test/browser-last.json` 같은 테스트 산출물도 제외)
+  (`test/*-last.json` 같은 테스트 산출물도 제외)
+- **`models/`(607MB)와 `vendor/`(whisper.cpp 리눅스 바이너리 24MB)는 넣지 않았습니다.** 받아쓰기는 모델이 없으면
+  동작하지 않고(원본도 .gitignore), 리눅스 전용 바이너리를 제품 사본에 섞으면 Windows 쪽에서 오해를 부릅니다.
+  필요하면 원본과 같은 방식으로 `models pull`·`scripts/fetch-whisper.sh` 를 실행하면 됩니다. 이 사본에서는
+  받아쓰기 탭이 "준비 안 됨(바이너리·모델 없음)"을 정직하게 표시합니다.
 - **이 사본은 수정하지 않습니다.** Office 통합은 `server/cut-bridge.js`(프로세스 기동 + `/cut/` 리버스 프록시)와
   `server/cut-ops.js`(목록·생성·검증)로만 이루어집니다.
 
-## v1 → v2 에서 늘어난 것 (이번 사본에 반영)
+## 2026-12-07 07:09 재복사에서 늘어난 것 (받아쓰기)
+
+- `server/transcribe.js` 재작성(프리빌드 탐색·구간 계획·SRT/VTT·무음 스킵·진행률·모델 해시),
+  `engine/captions.js` 의 `toVtt`/`parseVtt`/`reflowCues`
+- 새 라우트: `POST /api/transcribe`, `GET /api/transcribe`, `POST /api/transcribe/save`,
+  `GET /api/transcribe/status` — 모두 `/api/` 아래라 프록시 규칙 변경 없음
+- `ui/captions.js` + 편집 화면 오른쪽 **자막 탭**(받아쓰기 실행·진행률·큐 수정·저장)
+- 테스트: `test/transcribe.js`, `test/server-asr.js`, `test/run-browser-captions.js`(이 사본에도 포함)
+- `scripts/`·`tools/` 도 이번에 함께 복사했습니다(원본 파일 목록과 동일).
+
+실제 확인(이번 사본): `node test/cut-v2-integration.js` → caps·썸네일·파형·저장 200·UI 분할 2→3,
+스크린샷 `screenshots/cut-integration/v2-editor.png`(자막 탭이 보이는 v2 화면).
+
+## v1 → v2 에서 늘어난 것 (2026-12-07 01:20 사본)
 
 - `server/`: `caps.js`(능력 감지) · `chart.js` · `slides.js` · `speakers.js` · `editor.js`·`thumbs.js`(편집 모델·파형/프레임)
 - `engine/`: `codecs.js`(코덱 15종·품질)
