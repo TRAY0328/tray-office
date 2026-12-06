@@ -1,0 +1,27 @@
+name: import-source
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Unpack the source archive
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/src && mkdir -p /tmp/src
+          unzip -q tray-office-source.zip -d /tmp/src
+          rsync -a --delete --exclude .git --exclude .github/workflows/import-source.yml /tmp/src/ .
+          rm -f tray-office-source.zip tray-office-v0.2.0-src.zip
+          rm -f .github/workflows/import-source.yml
+          git config user.name "TRAY"
+          git config user.email "TRAY0328@users.noreply.github.com"
+          git add -A
+          git commit -m "Ship the full source with an English interface and English docs"
+          git push origin HEAD:main
