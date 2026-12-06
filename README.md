@@ -244,7 +244,7 @@ The details and the method are in [`PERFORMANCE.md`](PERFORMANCE.md).
 
 ## Roadmap
 
-- **0.3** (source now): video editor in the app, English interface, language switch, currency codes in sheets.
+- **0.3** (released): video editor in the app, English interface, language switch, currency codes in sheets.
 - **0.4**: section-level orientation, `.docx` math as OMML, sheet charts in XLSX, spreadsheet pivots.
 - **0.5**: real-time collaboration over the local server, shared workspaces, mobile viewer.
 - Later: plugin-free template gallery, PDF import, a signed installer.
