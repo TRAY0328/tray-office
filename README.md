@@ -186,6 +186,9 @@ first launch and can be switched from the gear button (**Settings → Language**
 is remembered. Documents keep their own language: `lang="en"` gives *Contents*, *Figure 1*,
 *References*, `lang="ko"` gives 목차, 그림 1, 참고문헌.
 
+The terminal and the MCP server follow the same rule: `tray-point` prints English on an
+English machine and Korean on a Korean one, and `--lang en|ko` (or `TRAY_LANG`) overrides it.
+
 <p>
   <img src="docs/screenshots/en-home.png" alt="Start screen in English" width="49%">
   <img src="docs/screenshots/ko-home.png" alt="Start screen in Korean" width="49%">

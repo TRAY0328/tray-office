@@ -56,6 +56,12 @@ tray-point video open [<name>] | delete <name> | info
 
 `tray-doc` is an alias for `tray-point doc`, `tray-video` for `tray-point video`.
 
+Language: every command prints English on an English machine and Korean on a Korean one.
+`--lang en` / `--lang ko` on any command overrides the environment (`TRAY_LANG`), which
+overrides the OS locale. This applies to help, results, errors and validation output, and to
+the MCP server's instructions, tool descriptions and tool results. Grammar documentation
+(`schema`) and document template bodies are not translated — see [`i18n.md`](i18n.md).
+
 Rules the CLI enforces:
 
 - `write` refuses a document that introduces new syntax errors, and keeps a backup of the

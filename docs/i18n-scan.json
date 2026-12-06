@@ -1,125 +1,1034 @@
 {
  "total": 0,
- "screens": [
-  {
-   "label": "home",
-   "href": "/",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "deck editor",
-   "href": "/?deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "deck: AI panel",
-   "href": "/?deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "deck: export menu",
-   "href": "/?deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "deck: AI chat",
-   "href": "/?deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "deck: present + help",
-   "href": "/?deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "presenter view",
-   "href": "/?view=presenter&deck=welcome-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "document editor",
-   "href": "/?doc=sample-report-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "document: AI panel",
-   "href": "/?doc=sample-report-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "document: export menu",
-   "href": "/?doc=sample-report-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "document: AI chat",
-   "href": "/?doc=sample-report-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "sheet editor",
-   "href": "/?sheet=sample-budget-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "sheet: export menu",
-   "href": "/?sheet=sample-budget-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "sheet: code + add sheet",
-   "href": "/?sheet=sample-budget-en",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video editor",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video: Output",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video: Color",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video: Audio",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video: AI",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
-  },
-  {
-   "label": "video: new project",
-   "href": "/?cut=Autumn%20vlog",
-   "left": [],
-   "errors": []
+ "app": {
+  "total": 0,
+  "screens": [
+   {
+    "label": "home",
+    "href": "/",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "deck editor",
+    "href": "/?deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "deck: AI panel",
+    "href": "/?deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "deck: export menu",
+    "href": "/?deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "deck: AI chat",
+    "href": "/?deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "deck: present + help",
+    "href": "/?deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "presenter view",
+    "href": "/?view=presenter&deck=welcome-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "document editor",
+    "href": "/?doc=sample-report-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "document: AI panel",
+    "href": "/?doc=sample-report-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "document: export menu",
+    "href": "/?doc=sample-report-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "document: AI chat",
+    "href": "/?doc=sample-report-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "sheet editor",
+    "href": "/?sheet=sample-budget-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "sheet: export menu",
+    "href": "/?sheet=sample-budget-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "sheet: code + add sheet",
+    "href": "/?sheet=sample-budget-en",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video editor",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video: Output",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video: Color",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video: Audio",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video: AI",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   },
+   {
+    "label": "video: new project",
+    "href": "/?cut=Autumn%20vlog",
+    "left": [],
+    "errors": []
+   }
+  ]
+ },
+ "cli": {
+  "total": 0,
+  "cases": [
+   {
+    "label": "help (--help)",
+    "args": [
+     "--help"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "help (no command)",
+    "args": [],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "list",
+    "args": [
+     "list"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "outline",
+    "args": [
+     "outline",
+     "welcome-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "validate (clean)",
+    "args": [
+     "validate",
+     "welcome-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "validate (broken)",
+    "args": [
+     "validate",
+     "broken"
+    ],
+    "expect": "en",
+    "status": 2,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "new deck",
+    "args": [
+     "new",
+     "quarterly",
+     "--title",
+     "Quarterly report"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "new deck (already exists)",
+    "args": [
+     "new",
+     "quarterly",
+     "--title",
+     "Quarterly report"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "outline (new deck)",
+    "args": [
+     "outline",
+     "quarterly"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "slide add",
+    "args": [
+     "slide",
+     "add",
+     "quarterly",
+     "--json",
+     "{\"layout\":\"center\",\"title\":\"Added from the CLI\"}"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "slide set (missing)",
+    "args": [
+     "slide",
+     "set",
+     "quarterly",
+     "99",
+     "--json",
+     "{\"title\":\"x\"}"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "slide rm (missing)",
+    "args": [
+     "slide",
+     "rm",
+     "quarterly",
+     "99"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "theme (unknown)",
+    "args": [
+     "theme",
+     "quarterly",
+     "nope"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "cat (missing deck)",
+    "args": [
+     "cat",
+     "nope"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "write (errors refused)",
+    "args": [
+     "write",
+     "quarterly",
+     "--file",
+     "broken.tp.html"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "slide add (bad json)",
+    "args": [
+     "slide",
+     "add",
+     "quarterly",
+     "--json",
+     "{oops"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "undo",
+    "args": [
+     "undo",
+     "quarterly"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "history",
+    "args": [
+     "history",
+     "quarterly"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "export html",
+    "args": [
+     "export",
+     "welcome-en",
+     "--format",
+     "html",
+     "--out",
+     "out/welcome.html"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "export (bad format)",
+    "args": [
+     "export",
+     "welcome-en",
+     "--format",
+     "nope"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "info",
+    "args": [
+     "info"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "check (clean deck)",
+    "args": [
+     "check",
+     "welcome-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "check (layout problems)",
+    "args": [
+     "check",
+     "overflow"
+    ],
+    "expect": "en",
+    "status": 2,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "goto (no server)",
+    "args": [
+     "goto",
+     "welcome-en",
+     "2"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "unknown command",
+    "args": [
+     "bogus"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc list",
+    "args": [
+     "doc",
+     "list"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc outline",
+    "args": [
+     "doc",
+     "outline",
+     "sample-report-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc outline (english source)",
+    "args": [
+     "doc",
+     "outline",
+     "english"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc blocks (english source)",
+    "args": [
+     "doc",
+     "blocks",
+     "english"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc validate (english source)",
+    "args": [
+     "doc",
+     "validate",
+     "english"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc validate (clean)",
+    "args": [
+     "doc",
+     "validate",
+     "sample-report-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc validate (broken)",
+    "args": [
+     "doc",
+     "validate",
+     "broken-doc"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc new",
+    "args": [
+     "doc",
+     "new",
+     "guide",
+     "--template",
+     "report",
+     "--title",
+     "Team guide"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc blocks",
+    "args": [
+     "doc",
+     "blocks",
+     "english"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc block add",
+    "args": [
+     "doc",
+     "block",
+     "add",
+     "guide",
+     "--at",
+     "2"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc block set (missing)",
+    "args": [
+     "doc",
+     "block",
+     "set",
+     "guide",
+     "999",
+     "--json",
+     "{}"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc vars",
+    "args": [
+     "doc",
+     "vars",
+     "guide",
+     "--set",
+     "school=Traygo"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc export md",
+    "args": [
+     "doc",
+     "export",
+     "guide",
+     "--format",
+     "md",
+     "--out",
+     "out/guide.md"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc export (bad format)",
+    "args": [
+     "doc",
+     "export",
+     "guide",
+     "--format",
+     "nope"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc undo",
+    "args": [
+     "doc",
+     "undo",
+     "guide"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc history",
+    "args": [
+     "doc",
+     "history",
+     "guide"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc templates",
+    "args": [
+     "doc",
+     "templates"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc check (needs a browser)",
+    "args": [
+     "doc",
+     "check",
+     "sample-report-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "doc (missing name)",
+    "args": [
+     "doc",
+     "outline"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet list",
+    "args": [
+     "sheet",
+     "list"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet outline",
+    "args": [
+     "sheet",
+     "outline",
+     "sample-budget-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet get",
+    "args": [
+     "sheet",
+     "get",
+     "sample-budget-en",
+     "Budget!A1:C3"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet calc",
+    "args": [
+     "sheet",
+     "calc",
+     "sample-budget-en",
+     "--expr",
+     "=SUM(Budget!B2:B3)"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet validate (clean)",
+    "args": [
+     "sheet",
+     "validate",
+     "sample-budget-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet check (clean)",
+    "args": [
+     "sheet",
+     "check",
+     "sample-budget-en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet validate (broken)",
+    "args": [
+     "sheet",
+     "validate",
+     "broken-sheet"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet check (broken)",
+    "args": [
+     "sheet",
+     "check",
+     "broken-sheet"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet new",
+    "args": [
+     "sheet",
+     "new",
+     "ledger",
+     "--template",
+     "blank"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet set",
+    "args": [
+     "sheet",
+     "set",
+     "ledger",
+     "Sheet1!A1",
+     "Revenue"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet outline (new)",
+    "args": [
+     "sheet",
+     "outline",
+     "ledger"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet import csv",
+    "args": [
+     "sheet",
+     "import",
+     "data.csv",
+     "--as",
+     "imported"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet import (missing file)",
+    "args": [
+     "sheet",
+     "import",
+     "missing.csv",
+     "--as",
+     "x"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet export csv",
+    "args": [
+     "sheet",
+     "export",
+     "ledger",
+     "--format",
+     "csv",
+     "--out",
+     "out/ledger.csv"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet history",
+    "args": [
+     "sheet",
+     "history",
+     "ledger"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet get (missing)",
+    "args": [
+     "sheet",
+     "get",
+     "nope",
+     "A1:B2"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "sheet (missing name)",
+    "args": [
+     "sheet",
+     "outline"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video list",
+    "args": [
+     "video",
+     "list"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video new",
+    "args": [
+     "video",
+     "new",
+     "vlog",
+     "--title",
+     "Autumn vlog"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video validate (clean)",
+    "args": [
+     "video",
+     "validate",
+     "vlog"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video validate (broken)",
+    "args": [
+     "video",
+     "validate",
+     "broken-video"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video info",
+    "args": [
+     "video",
+     "info"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video cat (missing)",
+    "args": [
+     "video",
+     "cat",
+     "nope"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video write (errors refused)",
+    "args": [
+     "video",
+     "write",
+     "vlog",
+     "--file",
+     "broken.cut.html"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video delete",
+    "args": [
+     "video",
+     "delete",
+     "vlog"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "video (missing name)",
+    "args": [
+     "video",
+     "validate"
+    ],
+    "expect": "en",
+    "status": 1,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "TRAY_LANG=ko keeps the source language",
+    "args": [
+     "list"
+    ],
+    "expect": "ko",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "--lang en beats TRAY_LANG=ko",
+    "args": [
+     "list",
+     "--lang",
+     "en"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   },
+   {
+    "label": "OS locale (en_US.UTF-8) picks English",
+    "args": [
+     "list"
+    ],
+    "expect": "en",
+    "status": 0,
+    "left": [],
+    "notKorean": false
+   }
+  ],
+  "mcp": {
+   "status": 0,
+   "left": []
   }
- ]
+ }
 }

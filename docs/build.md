@@ -34,9 +34,10 @@ node bin/tray-point.js serve --root my-workspace --open
 
 ```bash
 node test/run-node.js                        # 73 tests: parser, pagination, formulas, exporters, API, proxy
+node test/run-i18n-cli.js                    # 9 tests: language switch + 72 CLI commands / 16 MCP calls in English
 NODE_PATH=$(npm root -g) node test/run-browser.js   # 34 tests: editor, presenter, sheet, video iframe
 NODE_PATH=$(npm root -g) node test/run-i18n.js      # 6 tests: language detection, switch, untranslated scan
-NODE_PATH=$(npm root -g) node scripts/i18n-scan.js  # opens 20 screens in English and fails on Korean UI text
+NODE_PATH=$(npm root -g) node scripts/i18n-scan.js  # 20 screens + CLI/MCP in English, fails on Korean text
 ```
 
 The browser suites need Playwright. On a fresh machine:

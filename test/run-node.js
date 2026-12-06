@@ -15,6 +15,9 @@ const ops = require(path.join(root, 'server/ops.js'));
 const { createServer } = require(path.join(root, 'server/server.js'));
 const { exportHtml } = require(path.join(root, 'server/exporter.js'));
 const CLI = path.join(root, 'bin/tray-point.js');
+// The CLI now speaks the machine's language (OS locale, --lang, TRAY_LANG). These tests
+// assert the Korean source text, so they pin the source language for their child processes.
+process.env.TRAY_LANG = 'ko';
 
 let passed = 0, failed = 0; const failures = [];
 const queue = [];

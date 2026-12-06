@@ -12,17 +12,16 @@ const docTools = require('./doc-tools.js');
 const sheetOps = require('./sheet-ops.js');
 const sheetTools = require('./sheet-tools.js');
 const S = require('../engine/schema.js');
+const I = require('../engine/i18n-messages.js');
+const t = I.t, tr = I.tr;
 const videoOps = () => require('./cut-ops.js');
 
-const INSTRUCTIONS = `TRAY Point: 코드(HTML 비슷한 <deck><slide> 마크업)로 발표 자료를 만드는 도구입니다.
+// One paragraph per subject; translated as a whole so the MCP client gets one language.
+const INSTRUCTIONS_PARAGRAPHS = [`TRAY Point: 코드(HTML 비슷한 <deck><slide> 마크업)로 발표 자료를 만드는 도구입니다.
 권장 작업 순서: get_schema(문법 확인) → new_deck → add_slide(spec 또는 source)로 슬라이드를 하나씩 추가 → validate_deck(문법 검사) → check_layout(넘침 검사) → screenshot(이미지를 직접 보고 디자인 점검) → 필요하면 update_slide로 수정.
-슬라이드 번호는 1부터 시작합니다. 실수하면 undo로 되돌릴 수 있습니다. 사용자는 화면에서 실시간으로 결과를 보고 그대로 발표합니다.
-
-코셀(시트, .cs.html)도 같은 프로그램에서 다룹니다. 권장 순서: sheet_schema(문법·함수) → sheet_new(template: budget|grades|inventory|survey|schedule|blank) → sheet_set/sheet_get → sheet_validate → sheet_check → sheet_screenshot → sheet_export(xlsx|csv|tsv|md|html|pdf). 계산은 직접 하지 말고 반드시 수식을 쓰세요(값 하드코딩 금지). 합계·평균·비율은 =SUM()/=AVERAGE()/=ROUND() 같은 수식으로 넣고, sheet_get --values 로 계산 결과를 확인합니다. 행·열 번호는 1부터, 열은 A부터입니다. 행·열을 넣고 빼면 수식 참조는 자동으로 갱신됩니다. sheet_undo 로 되돌립니다.
-
-코글(문서, .kg.html)도 같은 프로그램에서 다룹니다. 권장 순서: doc_schema(문법) → doc_new(template: report|official|paper|resume|plan|letter) → doc_block_add/set/rm/mv 로 블록을 추가·수정 → doc_validate(오류) → doc_check_layout(쪽 넘침·고아 제목·깨진 그림) → doc_screenshot(이미지를 직접 확인) → doc_export(pdf/docx/hwpx/md/txt). 블록 번호는 1부터입니다. 문서도 doc_undo 로 되돌립니다.
-
-영상(TRAY Cut, .cut.html)은 같은 폴더에서 video_list/video_new/video_read/video_write/video_validate 로 다룹니다. 문법은 video_schema 로 확인하고(태그·속성·프리셋), 편집은 프로젝트 코드(<cut><timeline><track><clip>…)를 video_write 로 덮어쓰는 방식입니다. 미리보기·렌더·받아쓰기 분석 같은 깊은 기능은 TRAY Cut CLI 를 쓰세요: \`node "<설치폴더>/third_party/tray-cut/bin/tray-cut.js" --dir "<작업폴더>" preview|render|analyze <이름>\`. 렌더에는 ffmpeg 가 필요합니다. 원본 영상(raw/)은 절대 고치지 마세요.`;
+슬라이드 번호는 1부터 시작합니다. 실수하면 undo로 되돌릴 수 있습니다. 사용자는 화면에서 실시간으로 결과를 보고 그대로 발표합니다.`, `코셀(시트, .cs.html)도 같은 프로그램에서 다룹니다. 권장 순서: sheet_schema(문법·함수) → sheet_new(template: budget|grades|inventory|survey|schedule|blank) → sheet_set/sheet_get → sheet_validate → sheet_check → sheet_screenshot → sheet_export(xlsx|csv|tsv|md|html|pdf). 계산은 직접 하지 말고 반드시 수식을 쓰세요(값 하드코딩 금지). 합계·평균·비율은 =SUM()/=AVERAGE()/=ROUND() 같은 수식으로 넣고, sheet_get --values 로 계산 결과를 확인합니다. 행·열 번호는 1부터, 열은 A부터입니다. 행·열을 넣고 빼면 수식 참조는 자동으로 갱신됩니다. sheet_undo 로 되돌립니다.`, `코글(문서, .kg.html)도 같은 프로그램에서 다룹니다. 권장 순서: doc_schema(문법) → doc_new(template: report|official|paper|resume|plan|letter) → doc_block_add/set/rm/mv 로 블록을 추가·수정 → doc_validate(오류) → doc_check_layout(쪽 넘침·고아 제목·깨진 그림) → doc_screenshot(이미지를 직접 확인) → doc_export(pdf/docx/hwpx/md/txt). 블록 번호는 1부터입니다. 문서도 doc_undo 로 되돌립니다.`, `영상(TRAY Cut, .cut.html)은 같은 폴더에서 video_list/video_new/video_read/video_write/video_validate 로 다룹니다. 문법은 video_schema 로 확인하고(태그·속성·프리셋), 편집은 프로젝트 코드(<cut><timeline><track><clip>…)를 video_write 로 덮어쓰는 방식입니다. 미리보기·렌더·받아쓰기 분석 같은 깊은 기능은 TRAY Cut CLI 를 쓰세요: \`node "<설치폴더>/third_party/tray-cut/bin/tray-cut.js" --dir "<작업폴더>" preview|render|analyze <이름>\`. 렌더에는 ffmpeg 가 필요합니다. 원본 영상(raw/)은 절대 고치지 마세요.`];
+const INSTRUCTIONS = INSTRUCTIONS_PARAGRAPHS.join('\n\n');
+const instructions = () => INSTRUCTIONS_PARAGRAPHS.map(p => t(p)).join('\n\n');
 
 const D = { type: 'string', description: '덱 이름 (확장자 .tp.html 제외)' };
 const DK = { type: 'string', description: '문서 이름 (확장자 .kg.html 제외)' };
@@ -98,10 +97,23 @@ const TOOLS = [
 
 async function callTool(ws, name, a) {
   a = a || {};
-  const text = o => ({ content: [{ type: 'text', text: typeof o === 'string' ? o : JSON.stringify(o, null, 2) }] });
+  // Only message-shaped fields are translated: names, titles, cell values and source code
+  // are the user's own words and must come back exactly as they went in.
+  const MESSAGE_KEYS = ['message', 'hint', 'note', 'warnings'];
+  const localize = (value, key) => {
+    if (Array.isArray(value)) return value.map(x => localize(x, key));
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const k of Object.keys(value)) out[k] = localize(value[k], k);
+      return out;
+    }
+    if (typeof value === 'string' && MESSAGE_KEYS.includes(key)) return tr(value);
+    return value;
+  };
+  const text = o => ({ content: [{ type: 'text', text: typeof o === 'string' ? o : JSON.stringify(localize(o), null, 2) }] });
   switch (name) {
     case 'list_decks': return text(ops.listDecks(ws));
-    case 'get_schema': { const r = S.describe(a.tag || undefined); if (!r) throw new ops.OpError(`알 수 없는 태그 "${a.tag}"`); return text(r); }
+    case 'get_schema': { const r = S.describe(a.tag || undefined); if (!r) throw new ops.OpError(t('알 수 없는 태그 "{tag}"', { tag: a.tag })); return text(r); }
     case 'new_deck': return text(ops.newDeck(ws, a.deck, { title: a.title, theme: a.theme }));
     case 'read_deck': return text(ops.readDeck(ws, a.deck).source);
     case 'write_deck': return text(ops.writeDeck(ws, a.deck, a.source));
@@ -120,11 +132,11 @@ async function callTool(ws, name, a) {
     case 'screenshot': {
       const r = await tools.shot(ws, a.deck, { slide: a.slide, theme: a.theme });
       const data = fs.readFileSync(r.files[0]).toString('base64');
-      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: `슬라이드 ${r.slides[0]} 스크린샷 (${r.files[0]})` }] };
+      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: t('슬라이드 {n} 스크린샷 ({file})', { n: r.slides[0], file: r.files[0] }) }] };
     }
     // ── 코글(문서) ──
     case 'doc_list': return text(docOps.listDocs(ws));
-    case 'doc_schema': { const DS = require('../engine/doc-schema.js'); const r = DS.describe(a.tag || undefined); if (!r) throw new ops.OpError(`알 수 없는 태그 "${a.tag}"`); return text(r); }
+    case 'doc_schema': { const DS = require('../engine/doc-schema.js'); const r = DS.describe(a.tag || undefined); if (!r) throw new ops.OpError(t('알 수 없는 태그 "{tag}"', { tag: a.tag })); return text(r); }
     case 'doc_new': return text(docOps.newDoc(ws, a.name, { template: a.template, title: a.title, author: a.author }));
     case 'doc_read': return text(docOps.readDoc(ws, a.name).source);
     case 'doc_write': return text(docOps.writeDoc(ws, a.name, a.source));
@@ -142,11 +154,11 @@ async function callTool(ws, name, a) {
     case 'doc_screenshot': {
       const r = await docTools.shot(ws, a.name, { page: a.page || 1 });
       const data = fs.readFileSync(r.file).toString('base64');
-      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: `문서 ${a.name} ${r.page}쪽 스크린샷 (${r.file})` }] };
+      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: t('문서 {name} {page}쪽 스크린샷 ({file})', { name: a.name, page: r.page, file: r.file }) }] };
     }
     // ── 코셀(시트) ──
     case 'sheet_list': return text(sheetOps.listSheets(ws));
-    case 'sheet_schema': { const SS = require('../engine/sheet-schema.js'); const r = SS.describe(a.tag || undefined); if (!r) throw new ops.OpError(`알 수 없는 태그/함수 "${a.tag}"`); return text(r); }
+    case 'sheet_schema': { const SS = require('../engine/sheet-schema.js'); const r = SS.describe(a.tag || undefined); if (!r) throw new ops.OpError(t('알 수 없는 태그/함수 "{tag}"', { tag: a.tag })); return text(r); }
     case 'sheet_new': return text(sheetOps.newSheet(ws, a.name, { template: a.template }));
     case 'sheet_read': return text(sheetOps.load(ws, a.name).source);
     case 'sheet_write': return text(sheetOps.writeSheet(ws, a.name, a.source));
@@ -160,7 +172,7 @@ async function callTool(ws, name, a) {
     case 'sheet_remove_sheet': return text(sheetOps.removeSheet(ws, a.name, a.sheet));
     case 'sheet_format': {
       const attrs = Object.entries(a.attrs || {}).map(([k, v]) => `${k}="${String(v).replace(/"/g, '&quot;')}"`).join(' ');
-      if (!a.attrs || !a.attrs.range) throw new ops.OpError('attrs.range 가 필요합니다.');
+      if (!a.attrs || !a.attrs.range) throw new ops.OpError(t('attrs.range 가 필요합니다.'));
       return text(sheetOps.addTag(ws, a.name, a.sheet, `<${a.kind} ${attrs}/>`));
     }
     case 'sheet_calc': return text(sheetOps.calc(ws, a.name, a.expr, a.sheet));
@@ -180,11 +192,25 @@ async function callTool(ws, name, a) {
     case 'sheet_screenshot': {
       const r = await sheetTools.shot(ws, a.name, { sheetName: a.sheet, range: a.range });
       const data = fs.readFileSync(r.file).toString('base64');
-      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: `시트 ${a.name} 스크린샷 (${r.file})` }] };
+      return { content: [{ type: 'image', data, mimeType: 'image/png' }, { type: 'text', text: t('시트 {name} 스크린샷 ({file})', { name: a.name, file: r.file }) }] };
     }
-    default: throw new ops.OpError(`알 수 없는 도구: ${name}`);
+    default: throw new ops.OpError(t('알 수 없는 도구: {name}', { name }));
   }
 }
+
+// The tool table above is written in Korean (the source language). A tools/list response
+// is translated here, descriptions only — tool names and JSON schema stay as they are.
+function localizeDescriptions(node, key) {
+  if (Array.isArray(node)) return node.map(x => localizeDescriptions(x, key));
+  if (node && typeof node === 'object') {
+    const out = {};
+    for (const k of Object.keys(node)) out[k] = localizeDescriptions(node[k], k);
+    return out;
+  }
+  if (typeof node === 'string' && (key === 'description' || key === 'title')) return tr(node);
+  return node;
+}
+const localizedTools = () => TOOLS.map(tool => localizeDescriptions(tool));
 
 function serve(ws, io) {
   io = io || { stdin: process.stdin, stdout: process.stdout, stderr: process.stderr };
@@ -197,14 +223,14 @@ function serve(ws, io) {
     const isReq = id !== undefined && id !== null;
     try {
       switch (method) {
-        case 'initialize': return ok(id, { protocolVersion: (params && params.protocolVersion) || '2024-11-05', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'tray-point', version }, instructions: INSTRUCTIONS });
+        case 'initialize': return ok(id, { protocolVersion: (params && params.protocolVersion) || '2024-11-05', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'tray-point', version }, instructions: instructions() });
         case 'ping': return ok(id, {});
-        case 'tools/list': return ok(id, { tools: TOOLS });
+        case 'tools/list': return ok(id, { tools: localizedTools() });
         case 'tools/call': {
           try { return ok(id, await callTool(ws, params.name, params.arguments)); }
           catch (e) {
-            const extra = e.extra && e.extra.diagnostics ? '\n' + JSON.stringify(e.extra.diagnostics.slice(0, 12), null, 2) : '';
-            return ok(id, { isError: true, content: [{ type: 'text', text: (e.message || String(e)) + extra }] });
+            const extra = e.extra && e.extra.diagnostics ? '\n' + JSON.stringify(e.extra.diagnostics.slice(0, 12).map(d => Object.assign({}, d, { message: tr(d.message) })), null, 2) : '';
+            return ok(id, { isError: true, content: [{ type: 'text', text: tr(e.message || String(e)) + extra }] });
           }
         }
         case 'resources/list': return ok(id, { resources: [] });
@@ -225,7 +251,7 @@ function serve(ws, io) {
     }
   });
   io.stdin.on('end', () => process.exit(0));
-  io.stderr.write(`[tray-point mcp] 준비됨 · 작업 폴더: ${ws.root}\n`);
+  io.stderr.write(t('[tray-point mcp] 준비됨 · 작업 폴더: {root}', { root: ws.root }) + '\n');
 }
 
-module.exports = { serve, callTool, TOOLS, INSTRUCTIONS };
+module.exports = { serve, callTool, TOOLS, INSTRUCTIONS, instructions, localizedTools };

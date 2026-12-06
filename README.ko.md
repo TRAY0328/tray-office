@@ -181,6 +181,9 @@ npm install && npm run dist               # Windows .exe (electron-builder, asar
 로케일이면 한국어, 그 밖에는 영어), 오른쪽 위 톱니바퀴(**설정 → 언어**)에서 바꿀 수 있습니다.
 선택은 이 기기에 저장되어 다시 켜도 유지됩니다. 문서 자체의 언어는 문서의 `lang`을 따릅니다.
 
+터미널(CLI)과 MCP 서버도 같은 규칙을 따릅니다. `tray-point`는 한국어 로케일이면 한국어, 그
+밖이면 영어로 출력하고 `--lang en|ko`(또는 `TRAY_LANG`)로 직접 고를 수 있습니다.
+
 <p>
   <img src="docs/screenshots/ko-home.png" alt="한국어 시작 화면" width="49%">
   <img src="docs/screenshots/en-home.png" alt="영어 시작 화면" width="49%">

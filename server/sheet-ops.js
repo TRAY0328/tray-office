@@ -587,7 +587,11 @@ function templateNames() { return ['budget', 'grades', 'inventory', 'survey', 's
 function templateSource(name) {
   const f = path.join(__dirname, '..', 'engine', 'templates', name + '.cs.html');
   if (!fs.existsSync(f)) throw new OpError(`템플릿 "${name}"이(가) 없습니다. (가능: ${templateNames().join(', ')})`);
-  return fs.readFileSync(f, 'utf8');
+  const src = fs.readFileSync(f, 'utf8');
+  // The blank sheet carries nothing but a title; in English mode that title should be English.
+  // The other templates are Korean sample content (like the sample documents), left as written.
+  if (name === 'blank') return src.replace(/<book title="[^"]*"/, `<book title="${require('../engine/i18n-messages.js').t('새 시트')}"`);
+  return src;
 }
 function newSheet(ws, name, opts) {
   opts = opts || {};

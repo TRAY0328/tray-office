@@ -1,0 +1,1380 @@
+{
+ "name": "English (terminal and MCP)",
+ "htmlLang": "en",
+ "strings": {
+  "TRAY Point CLI": "TRAY Point CLI",
+  "기본": "Basics",
+  "슬라이드 (번호는 1부터)": "Slides (numbers start at 1)",
+  "검사 · 확인": "Check",
+  "내보내기": "Export",
+  "문서 (코글 · .kg.html)": "Documents (Cogle · .kg.html)",
+  "시트 (코셀 · .cs.html)": "Spreadsheets (Cosel · .cs.html)",
+  "영상 (TRAY Cut · .cut.html)": "Video (TRAY Cut · .cut.html)",
+  "연동": "Integration",
+  "화면(편집기/발표)을 엽니다": "Open the window (editor and presenter)",
+  "덱 목록": "List presentations",
+  "새 덱": "New presentation",
+  "슬라이드 목록(번호·제목·요소·클릭단계)": "Slide list (number, title, elements, click steps)",
+  "코드 보기 (전체 또는 한 장)": "Show the code (whole deck or one slide)",
+  "덱 전체를 덮어쓰기 (오류가 있으면 거부)": "Replace the whole deck (refused if it has errors)",
+  "문법 문서 (AI는 코드 쓰기 전에 읽으세요)": "Grammar reference (read it before writing code)",
+  "문법 검사 (줄 번호 포함)": "Grammar check (with line numbers)",
+  "실제 렌더링으로 넘침·깨짐 검사 (Chrome/Edge 필요)": "Render and check for overflow and breakage (needs Chrome/Edge)",
+  "스크린샷 PNG": "PNG screenshot",
+  "되돌리기": "Undo",
+  "장/절 구조·그림·표·각주 개수": "Chapters, sections, figures, tables, footnotes",
+  "(블록 번호는 1부터)": "(block numbers start at 1)",
+  "종료코드 0/2": "exit code 0/2",
+  "쪽 넘침·고아 제목·깨진 그림 점검 (Chrome/Edge)": "Check page overflow, orphan headings and broken figures (Chrome/Edge)",
+  "시트 목록·사용 범위·수식 수·오류 수·이름 정의": "Sheets, used ranges, formula and error counts, defined names",
+  "문법·수식·순환·깨진 참조 (종료코드 0/2)": "Grammar, formulas, cycles, broken references (exit code 0/2)",
+  "숫자-문자열·빈 머리글·중복 키·범위 불일치": "Numbers stored as text, empty headers, duplicate keys, range mismatches",
+  "프로젝트 코드 덮어쓰기 (오류가 늘면 거부)": "Replace the project code (refused if the error count grows)",
+  "문법·참조 검사 (종료코드 0/2)": "Grammar and reference check (exit code 0/2)",
+  "TRAY Cut 문법(JSON)": "TRAY Cut grammar (JSON)",
+  "브라우저에서 편집 화면 열기 (tray-point serve 실행 중일 때)": "Open the editor in a browser (while `tray-point serve` runs)",
+  "프로젝트 삭제 (파일만)": "Delete a project (file only)",
+  "ffmpeg 준비 상태·TRAY Cut 버전": "ffmpeg status and TRAY Cut version",
+  "MCP 서버(stdio)로 실행": "Run as an MCP server (stdio)",
+  "열려 있는 화면을 N번 슬라이드로 이동 (서버 실행 중일 때)": "Move the open window to slide N (while the server runs)",
+  "경로·MCP 설정 JSON 출력": "Print paths and the MCP configuration JSON",
+  "공통 옵션:  --root <workspace>   --json (JSON으로 출력)   --lang en|ko": "Common options:  --root <workspace>   --json (machine-readable)   --lang en|ko",
+  "slide 명세(JSON) 예:": "Slide spec (JSON) example:",
+  "{\"layout\":\"two-col\",\"title\":\"제목\",\"bullets\":[\"하나\",\"둘\"],\"steps\":true,\"notes\":\"발표 노트\"}": "{\"layout\":\"two-col\",\"title\":\"Title\",\"bullets\":[\"one\",\"two\"],\"steps\":true,\"notes\":\"speaker notes\"}",
+  "오류": "error",
+  "경고": "warning",
+  "참고": "info",
+  "경고:": "Warnings:",
+  "경고: ": "Warning: ",
+  "문제 없음": "no problems",
+  "통과": "passed",
+  "문제": "problems",
+  "노트 있음": "has notes",
+  "(제목 없음)": "(untitled)",
+  "(종료: Ctrl+C)": "(quit: Ctrl+C)",
+  "(템플릿 없음)": "(no templates)",
+  "(이전 버전 없음)": "(no earlier versions)",
+  "없음 — PATH 또는 TRAY_CUT_FFMPEG": "not found — set PATH or TRAY_CUT_FFMPEG",
+  "validate 0오류": "validate: 0 errors",
+  "attrs.range 가 필요합니다.": "attrs.range is required.",
+  "클립  오류  제목": "Clips  Errors  Title",
+  "이름": "Name",
+  "시트": "Sheet",
+  "칸": "Cells",
+  "수식": "Formulas",
+  "제목": "Title",
+  "덱이 없습니다. `tray-point new <name>` 으로 만드세요.": "No presentations yet. Create one with `tray-point new <name>`.",
+  "문서가 없습니다. `tray-point doc new <name>` 으로 만드세요.": "No documents yet. Create one with `tray-point doc new <name>`.",
+  "시트가 없습니다. `tray-point sheet new <name> --template budget` 으로 만드세요.": "No spreadsheets yet. Create one with `tray-point sheet new <name> --template budget`.",
+  "영상 프로젝트가 없습니다. `tray-point video new <name>` 으로 만드세요.": "No video projects yet. Create one with `tray-point video new <name>`.",
+  "입력이 없습니다. --file 경로, --json '{...}', 또는 표준입력으로 전달하세요.": "No input. Pass --file <path>, --json '{...}', or pipe the content on stdin.",
+  "--range A1:B2 가 필요합니다.": "--range A1:B2 is required.",
+  "--set 이름=값 형태로 지정하세요. 예: --set 학교명=트레이고": "Use --set name=value. Example: --set school=Traygo",
+  "--as <name> 이 필요합니다. 예: tray-point sheet import data.xlsx --as Sales": "--as <name> is required. Example: tray-point sheet import data.xlsx --as Sales",
+  "이동할 위치가 필요합니다. (--to 또는 마지막 인자)": "A target position is required. (--to or the last argument)",
+  "doc 하위 명령: schema | templates | new | list | cat | write | outline | blocks | block | vars | validate | check | shot | export | undo | history": "doc subcommands: schema | templates | new | list | cat | write | outline | blocks | block | vars | validate | check | shot | export | undo | history",
+  "doc block 하위 명령: add | set | rm | mv": "doc block subcommands: add | set | rm | mv",
+  "slide 하위 명령: add | set | rm | mv | dup": "slide subcommands: add | set | rm | mv | dup",
+  "sheet 하위 명령: add | rm | rename | mv": "sheet subcommands: add | rm | rename | mv",
+  "sheet 하위 명령: schema | templates | new | list | cat | write | outline | get | set | row | col | sheet | style | format | cond | validate | check | calc | shot | import | export | undo | history": "sheet subcommands: schema | templates | new | list | cat | write | outline | get | set | row | col | sheet | style | format | cond | validate | check | calc | shot | import | export | undo | history",
+  "video 하위 명령: list | new | cat | write | validate | schema | open | delete | info": "video subcommands: list | new | cat | write | validate | schema | open | delete | info",
+  "문서 이름": "document name",
+  "시트 이름": "sheet name",
+  "덱 이름": "deck name",
+  "영상 이름": "video name",
+  "새 시트 이름": "new sheet name",
+  "새 이름": "new name",
+  "이동할 시트 이름": "target sheet name",
+  "범위(예: 성적!B2)": "range (e.g. Grades!B2)",
+  "행 번호": "row number",
+  "블록 번호": "block number",
+  "슬라이드 번호": "slide number",
+  "테마": "theme",
+  "오류 수": "Errors",
+  "셀 주소(A1)": "a cell address (A1)",
+  "범위(A1:B5)": "a range (A1:B5)",
+  "<cut>…</cut> 전체 코드": "The whole <cut>…</cut> code",
+  "<deck>…</deck> 전체 코드": "The whole <deck>…</deck> code",
+  "<vars> 변수 값을 바꿉니다(없으면 추가).": "Change variable values in <vars> (adds them when missing).",
+  "PDF·단일 HTML·docx·hwpx·md·txt 로 내보냅니다.": "Export to PDF, single-file HTML, docx, hwpx, md or txt.",
+  "TRAY Cut 문법(<cut> 태그·속성·프리셋·fx)을 조회합니다. 영상 코드를 쓰기 전에 먼저 호출하세요.": "Look up the TRAY Cut grammar (<cut> tags, attributes, presets, fx). Call this before writing video code.",
+  "TRAY Point: 코드(HTML 비슷한 <deck><slide> 마크업)로 발표 자료를 만드는 도구입니다.\n권장 작업 순서: get_schema(문법 확인) → new_deck → add_slide(spec 또는 source)로 슬라이드를 하나씩 추가 → validate_deck(문법 검사) → check_layout(넘침 검사) → screenshot(이미지를 직접 보고 디자인 점검) → 필요하면 update_slide로 수정.\n슬라이드 번호는 1부터 시작합니다. 실수하면 undo로 되돌릴 수 있습니다. 사용자는 화면에서 실시간으로 결과를 보고 그대로 발표합니다.": "TRAY Point builds presentations from code (HTML-like <deck><slide> markup).\nRecommended order: get_schema (grammar) → new_deck → add_slide (spec or source) one slide at a time → validate_deck → check_layout → screenshot (look at the image and judge the design) → update_slide when needed.\nSlides are numbered from 1. undo takes back a mistake. The user watches the result live on screen and presents from it.",
+  "csv/tsv/xlsx 를 가져옵니다. warnings 를 반드시 읽으세요.": "Import csv/tsv/xlsx. Always read the warnings it returns.",
+  "n번 블록을 삭제합니다.": "Delete block n.",
+  "n번 블록을 새 코드로 교체합니다.": "Replace block n with new code.",
+  "xlsx/csv/tsv/md/html/pdf 로 내보냅니다.": "Export to xlsx/csv/tsv/md/html/pdf.",
+  "{ \"학교명\": \"트레이고\" } 형식": "{ \"school\": \"Traygo\" }",
+  "덱 이름 (확장자 .tp.html 제외)": "Deck name (without the .tp.html extension)",
+  "덱 전체 코드를 통째로 덮어씁니다(자동 백업됨). 오류가 있으면 거부합니다. 부분 수정은 add_slide/update_slide를 쓰세요.": "Replace the whole deck code (backed up automatically). Refused if it has errors. For partial edits use add_slide/update_slide.",
+  "덱 전체 테마를 바꿉니다.": "Change the theme of the whole deck.",
+  "덱의 전체 코드를 읽습니다.": "Read the deck's full code.",
+  "마지막 변경 이전 버전으로 되돌립니다.": "Go back to the version before the last change.",
+  "문법 검사: 알 수 없는 태그/속성, 잘못된 값, 끊어진 참조, 없는 이미지 파일 등을 줄 번호와 함께 알려줍니다.": "Grammar check: unknown tags or attributes, invalid values, broken references and missing image files, with line numbers.",
+  "문법 검사: 태그·속성 오타, 끊어진 참조, 변수 미정의, 없는 그림 파일을 줄 번호와 함께 알려줍니다.": "Grammar check: tag and attribute typos, broken references, undefined variables and missing figures, with line numbers.",
+  "문법·수식 오류·순환·깨진 참조를 검사합니다.": "Check grammar, formula errors, cycles and broken references.",
+  "문서 이름 (확장자 .kg.html 제외)": "Document name (without the .kg.html extension)",
+  "문서 전체 코드를 덮어씁니다(자동 백업). 오류가 있으면 거부합니다.": "Replace the whole document code (automatic backup). Refused if it has errors.",
+  "문서 한 쪽을 PNG 로 돌려줍니다. 이미지를 직접 보고 조판을 점검하세요.": "Return one document page as a PNG. Look at the image to check the typesetting.",
+  "문서를 마지막 변경 이전으로 되돌립니다.": "Take the document back to before the last change.",
+  "문서의 전체 코드를 읽습니다.": "Read the document's full code.",
+  "발표용 파일로 내보냅니다. html=인터넷 없이 열리는 단일 파일, pdf=PDF.": "Export a file to present with. html = one file that opens without the internet, pdf = PDF.",
+  "범위의 값/수식을 읽습니다. mode=values(기본)|formulas|json": "Read values or formulas of a range. mode=values (default)|formulas|json",
+  "블록을 추가합니다. at 이 없으면 맨 뒤. source 는 <p>…</p> 같은 코드 조각.": "Add a block. Without at it goes last. source is a code fragment such as <p>…</p>.",
+  "새 덱을 만듭니다.": "Create a new deck.",
+  "새 슬라이드가 갖게 될 번호": "The number the new slide will get",
+  "새 영상 프로젝트를 만듭니다(미디어 없는 3초 검은 화면 골격).": "Create a new video project (a 3-second black-screen skeleton with no media).",
+  "서식 태그를 추가합니다: kind=style|format|cond|validate|chart, attrs 는 해당 태그 속성(JSON). 예: {range:\"B2:D4\",type:\"number\",decimals:1}": "Add a formatting tag: kind=style|format|cond|validate|chart, attrs are that tag's attributes (JSON). Example: {range:\"B2:D4\",type:\"number\",decimals:1}",
+  "셀/범위에 값을 넣습니다. values 는 2차원 배열. 수식은 \"=SUM(B2:B3)\" 처럼 = 로 시작합니다.": "Write values into cells or a range. values is a 2-D array. Formulas start with =, like \"=SUM(B2:B3)\".",
+  "슬라이드 목록(번호·레이아웃·제목·요소·클릭 단계·노트)을 봅니다.": "See the slide list (number, layout, title, elements, click steps, notes).",
+  "슬라이드 순서를 바꿉니다.": "Reorder slides.",
+  "슬라이드 하나를 새 코드/spec으로 교체합니다.": "Replace one slide with new code or a spec.",
+  "슬라이드 하나의 코드를 읽습니다.": "Read the code of one slide.",
+  "슬라이드를 PNG 이미지로 렌더링해서 돌려줍니다. 이미지를 직접 보고 디자인을 점검하세요.": "Render a slide as a PNG image and return it. Look at the image to check the design.",
+  "슬라이드를 복제합니다(바로 뒤에 삽입).": "Duplicate a slide (inserted right after it).",
+  "슬라이드를 삭제합니다.": "Delete a slide.",
+  "슬라이드를 추가합니다. source(<slide>…</slide> 코드) 또는 spec(JSON: layout,title,subtitle,text,bullets,steps,image,body,notes,transition,bg,particles)로 지정. at이 없으면 맨 뒤.": "Add a slide, given as source (<slide>…</slide> code) or spec (JSON: layout,title,subtitle,text,bullets,steps,image,body,notes,transition,bg,particles). Without at it goes last.",
+  "시트 목록·사용 범위·수식 수·오류 수·이름 정의를 봅니다.": "See sheets, used ranges, formula and error counts, and defined names.",
+  "시트 이름을 바꿉니다(수식 참조도 갱신).": "Rename a sheet (formula references are updated too).",
+  "시트 전체 코드를 덮어씁니다(자동 백업). 오류가 있으면 거부합니다.": "Replace the whole sheet code (automatic backup). Refused if it has errors.",
+  "시트 전체 코드를 읽습니다.": "Read the sheet's full code.",
+  "시트를 PNG 로 렌더링해 돌려줍니다. 이미지를 직접 보고 확인하세요.": "Render the sheet as a PNG and return it. Look at the image to check it.",
+  "시트를 마지막 변경 이전으로 되돌립니다.": "Take the sheet back to before the last change.",
+  "시트를 삭제합니다(마지막 시트는 불가).": "Delete a sheet (the last sheet cannot be removed).",
+  "시트를 추가합니다.": "Add a sheet.",
+  "실제 브라우저로 렌더링해서 슬라이드 넘침·화면 밖 요소·깨진 이미지를 검사합니다.": "Render in a real browser and check for slide overflow, elements off screen and broken images.",
+  "실제로 렌더링해서 쪽 넘침·고아 제목·깨진 그림을 검사합니다. (Chrome/Edge 필요)": "Render for real and check page overflow, orphan headings and broken figures. (needs Chrome or Edge)",
+  "영상 프로젝트 코드 전체를 덮어씁니다(백업됨). 오류가 늘어나는 수정은 거부합니다.": "Replace the whole video project code (backed up). A change that adds errors is refused.",
+  "영상 프로젝트 파일을 삭제합니다.": "Delete a video project file.",
+  "영상 프로젝트(.cut.html) 목록(클립 수·오류 수·제목)을 봅니다.": "See video projects (.cut.html): clip count, error count, title.",
+  "영상 프로젝트의 문법·참조·미디어 존재를 검사합니다.": "Check a video project's grammar, references and media files.",
+  "영상 프로젝트의 전체 코드를 읽습니다.": "Read a video project's full code.",
+  "영상(TRAY Cut, .cut.html)은 같은 폴더에서 video_list/video_new/video_read/video_write/video_validate 로 다룹니다. 문법은 video_schema 로 확인하고(태그·속성·프리셋), 편집은 프로젝트 코드(<cut><timeline><track><clip>…)를 video_write 로 덮어쓰는 방식입니다. 미리보기·렌더·받아쓰기 분석 같은 깊은 기능은 TRAY Cut CLI 를 쓰세요: `node \"<설치폴더>/third_party/tray-cut/bin/tray-cut.js\" --dir \"<작업폴더>\" preview|render|analyze <이름>`. 렌더에는 ffmpeg 가 필요합니다. 원본 영상(raw/)은 절대 고치지 마세요.": "Video (TRAY Cut, .cut.html) lives in the same folder and is handled with video_list/video_new/video_read/video_write/video_validate. Check the grammar with video_schema (tags, attributes, presets); editing means overwriting the project code (<cut><timeline><track><clip>…) with video_write. For deeper work such as preview, render and transcription analysis use the TRAY Cut CLI: `node \"<install folder>/third_party/tray-cut/bin/tray-cut.js\" --dir \"<workspace>\" preview|render|analyze <name>`. Rendering needs ffmpeg. Never modify the source footage (raw/).",
+  "예: chart, diagram, slide": "e.g. chart, diagram, slide",
+  "예: cut, timeline, track, clip, output, transitions": "e.g. cut, timeline, track, clip, output, transitions",
+  "예: grid, chart, SUM": "e.g. grid, chart, SUM",
+  "예: p, table, fn, xref, chart": "e.g. p, table, fn, xref, chart",
+  "예: 성적!A1:E4": "e.g. Grades!A1:E4",
+  "예: 성적!B2 또는 성적!B2:D3": "e.g. Grades!B2 or Grades!B2:D3",
+  "작업 폴더의 모든 덱 목록(제목·슬라이드 수·테마)을 봅니다.": "See every deck in the workspace (title, slide count, theme).",
+  "장/절 구조·번호·그림·표·각주·참고문헌 개수를 봅니다.": "See chapter/section structure, numbering, figure, table, footnote and reference counts.",
+  "저장하지 않고 수식을 계산합니다(예: =SUM(성적!B2:B3)).": "Calculate a formula without saving it (e.g. =SUM(Grades!B2:B3)).",
+  "코글 문법(태그·속성·템플릿·번호 체계)을 조회합니다. 문서 코드를 쓰기 전에 먼저 호출하세요.": "Look up the Cogle grammar (tags, attributes, templates, numbering). Call this before writing document code.",
+  "코글 문서(.kg.html) 목록을 봅니다.": "See the Cogle documents (.kg.html) in the workspace.",
+  "코글(문서, .kg.html)도 같은 프로그램에서 다룹니다. 권장 순서: doc_schema(문법) → doc_new(template: report|official|paper|resume|plan|letter) → doc_block_add/set/rm/mv 로 블록을 추가·수정 → doc_validate(오류) → doc_check_layout(쪽 넘침·고아 제목·깨진 그림) → doc_screenshot(이미지를 직접 확인) → doc_export(pdf/docx/hwpx/md/txt). 블록 번호는 1부터입니다. 문서도 doc_undo 로 되돌립니다.": "Cogle (documents, .kg.html) is handled by the same program. Recommended order: doc_schema → doc_new (template: report|official|paper|resume|plan|letter) → add and change blocks with doc_block_add/set/rm/mv → doc_validate → doc_check_layout (page overflow, orphan headings, broken figures) → doc_screenshot (check the image yourself) → doc_export (pdf/docx/hwpx/md/txt). Blocks are numbered from 1. doc_undo takes a document back.",
+  "코드포인트 문법(태그·속성·값·예시)을 조회합니다. tag를 주면 그 태그만. 코드를 쓰기 전에 먼저 호출하세요.": "Look up the CodePoint grammar (tags, attributes, values, examples). Give tag to get just that tag. Call it before writing code.",
+  "코셀 문법(태그·속성·값 규칙)과 함수 목록(약 120개)을 조회합니다. 코드를 쓰기 전에 먼저 호출하세요.": "Look up the Cosel grammar (tags, attributes, value rules) and the function list (about 120). Call it before writing code.",
+  "코셀 시트(.cs.html) 목록을 봅니다.": "See the Cosel spreadsheets (.cs.html) in the workspace.",
+  "코셀(시트, .cs.html)도 같은 프로그램에서 다룹니다. 권장 순서: sheet_schema(문법·함수) → sheet_new(template: budget|grades|inventory|survey|schedule|blank) → sheet_set/sheet_get → sheet_validate → sheet_check → sheet_screenshot → sheet_export(xlsx|csv|tsv|md|html|pdf). 계산은 직접 하지 말고 반드시 수식을 쓰세요(값 하드코딩 금지). 합계·평균·비율은 =SUM()/=AVERAGE()/=ROUND() 같은 수식으로 넣고, sheet_get --values 로 계산 결과를 확인합니다. 행·열 번호는 1부터, 열은 A부터입니다. 행·열을 넣고 빼면 수식 참조는 자동으로 갱신됩니다. sheet_undo 로 되돌립니다.": "Cosel (spreadsheets, .cs.html) is handled by the same program. Recommended order: sheet_schema (grammar and functions) → sheet_new (template: budget|grades|inventory|survey|schedule|blank) → sheet_set/sheet_get → sheet_validate → sheet_check → sheet_screenshot → sheet_export (xlsx|csv|tsv|md|html|pdf). Do not compute numbers yourself — always use formulas (never hard-code a value). Put totals, averages and ratios in formulas such as =SUM()/=AVERAGE()/=ROUND(), and read the results with sheet_get --values. Rows and columns are numbered from 1; columns start at A. Inserting or removing rows and columns updates formula references automatically. sheet_undo takes a sheet back.",
+  "템플릿으로 새 문서를 만듭니다.": "Create a new document from a template.",
+  "템플릿으로 새 시트를 만듭니다.": "Create a new spreadsheet from a template.",
+  "품질 점검: 숫자가 문자열로 저장됨, 빈 머리글, 중복 키, 범위 불일치.": "Quality check: numbers stored as text, empty headers, duplicate keys, range mismatches.",
+  "행/열을 삭제합니다. 범위가 지워지면 #REF! 가 됩니다.": "Delete rows or columns. A range that is wiped becomes #REF!.",
+  "행/열을 삽입합니다. 수식 참조가 자동 갱신됩니다.": "Insert rows or columns. Formula references update automatically.",
+  "새 시트": "New sheet",
+  "블록 목록(번호·종류·앞부분)을 봅니다. 블록 번호는 1부터입니다.": "See the block list (number, kind, beginning). Block numbers start at 1.",
+  "블록 순서를 바꿉니다.": "Reorder blocks.",
+  "PDF {pages}쪽": "PDF {pages} pages"
+ },
+ "templates": [
+  {
+   "in": "{n:number}장",
+   "out": "{n} {n|slide|slides}"
+  },
+  {
+   "in": "{n:number}쪽, ",
+   "out": "{n} {n|page|pages}, "
+  },
+  {
+   "in": "PDF {pages}쪽",
+   "out": "PDF {pages} {pages|page|pages}"
+  },
+  {
+   "in": "쪽: PDF {pages}",
+   "out": "Pages: PDF {pages} {pages|page|pages}"
+  },
+  {
+   "in": "화면 {n}",
+   "out": "screen {n}"
+  },
+  {
+   "in": "{rows}행 × {cols}열",
+   "out": "{rows} {rows|row|rows} × {cols} {cols|column|columns}"
+  },
+  {
+   "in": "그림 {n:number}개",
+   "out": "{n} {n|figure|figures}"
+  },
+  {
+   "in": "그림: {list}",
+   "out": "Figures: {list}"
+  },
+  {
+   "in": "표: {list}",
+   "out": "Tables: {list}"
+  },
+  {
+   "in": "각주 {notes}개, 참고문헌 {refs}개",
+   "out": "{notes} footnotes, {refs} references"
+  },
+  {
+   "in": "블록 {n:number}",
+   "out": "{n} {n|block|blocks}"
+  },
+  {
+   "in": "번호 {numbering}",
+   "out": "numbering {numbering}"
+  },
+  {
+   "in": "테마 {theme}  {n}장",
+   "out": "theme {theme}  {n} {n|slide|slides}"
+  },
+  {
+   "in": "테마 {theme}  시트 {sheets}개  수식 {formulas}  오류 {errors}",
+   "out": "theme {theme}  {sheets} {sheets|sheet|sheets}  {formulas} {formulas|formula|formulas}  {errors} {errors|error|errors}"
+  },
+  {
+   "in": "시트 {sheets}개, 수식 {formulas}개, 오류 {errors}개",
+   "out": "{sheets} {sheets|sheet|sheets}, {formulas} {formulas|formula|formulas}, {errors} {errors|error|errors}"
+  },
+  {
+   "in": "칸 {cells}  수식 {formulas}  오류 {errors}  고정 {rows},{cols}  줄 {line}",
+   "out": "{cells} {cells|cell|cells}  {formulas} {formulas|formula|formulas}  {errors} {errors|error|errors}  frozen {rows},{cols}  line {line}"
+  },
+  {
+   "in": "칸 {cells}, 수식 {formulas}, 수식 오류 {errors}, 품질 문제 {problems}개",
+   "out": "{cells} {cells|cell|cells}, {formulas} {formulas|formula|formulas}, {errors} formula {errors|error|errors}, {problems} quality {problems|issue|issues}"
+  },
+  {
+   "in": "{sheet}: 칸 {cells}, 오류 {errors}",
+   "out": "{sheet}: {cells} {cells|cell|cells}, {errors} {errors|error|errors}"
+  },
+  {
+   "in": "이름: {list}",
+   "out": "Names: {list}"
+  },
+  {
+   "in": "클릭 {n}단계",
+   "out": "{n} click {n|step|steps}"
+  },
+  {
+   "in": "클립 {clips} · 오류 {errors} · 경고 {warnings}",
+   "out": "{clips} {clips|clip|clips} · {errors} {errors|error|errors} · {warnings} {warnings|warning|warnings}"
+  },
+  {
+   "in": "오류 {errors} · 경고 {warnings}",
+   "out": "{errors} {errors|error|errors} · {warnings} {warnings|warning|warnings}"
+  },
+  {
+   "in": "오류 {errors}, 경고 {warnings}",
+   "out": "{errors} {errors|error|errors}, {warnings} {warnings|warning|warnings}"
+  },
+  {
+   "in": "오류 {n}",
+   "out": "{n} {n|error|errors}"
+  },
+  {
+   "in": "슬라이드 {n} ({title})",
+   "out": "Slide {n} ({title})"
+  },
+  {
+   "in": "슬라이드 {n} 스크린샷 ({file})",
+   "out": "Screenshot of slide {n} ({file})"
+  },
+  {
+   "in": "문서 {name} {page}쪽 스크린샷 ({file})",
+   "out": "Screenshot of {name}, page {page} ({file})"
+  },
+  {
+   "in": "시트 {name} 스크린샷 ({file})",
+   "out": "Screenshot of sheet {name} ({file})"
+  },
+  {
+   "in": "{checked:number}장 검사, 문제 있는 슬라이드 {problems}장, 문법 오류 {errors}개",
+   "out": "checked {checked} {checked|slide|slides}, {problems} with problems, {errors} syntax {errors|error|errors}"
+  },
+  {
+   "in": "문제 {problems}개, 문법 오류 {errors}개",
+   "out": "{problems} {problems|problem|problems}, {errors} syntax {errors|error|errors}"
+  },
+  {
+   "in": "줄 {line}: {message}",
+   "out": "line {line}: {message}"
+  },
+  {
+   "in": "줄 {n:number}",
+   "out": "line {n}"
+  },
+  {
+   "in": "{name} 삭제됨 ({path})",
+   "out": "deleted {name} ({path})"
+  },
+  {
+   "in": "가져왔습니다 → {name} ({format}, 시트 {sheets}, {rows}행, 칸 {cells})",
+   "out": "Imported → {name} ({format}, {sheets} {sheets|sheet|sheets}, {rows} {rows|row|rows}, {cells} {cells|cell|cells})"
+  },
+  {
+   "in": "구조 검증: {result} (파트 {parts}개)",
+   "out": "Structure check: {result} ({parts} {parts|part|parts})"
+  },
+  {
+   "in": "TRAY Point 실행 중 →  {url}",
+   "out": "TRAY Point running →  {url}"
+  },
+  {
+   "in": "작업 폴더: {root}",
+   "out": "Workspace: {root}"
+  },
+  {
+   "in": "[tray-point mcp] 준비됨 · 작업 폴더: {root}",
+   "out": "[tray-point mcp] ready · workspace: {root}"
+  },
+  {
+   "in": "{what}이(가) 필요합니다. (tray-point doc ...)",
+   "out": "{what} is required. (tray-point doc ...)"
+  },
+  {
+   "in": "{what}이(가) 필요합니다. (tray-point help)",
+   "out": "{what} is required. (tray-point help)"
+  },
+  {
+   "in": "{what}이(가) 필요합니다. (tray-point sheet …)",
+   "out": "{what} is required. (tray-point sheet ...)"
+  },
+  {
+   "in": "{what}이(가) 필요합니다. (tray-point video …)",
+   "out": "{what} is required. (tray-point video ...)"
+  },
+  {
+   "in": "{what}은(는) 숫자여야 합니다.",
+   "out": "{what} must be a number."
+  },
+  {
+   "in": "알 수 없는 태그 \"{tag}\"",
+   "out": "Unknown tag \"{tag}\""
+  },
+  {
+   "in": "알 수 없는 태그/함수 \"{tag}\"",
+   "out": "Unknown tag or function \"{tag}\""
+  },
+  {
+   "in": "알 수 없는 명령 \"{cmd}\". tray-point help",
+   "out": "Unknown command \"{cmd}\". See `tray-point help`."
+  },
+  {
+   "in": "알 수 없는 도구: {name}",
+   "out": "Unknown tool: {name}"
+  },
+  {
+   "in": "예상치 못한 오류: {detail}",
+   "out": "Unexpected error: {detail}"
+  },
+  {
+   "in": "--json 값이 올바른 JSON이 아닙니다: {reason}",
+   "out": "--json is not valid JSON: {reason}"
+  },
+  {
+   "in": "Office 서버({port})에 연결하지 못했습니다. 먼저 `tray-point serve` 를 실행하세요.",
+   "out": "Could not reach the Office server on port {port}. Start `tray-point serve` first."
+  },
+  {
+   "in": "서버({port})에 연결하지 못했습니다. 먼저 tray-point serve 를 실행하세요.",
+   "out": "Could not reach the server on port {port}. Start `tray-point serve` first."
+  },
+  {
+   "in": "{sub} 하위 명령: add | rm | mv",
+   "out": "{sub} subcommands: add | rm | mv"
+  },
+  {
+   "in": "덱 이름 \"{name}\"을(를) 쓸 수 없습니다. (/ \\ : * ? \" < > | 및 맨 앞의 점은 금지)",
+   "out": "Invalid deck name \"{name}\". (/, \\, :, *, ?, \", <, >, | and a leading dot are not allowed)"
+  },
+  {
+   "in": "시트 이름 \"{name}\"을(를) 쓸 수 없습니다. (/ \\ : * ? \" < > | 및 맨 앞의 점은 금지)",
+   "out": "Invalid sheet name \"{name}\". (/, \\, :, *, ?, \", <, >, | and a leading dot are not allowed)"
+  },
+  {
+   "in": "문서 이름 \"{name}\"을(를) 쓸 수 없습니다. (/ \\ : * ? \" < > | 및 맨 앞의 점은 금지)",
+   "out": "Invalid document name \"{name}\". (/, \\, :, *, ?, \", <, >, | and a leading dot are not allowed)"
+  },
+  {
+   "in": "영상 이름 \"{name}\"을(를) 쓸 수 없습니다. (/ \\ : * ? \" < > | 및 맨 앞의 점은 금지)",
+   "out": "Invalid video name \"{name}\". (/, \\, :, *, ?, \", <, >, | and a leading dot are not allowed)"
+  },
+  {
+   "in": "영상 이름 \"{name}\"을(를) 쓸 수 없습니다. TRAY Cut 은 글자·숫자로 시작하는 64자 이하 이름만 엽니다.",
+   "out": "Invalid video name \"{name}\". TRAY Cut only opens names of up to 64 characters that start with a letter or digit."
+  },
+  {
+   "in": "덱 \"{name}\"이(가) 없습니다. (list 명령으로 확인)",
+   "out": "No presentation named \"{name}\". (check the `list` output)"
+  },
+  {
+   "in": "덱 \"{name}\"이(가) 이미 있습니다.",
+   "out": "A presentation named \"{name}\" already exists."
+  },
+  {
+   "in": "알 수 없는 테마 \"{theme}\". 사용 가능: {list}",
+   "out": "Unknown theme \"{theme}\". Available: {list}"
+  },
+  {
+   "in": "<deck> 요소가 없어 슬라이드를 찾을 수 없습니다. write 명령으로 덱을 먼저 고치세요.",
+   "out": "There is no <deck> element, so no slides can be found. Fix the deck with `write` first."
+  },
+  {
+   "in": "<deck>가 없습니다.",
+   "out": "There is no <deck> element."
+  },
+  {
+   "in": "슬라이드 {n}번이 없습니다. (전체 {total}장)",
+   "out": "There is no slide {n}. (the deck has {total} {total|slide|slides})"
+  },
+  {
+   "in": "source는 <slide …> … </slide> 형태여야 합니다.",
+   "out": "source must look like <slide …> … </slide>."
+  },
+  {
+   "in": "source에는 <slide> 요소가 정확히 하나만 있어야 합니다.",
+   "out": "source must contain exactly one <slide> element."
+  },
+  {
+   "in": "slide 코드 문법 오류:",
+   "out": "Syntax errors in the slide code:"
+  },
+  {
+   "in": "source(<slide> 코드) 또는 spec(JSON) 중 하나가 필요합니다.",
+   "out": "Either source (<slide> code) or spec (JSON) is required."
+  },
+  {
+   "in": "at={at} 은(는) 범위(1~{max})를 벗어났습니다.",
+   "out": "at={at} is outside the range 1-{max}."
+  },
+  {
+   "in": "이동할 위치 {to}는 1~{max} 범위여야 합니다.",
+   "out": "The destination {to} must be between 1 and {max}."
+  },
+  {
+   "in": "저장하지 않았습니다: 코드에 오류 {n}개가 있습니다. 먼저 고쳐 주세요.",
+   "out": "Not saved: the code has {n} {n|error|errors}. Fix them first."
+  },
+  {
+   "in": "저장하지 않았습니다: 오류 {n}개가 있습니다. 먼저 고쳐 주세요.",
+   "out": "Not saved: there are {n} {n|error|errors}. Fix them first."
+  },
+  {
+   "in": "저장하지 않았습니다: 오류 {n}개가 있습니다.",
+   "out": "Not saved: there are {n} {n|error|errors}."
+  },
+  {
+   "in": "되돌릴 이전 버전이 없습니다.",
+   "out": "There is no earlier version to go back to."
+  },
+  {
+   "in": "버전 \"{id}\"을(를) 찾을 수 없습니다.",
+   "out": "No version \"{id}\"."
+  },
+  {
+   "in": "문서 \"{name}\"이(가) 없습니다. (doc list 로 확인)",
+   "out": "No document named \"{name}\". (check the `doc list` output)"
+  },
+  {
+   "in": "문서 \"{name}\"이(가) 이미 있습니다.",
+   "out": "A document named \"{name}\" already exists."
+  },
+  {
+   "in": "템플릿 \"{tpl}\"을(를) 찾을 수 없습니다. 사용 가능: {list}",
+   "out": "No template \"{tpl}\". Available: {list}"
+  },
+  {
+   "in": "추가할 코드(<p>…</p> 처럼)가 필요합니다.",
+   "out": "There is no code to add (something like <p>…</p>)."
+  },
+  {
+   "in": "교체할 코드가 필요합니다.",
+   "out": "There is no replacement code."
+  },
+  {
+   "in": "추가할 코드에 문법 오류가 있습니다:",
+   "out": "The code to add has syntax errors:"
+  },
+  {
+   "in": "블록 {n}번이 없습니다. (전체 {total}개)",
+   "out": "There is no block {n}. (the document has {total} {total|block|blocks})"
+  },
+  {
+   "in": "서로 다른 구역(<section>) 사이의 이동은 지원하지 않습니다. 같은 구역 안에서만 옮길 수 있습니다. (코드창에서 직접 옮겨 주세요)",
+   "out": "Moving between different sections (<section>) is not supported. Blocks can only move inside one section. (move it in the code pane)"
+  },
+  {
+   "in": "<doc> 요소가 없습니다.",
+   "out": "There is no <doc> element."
+  },
+  {
+   "in": "변수 이름 \"{k}\"을(를) 쓸 수 없습니다.",
+   "out": "Invalid variable name \"{k}\"."
+  },
+  {
+   "in": "시트 \"{name}\"이(가) 없습니다. (tray-point sheet list 로 확인)",
+   "out": "No spreadsheet named \"{name}\". (check the `tray-point sheet list` output)"
+  },
+  {
+   "in": "시트 \"{name}\"이(가) 없습니다. (시트 목록: {list})",
+   "out": "No sheet \"{name}\". (sheets: {list})"
+  },
+  {
+   "in": "시트 \"{name}\"이(가) 없습니다.",
+   "out": "No sheet \"{name}\"."
+  },
+  {
+   "in": "시트 \"{name}\"이(가) 이미 있습니다.",
+   "out": "A sheet named \"{name}\" already exists."
+  },
+  {
+   "in": "시트 이름이 올바르지 않습니다. (한글·영문·숫자·공백·밑줄, 31자 이하)",
+   "out": "That sheet name is not valid. (letters, digits, spaces, dots, underscores and hyphens, up to 31 characters)"
+  },
+  {
+   "in": "시트 이름이 올바르지 않습니다.",
+   "out": "That sheet name is not valid."
+  },
+  {
+   "in": "마지막 시트는 삭제할 수 없습니다.",
+   "out": "The last sheet cannot be removed."
+  },
+  {
+   "in": "템플릿 \"{name}\"이(가) 없습니다. (가능: {list})",
+   "out": "No template \"{name}\". (available: {list})"
+  },
+  {
+   "in": "<import src=\"{src}\"> — 작업 폴더 밖 경로는 읽을 수 없습니다.",
+   "out": "<import src=\"{src}\"> — a path outside the workspace cannot be read."
+  },
+  {
+   "in": "<import src=\"{src}\"> — 파일이 없습니다.",
+   "out": "<import src=\"{src}\"> — the file does not exist."
+  },
+  {
+   "in": "<import src=\"{src}\"> — 값이 없습니다.",
+   "out": "<import src=\"{src}\"> — there are no values."
+  },
+  {
+   "in": "<import> 는 csv/tsv 만 지원합니다. ({ext})",
+   "out": "<import> supports csv/tsv only. ({ext})"
+  },
+  {
+   "in": "가져올 파일이 너무 큽니다 (상한 50MB).",
+   "out": "The file is too large (limit 50MB)."
+  },
+  {
+   "in": "범위 \"{ref}\" 형식이 올바르지 않습니다. 예: 성적!A1:E10",
+   "out": "The range \"{ref}\" is not written correctly. Example: Grades!A1:E10"
+  },
+  {
+   "in": "TRAY Cut 부품을 읽지 못했습니다 ({mod}). third_party/tray-cut 폴더가 있는지 확인하세요. — {msg}",
+   "out": "Could not load a TRAY Cut part ({mod}). Check that the third_party/tray-cut folder exists. — {msg}"
+  },
+  {
+   "in": "`third_party/tray-cut` 는 TRAY Cut 원본 사본입니다. 폴더째 다시 복사하면 됩니다.",
+   "out": "`third_party/tray-cut` is a copy of the original TRAY Cut. Copy the whole folder again to restore it."
+  },
+  {
+   "in": "영상 \"{name}\"이(가) 이미 있습니다.",
+   "out": "A video project named \"{name}\" already exists."
+  },
+  {
+   "in": "영상 \"{name}\"이(가) 없습니다. (`video list` 로 확인)",
+   "out": "No video project named \"{name}\". (check `video list`)"
+  },
+  {
+   "in": "영상 \"{name}\"이(가) 없습니다.",
+   "out": "No video project named \"{name}\"."
+  },
+  {
+   "in": "xlsx 안에 xl/workbook.xml 이 없습니다. 올바른 엑셀 파일인지 확인하세요.",
+   "out": "xl/workbook.xml is missing from this xlsx. Check that it is a real Excel file."
+  },
+  {
+   "in": "가져올 시트에 값이 없습니다.",
+   "out": "The sheet being imported has no values."
+  },
+  {
+   "in": "인코딩 \"{encoding}\" 을 지원하지 않습니다. (UTF-8 또는 cp949/euc-kr)",
+   "out": "The encoding \"{encoding}\" is not supported. (UTF-8 or cp949/euc-kr)"
+  },
+  {
+   "in": "가져올 파일 경로가 필요합니다. (--file 경로)",
+   "out": "A file path is required. (--file <path>)"
+  },
+  {
+   "in": "파일이 없습니다: {path}",
+   "out": "No such file: {path}"
+  },
+  {
+   "in": "파일이 너무 큽니다 ({mb}MB, 상한 50MB).",
+   "out": "The file is too large ({mb}MB, limit 50MB)."
+  },
+  {
+   "in": "파일에 값이 없습니다.",
+   "out": "The file has no values."
+  },
+  {
+   "in": "셀 {n}개 — 1,000,000셀 상한을 넘었습니다.",
+   "out": "{n} {n|cell|cells} — over the 1,000,000 cell limit."
+  },
+  {
+   "in": "셀 {n}개 — 1,000,000셀을 넘어 편집이 느릴 수 있습니다.",
+   "out": "{n} {n|cell|cells} — past 1,000,000 the editor may be slow."
+  },
+  {
+   "in": "지원하지 않는 파일 형식 \"{ext}\". csv|tsv|xlsx",
+   "out": "Unsupported file type \"{ext}\". csv|tsv|xlsx"
+  },
+  {
+   "in": "가져온 뒤 validate 로 0오류를 확인하고, 서식은 필요한 부분만 다시 지정하세요.",
+   "out": "After importing, check that `validate` reports 0 errors, then re-apply formatting only where it matters."
+  },
+  {
+   "in": "매크로(VBA)는 지원하지 않습니다 — 값·수식만 가져옵니다.",
+   "out": "Macros (VBA) are not supported — only values and formulas are imported."
+  },
+  {
+   "in": "외부 링크는 가져오지 않습니다.",
+   "out": "External links are not imported."
+  },
+  {
+   "in": "피벗 테이블은 가져오지 않습니다 (원본 셀 값만).",
+   "out": "Pivot tables are not imported (only the source cell values)."
+  },
+  {
+   "in": "시트 \"{name}\" XML 을 찾지 못했습니다.",
+   "out": "Could not find the XML for sheet \"{name}\"."
+  },
+  {
+   "in": "시트 \"{name}\": 차트·도형은 가져오지 않습니다.",
+   "out": "Sheet \"{name}\": charts and shapes are not imported."
+  },
+  {
+   "in": "시트 \"{name}\": 표(Table) 개체는 일반 셀로 가져옵니다.",
+   "out": "Sheet \"{name}\": Table objects are imported as plain cells."
+  },
+  {
+   "in": "시트 \"{name}\": 메모는 가져오지 않습니다.",
+   "out": "Sheet \"{name}\": comments are not imported."
+  },
+  {
+   "in": "{ref}: 공유 수식을 해석하지 못했습니다.",
+   "out": "{ref}: could not resolve a shared formula."
+  },
+  {
+   "in": "{ref}: 오류값 {raw} 은 문자열로 가져옵니다.",
+   "out": "{ref}: the error value {raw} is imported as text."
+  },
+  {
+   "in": "조건부 서식 \"{type}\" 은 가져오지 않습니다.",
+   "out": "Conditional formatting \"{type}\" is not imported."
+  },
+  {
+   "in": "{ref}: 줄바꿈이 있는 셀은 한 줄로 합쳤습니다.",
+   "out": "{ref}: a cell with line breaks was joined into one line."
+  },
+  {
+   "in": "xlsm 매크로 통합문서 — 매크로는 가져오지 않습니다.",
+   "out": "xlsm macro workbook — macros are not imported."
+  },
+  {
+   "in": "{sheet}!{ref} \"{raw}\" 이(가) 문자열입니다. 숫자로 쓰면 합계에 들어갑니다.",
+   "out": "{sheet}!{ref} \"{raw}\" is text. Stored as a number it would count in totals."
+  },
+  {
+   "in": "{sheet}!{ref} 수식이 문자열로 저장되어 계산되지 않습니다.",
+   "out": "{sheet}!{ref}: the formula is stored as text and is not calculated."
+  },
+  {
+   "in": "{sheet}: 표 첫 줄에 빈 머리글이 있습니다. ({ref} 행)",
+   "out": "{sheet}: the first row of a table has an empty header. (row {ref})"
+  },
+  {
+   "in": "{sheet}: 첫 열 값 \"{v}\" 이(가) {a}행과 {b}행에 중복됩니다.",
+   "out": "{sheet}: the first-column value \"{v}\" appears twice, in rows {a} and {b}."
+  },
+  {
+   "in": "{sheet}: <format range=\"{range}\"> 안에 값이 없습니다.",
+   "out": "{sheet}: <format range=\"{range}\"> covers no values."
+  },
+  {
+   "in": "{sheet}: 차트 데이터 \"{part}\" 범위가 잘못되었습니다.",
+   "out": "{sheet}: the chart data range \"{part}\" is not valid."
+  },
+  {
+   "in": "{sheet}: 차트 데이터 시트 \"{name}\"이(가) 없습니다.",
+   "out": "{sheet}: the chart data sheet \"{name}\" does not exist."
+  },
+  {
+   "in": "{sheet}: 차트 \"{title}\" 의 데이터 범위 {part} 가 비어 있습니다.",
+   "out": "{sheet}: the data range {part} of chart \"{title}\" is empty."
+  },
+  {
+   "in": "{sheet}: 셀 {n}개 — 권장 상한(100,000)을 넘었습니다.",
+   "out": "{sheet}: {n} {n|cell|cells} — past the recommended limit of 100,000."
+  },
+  {
+   "in": "전체 셀 {n}개 — 1,000,000셀을 넘어 성능이 크게 떨어집니다.",
+   "out": "{n} {n|cell|cells} in total — past 1,000,000 performance drops sharply."
+  },
+  {
+   "in": "이미지를 직접 열어 디자인(여백·정렬·가독성·넘침)을 눈으로 확인하세요.",
+   "out": "Open the image and check the design yourself: margins, alignment, legibility, overflow."
+  },
+  {
+   "in": "이 파일 하나만 있으면 인터넷·서버 없이 더블클릭으로 발표할 수 있습니다.",
+   "out": "This one file is enough to present by double-clicking, with no internet or server."
+  },
+  {
+   "in": "지원하지 않는 형식 \"{format}\". html | pdf | png 중에서 고르세요.",
+   "out": "Unsupported format \"{format}\". Choose html, pdf or png."
+  },
+  {
+   "in": "지원하지 않는 형식 \"{format}\". pdf|html|docx|hwpx|md|txt",
+   "out": "Unsupported format \"{format}\". pdf|html|docx|hwpx|md|txt"
+  },
+  {
+   "in": "Chrome/Edge 설치 필요",
+   "out": "Chrome or Edge is required"
+  },
+  {
+   "in": "브라우저가 없어 차트를 그림으로 넣지 못했습니다.",
+   "out": "There is no browser, so charts could not be turned into images."
+  },
+  {
+   "in": "차트 캡처 실패: {msg}",
+   "out": "Chart capture failed: {msg}"
+  },
+  {
+   "in": "주석이 닫히지 않았습니다 (-->가 필요합니다).",
+   "out": "A comment is not closed (--> is required)."
+  },
+  {
+   "in": "<{tag}> 태그가 닫히지 않았습니다. </{close}> 앞에서 자동으로 닫았습니다.",
+   "out": "<{tag}> is not closed. It was closed automatically before </{close}>."
+  },
+  {
+   "in": "<{tag}> 태그가 닫히지 않았습니다. (파일 끝까지 </{close}>를 찾지 못했습니다.)",
+   "out": "<{tag}> is not closed. (</{close}> was not found before the end of the file.)"
+  },
+  {
+   "in": "<{tag}> 태그가 닫히지 않았습니다.",
+   "out": "<{tag}> is not closed."
+  },
+  {
+   "in": "짝이 없는 닫는 태그 </{tag}> 입니다. 무시했습니다.",
+   "out": "The closing tag </{tag}> has no opening tag. Ignored."
+  },
+  {
+   "in": "속성 \"{name}\"이(가) 중복되었습니다.",
+   "out": "The attribute \"{name}\" appears twice."
+  },
+  {
+   "in": "<{tag}> 태그가 '>'로 끝나지 않았습니다.",
+   "out": "<{tag}> does not end with '>'."
+  },
+  {
+   "in": "최상위에 <deck> 요소가 없습니다. 파일 전체를 <deck theme=\"tray-white\"> … </deck> 로 감싸세요.",
+   "out": "There is no top-level <deck> element. Wrap the whole file in <deck theme=\"tray-white\"> … </deck>."
+  },
+  {
+   "in": "최상위에 <doc> 요소가 없습니다. 파일 전체를 <doc title=\"…\"> … </doc> 로 감싸세요.",
+   "out": "There is no top-level <doc> element. Wrap the whole file in <doc title=\"…\"> … </doc>."
+  },
+  {
+   "in": "<deck> 밖에 있는 <{tag}> 는 무시됩니다.",
+   "out": "<{tag}> outside <deck> is ignored."
+  },
+  {
+   "in": "<doc> 밖에 있는 <{tag}> 는 무시됩니다.",
+   "out": "<{tag}> outside <doc> is ignored."
+  },
+  {
+   "in": "알 수 없는 테마 \"{theme}\". 사용 가능: {list}{*suggest}",
+   "out": "Unknown theme \"{theme}\". Available: {list}{*suggest}"
+  },
+  {
+   "in": "알 수 없는 테마 \"{theme}\".",
+   "out": "Unknown theme \"{theme}\"."
+  },
+  {
+   "in": "<slide>가 하나도 없습니다.",
+   "out": "There are no <slide> elements."
+  },
+  {
+   "in": "알 수 없는 태그 <{tag}>.{*suggest} (일반 요소처럼 표시됩니다)",
+   "out": "Unknown tag <{tag}>.{*suggest} (shown as a plain element)"
+  },
+  {
+   "in": "<{tag}>에 알 수 없는 속성 \"{k}\".{*suggest}",
+   "out": "Unknown attribute \"{k}\" on <{tag}>.{*suggest}"
+  },
+  {
+   "in": "<{tag} {k}=\"{v}\"> 값이 올바르지 않습니다. 가능한 값: {list}{*suggest}",
+   "out": "<{tag} {k}=\"{v}\"> has an invalid value. Allowed: {list}{*suggest}"
+  },
+  {
+   "in": "<{tag} {k}=\"{v}\"> 은(는) 숫자여야 합니다.",
+   "out": "<{tag} {k}=\"{v}\"> must be a number."
+  },
+  {
+   "in": "<{tag} {k}=\"{v}\"> 은(는) true/false 여야 합니다.",
+   "out": "<{tag} {k}=\"{v}\"> must be true or false."
+  },
+  {
+   "in": "<{tag}>에 필수 속성 \"{k}\"이(가) 없습니다.",
+   "out": "<{tag}> is missing the required attribute \"{k}\"."
+  },
+  {
+   "in": "슬라이드 id \"{id}\"가 중복되었습니다.",
+   "out": "The slide id \"{id}\" appears twice."
+  },
+  {
+   "in": "<chart src> 에는 data=\"시트!B1:D1,시트!B4:D4\" 범위가 필요합니다.",
+   "out": "<chart src> needs a data=\"Sheet!B1:D1,Sheet!B4:D4\" range."
+  },
+  {
+   "in": "<chart>에 데이터가 없습니다. values=\"1,2,3\" 또는 <series>/<d> 자식을 넣으세요.",
+   "out": "<chart> has no data. Add values=\"1,2,3\" or <series>/<d> children."
+  },
+  {
+   "in": "<chart> 값에 숫자가 아닌 항목이 있습니다.",
+   "out": "<chart> has a value that is not a number."
+  },
+  {
+   "in": "labels({n}개)와 값의 개수가 다릅니다.",
+   "out": "labels has {n} {n|entry|entries} but the values differ in count."
+  },
+  {
+   "in": "flow 다이어그램에 <node>가 없습니다. flow=\"A -> B\" 속성을 쓰거나 <node>/<edge>를 넣으세요.",
+   "out": "The flow diagram has no <node>. Use a flow=\"A -> B\" attribute or add <node>/<edge>."
+  },
+  {
+   "in": "flow 다이어그램에 <node>가 없습니다. flow=\"A -> B\" 또는 <node>/<edge>를 쓰세요.",
+   "out": "The flow diagram has no <node>. Use flow=\"A -> B\" or <node>/<edge>."
+  },
+  {
+   "in": "edge from=\"{from}\" 에 해당하는 node가 없습니다.",
+   "out": "edge from=\"{from}\" has no matching node."
+  },
+  {
+   "in": "edge to=\"{to}\" 에 해당하는 node가 없습니다.",
+   "out": "edge to=\"{to}\" has no matching node."
+  },
+  {
+   "in": "timeline에 <event>가 없습니다.",
+   "out": "timeline has no <event>."
+  },
+  {
+   "in": "org에 <person>이 없습니다.",
+   "out": "org has no <person>."
+  },
+  {
+   "in": "<quiz>에는 <opt>가 2개 이상 필요합니다.",
+   "out": "<quiz> needs at least two <opt>."
+  },
+  {
+   "in": "<poll>에는 <opt>가 2개 이상 필요합니다.",
+   "out": "<poll> needs at least two <opt>."
+  },
+  {
+   "in": "quiz answer=\"{answer}\"가 선택지 개수({n}) 범위를 벗어났습니다.",
+   "out": "quiz answer=\"{answer}\" is outside the {n} {n|option|options}."
+  },
+  {
+   "in": "<reveal>에 <card>가 없습니다.",
+   "out": "<reveal> has no <card>."
+  },
+  {
+   "in": "<{tag} src=\"{src}\"> 파일을 찾을 수 없습니다.",
+   "out": "<{tag} src=\"{src}\">: the file does not exist."
+  },
+  {
+   "in": "step {n}번이 비어 있습니다 (클릭 한 번이 아무 효과 없이 지나갑니다).",
+   "out": "step {n} is missing (a click would do nothing)."
+  },
+  {
+   "in": "비어 있는 슬라이드입니다.",
+   "out": "This slide is empty."
+  },
+  {
+   "in": "id \"{id}\" 가 중복되었습니다. xref 가 엉뚱한 곳을 가리킬 수 있습니다.",
+   "out": "The id \"{id}\" appears twice. An xref may point to the wrong place."
+  },
+  {
+   "in": "<img src=\"{src}\"> 파일을 찾을 수 없습니다. (작업 폴더 기준 경로)",
+   "out": "<img src=\"{src}\">: the file does not exist. (path relative to the workspace)"
+  },
+  {
+   "in": "<table> 안에 <tr> 행이 없습니다.",
+   "out": "<table> has no <tr> rows."
+  },
+  {
+   "in": "<table widths=\"{widths}\"> 의 열 수({n})가 첫 행 칸 수({cells})와 다릅니다.",
+   "out": "<table widths=\"{widths}\"> gives {n} column {n|width|widths} but the first row has {cells} {cells|cell|cells}."
+  },
+  {
+   "in": "<tr> 은 <table> 안에 있어야 합니다.",
+   "out": "<tr> must be inside <table>."
+  },
+  {
+   "in": "<{tag}> 은 <tr> 안에 있어야 합니다.",
+   "out": "<{tag}> must be inside <tr>."
+  },
+  {
+   "in": "<columns count=\"{n}\"> 는 2 또는 3 만 됩니다.",
+   "out": "<columns count=\"{n}\"> accepts 2 or 3 only."
+  },
+  {
+   "in": "<columns count=\"{n}\"> 인데 <col> 이 {m}개입니다. 개수를 맞춰 주세요.",
+   "out": "<columns count=\"{n}\"> but there are {m} <col>. Match the number."
+  },
+  {
+   "in": "<toc depth=\"{d}\"> 는 1~6 사이여야 합니다.",
+   "out": "<toc depth=\"{d}\"> must be between 1 and 6."
+  },
+  {
+   "in": "<repeat> 에 for=\"배열이름\" 이 필요합니다.",
+   "out": "<repeat> needs for=\"arrayName\"."
+  },
+  {
+   "in": "<repeat> 에 <data> 가 없습니다. 빈 데이터로 취급합니다.",
+   "out": "<repeat> has no <data>. It is treated as empty data."
+  },
+  {
+   "in": "<repeat> 의 <data> JSON이 잘못되었거나 for 로 지정한 배열이 없습니다.",
+   "out": "<repeat>: the <data> JSON is invalid, or the array named by for is missing."
+  },
+  {
+   "in": "제목 안의 각주는 번호가 어색해질 수 있습니다. 본문에 쓰는 것을 권합니다.",
+   "out": "A footnote inside a heading can number oddly. Put it in the body instead."
+  },
+  {
+   "in": "<{tag}> 가 여러 개입니다. 첫 번째만 씁니다.",
+   "out": "There is more than one <{tag}>. Only the first is used."
+  },
+  {
+   "in": "변수 \"{name}\" 이(가) 정의되지 않았습니다. <vars><v name=\"{name}\">값</v></vars> 로 추가하거나 빈 값으로 둡니다.",
+   "out": "The variable \"{name}\" is not defined. Add <vars><v name=\"{name}\">value</v></vars>, or leave it empty."
+  },
+  {
+   "in": "<xref to=\"{to}\"> 대상 id를 찾을 수 없습니다.{*suggest} (그림·표·section 에 id=\"…\" 를 넣으세요)",
+   "out": "<xref to=\"{to}\">: the target id was not found.{*suggest} (put id=\"…\" on the figure, table or section)"
+  },
+  {
+   "in": "<cite ref=\"{ref}\"> 에 해당하는 <ref id> 가 bibliography 에 없습니다.{*suggest}",
+   "out": "<cite ref=\"{ref}\"> has no matching <ref id> in the bibliography.{*suggest}"
+  },
+  {
+   "in": "<sheet> 에 src(.cs.html) 속성이 필요합니다.",
+   "out": "<sheet> needs a src (.cs.html) attribute."
+  },
+  {
+   "in": "제목 단계를 건너뛰었습니다 (h{prev} 다음에 h{lv}). 목차와 번호가 어색해집니다.",
+   "out": "A heading level was skipped (h{lv} after h{prev}). Contents and numbering will look odd."
+  },
+  {
+   "in": "문서에 내용이 없습니다. <cover>/<toc>/<section> 을 넣으세요.",
+   "out": "The document has no content. Add <cover>, <toc> or <section>."
+  },
+  {
+   "in": "<include src=\"{src}\"> 파일을 찾을 수 없습니다.",
+   "out": "<include src=\"{src}\">: the file does not exist."
+  },
+  {
+   "in": "<book> 태그가 없습니다. 문서는 <book><sheet>…</sheet></book> 구조여야 합니다.",
+   "out": "There is no <book> tag. The file must be <book><sheet>…</sheet></book>."
+  },
+  {
+   "in": "<{tag}> 태그는 여기 올 수 없습니다. (가능: {list})",
+   "out": "<{tag}> cannot appear here. (allowed: {list})"
+  },
+  {
+   "in": "<{tag}> 에서 모르는 속성 \"{k}\" 입니다.{*suggest}",
+   "out": "Unknown attribute \"{k}\" on <{tag}>.{*suggest}"
+  },
+  {
+   "in": "{tag}.{k} 는 true/false 여야 합니다. (\"{v}\")",
+   "out": "{tag}.{k} must be true or false. (\"{v}\")"
+  },
+  {
+   "in": "{tag}.{k} 값 \"{v}\" 은(는) 사용할 수 없습니다. (가능: {list})",
+   "out": "{tag}.{k} cannot be \"{v}\". (allowed: {list})"
+  },
+  {
+   "in": "{tag}.{k} 의 값 \"{v}\" 이(가) {*kind} 형식이 아닙니다.",
+   "out": "{tag}.{k}: \"{v}\" is not {*kind}."
+  },
+  {
+   "in": "{tag}.{k} 는 \"행,열\" 숫자여야 합니다. (\"{v}\" — 예: 1,1)",
+   "out": "{tag}.{k} must be \"row,col\" numbers. (\"{v}\" — e.g. 1,1)"
+  },
+  {
+   "in": "{tag}.{k} 색 \"{v}\" — 테마 색({list}) 또는 #rrggbb 를 쓰세요.",
+   "out": "{tag}.{k} colour \"{v}\" — use a theme colour ({list}) or #rrggbb."
+  },
+  {
+   "in": "{tag}.{k} 는 숫자여야 합니다. (\"{v}\")",
+   "out": "{tag}.{k} must be a number. (\"{v}\")"
+  },
+  {
+   "in": "<{tag}> 에 range 속성이 필요합니다.",
+   "out": "<{tag}> needs a range attribute."
+  },
+  {
+   "in": "<{tag}> 에 ref 속성이 필요합니다.",
+   "out": "<{tag}> needs a ref attribute."
+  },
+  {
+   "in": "<{tag}> 에 data 속성이 필요합니다.",
+   "out": "<{tag}> needs a data attribute."
+  },
+  {
+   "in": "시트 이름 \"{name}\"이(가) 올바르지 않습니다. (한글·영문·숫자·공백·밑줄, 31자 이하, []:*?/\\ 금지)",
+   "out": "The sheet name \"{name}\" is not valid. (letters, digits, spaces, dots, underscores and hyphens, up to 31 characters; []:*?/\\ are not allowed)"
+  },
+  {
+   "in": "<sheet> 에 name 속성이 필요합니다.",
+   "out": "<sheet> needs a name attribute."
+  },
+  {
+   "in": "같은 셀이 두 번 이상 겹칩니다 ({n}칸). 나중 <grid> 값이 이깁니다.",
+   "out": "The same cells appear more than once ({n} {n|cell|cells}). The later <grid> wins."
+  },
+  {
+   "in": "<grid at> 위치가 올바르지 않습니다.",
+   "out": "The <grid at> position is not valid."
+  },
+  {
+   "in": "<grid> 가 비어 있습니다.",
+   "out": "<grid> is empty."
+  },
+  {
+   "in": "{ref} 값 \"{raw}\" 이 숫자처럼 보이지만 문자열로 저장되었습니다. 숫자로 쓰려면 ' 를 빼세요.",
+   "out": "{ref} value \"{raw}\" looks like a number but is stored as text. Remove the leading ' to store it as a number."
+  },
+  {
+   "in": "<format> 에 type 또는 pattern 이 필요합니다.",
+   "out": "<format> needs a type or a pattern."
+  },
+  {
+   "in": "<chart> 에 data 속성이 필요합니다. 예: 성적!B1:D1,B4:D4",
+   "out": "<chart> needs a data attribute. Example: Grades!B1:D1,B4:D4"
+  },
+  {
+   "in": "<chart data=\"{data}\"> 형식이 올바르지 않습니다. \"시트!A1:B2,C1:D2\" 처럼 범위를 쉼표로 나열하세요.",
+   "out": "<chart data=\"{data}\"> is not written correctly. List ranges separated by commas, like \"Sheet!A1:B2,C1:D2\"."
+  },
+  {
+   "in": "메모 위치가 올바르지 않습니다.",
+   "out": "The comment position is not valid."
+  },
+  {
+   "in": "<validate type=\"list\"> 에 list 속성이 필요합니다.",
+   "out": "<validate type=\"list\"> needs a list attribute."
+  },
+  {
+   "in": "validate.min 은 숫자여야 합니다.",
+   "out": "validate.min must be a number."
+  },
+  {
+   "in": "validate.max 는 숫자여야 합니다.",
+   "out": "validate.max must be a number."
+  },
+  {
+   "in": "validate.min 이 max 보다 큽니다.",
+   "out": "validate.min is greater than max."
+  },
+  {
+   "in": "validate type=\"custom\" 에 formula 속성이 필요합니다.",
+   "out": "validate type=\"custom\" needs a formula attribute."
+  },
+  {
+   "in": "한 칸짜리 병합입니다.",
+   "out": "This merge covers a single cell."
+  },
+  {
+   "in": "<name> 에 id 속성이 필요합니다.",
+   "out": "<name> needs an id attribute."
+  },
+  {
+   "in": "이름 \"{id}\" 에 쓸 수 없는 문자가 있습니다.",
+   "out": "The name \"{id}\" contains characters that cannot be used."
+  },
+  {
+   "in": "<name ref=\"{ref}\"> 의 참조가 올바르지 않습니다.",
+   "out": "<name ref=\"{ref}\"> is not a valid reference."
+  },
+  {
+   "in": "<name ref=\"{ref}\"> 의 시트 \"{name}\"이(가) 없습니다.",
+   "out": "<name ref=\"{ref}\">: there is no sheet \"{name}\"."
+  },
+  {
+   "in": "열 너비 {col}={w} 가 권장 범위(10~800)를 벗어났습니다.",
+   "out": "Column width {col}={w} is outside the recommended 10-800."
+  },
+  {
+   "in": " 혹시 \"{name}\"?",
+   "out": " Did you mean \"{name}\"?"
+  },
+  {
+   "in": " 혹시 <{tag}> 인가요?",
+   "out": " Did you mean <{tag}>?"
+  },
+  {
+   "in": " (혹시 \"{name}\"?)",
+   "out": " (did you mean \"{name}\"?)"
+  },
+  {
+   "in": " 혹시 {name}?",
+   "out": " Did you mean {name}?"
+  },
+  {
+   "in": "쪽 {n:number}: 내용이 본문 높이를 {px}px 넘칩니다.",
+   "out": "Page {n}: the content overflows the body by {px}px."
+  },
+  {
+   "in": "쪽 {n:number}: 제목(\"{title}\")이 쪽 맨 아래에 홀로 남았습니다.",
+   "out": "Page {n}: the heading \"{title}\" is left alone at the bottom of the page."
+  },
+  {
+   "in": "쪽 {n:number}: 그림을 불러오지 못했습니다 ({src})",
+   "out": "Page {n}: the image could not be loaded ({src})"
+  },
+  {
+   "in": "슬라이드 내용이 아래로 넘칩니다.",
+   "out": "The slide content overflows downward."
+  },
+  {
+   "in": "푸터 영역(약 1010px 아래)에 닿습니다. 내용을 줄이거나 나누세요.",
+   "out": "It reaches the footer area (below about 1010px). Shorten or split the content."
+  },
+  {
+   "in": "루트 태그 <cut> 이 없습니다.",
+   "out": "There is no root <cut> tag."
+  },
+  {
+   "in": "fps 값이 올바르지 않습니다: \"{v}\"",
+   "out": "The fps value is not valid: \"{v}\""
+  },
+  {
+   "in": "size 는 \"1920x1080\" 형식이어야 합니다: \"{v}\"",
+   "out": "size must be written like \"1920x1080\": \"{v}\""
+  },
+  {
+   "in": "알 수 없는 태그 <{tag}>{*suggest}",
+   "out": "Unknown tag <{tag}>{*suggest}"
+  },
+  {
+   "in": " — 혹시 <{tags}> ?",
+   "out": " — did you mean <{tags}>?"
+  },
+  {
+   "in": "<{tag}> 는 <{parent}> 안에 둘 수 없습니다. 허용 위치: {list}",
+   "out": "<{tag}> cannot go inside <{parent}>. Allowed inside: {list}"
+  },
+  {
+   "in": "<{tag}> 에 알 수 없는 속성 \"{attr}\"{*suggest}",
+   "out": "Unknown attribute \"{attr}\" on <{tag}>{*suggest}"
+  },
+  {
+   "in": " — 혹시 \"{attrs}\" ?",
+   "out": " — did you mean \"{attrs}\"?"
+  },
+  {
+   "in": "<{tag}> 에 필수 속성 \"{k}\" 가 없습니다.",
+   "out": "<{tag}> is missing the required attribute \"{k}\"."
+  },
+  {
+   "in": "media id \"{id}\" 가 중복되었습니다.",
+   "out": "The media id \"{id}\" appears twice."
+  },
+  {
+   "in": "track id \"{id}\" 가 중복되었습니다.",
+   "out": "The track id \"{id}\" appears twice."
+  },
+  {
+   "in": "{tag} id \"{id}\" 가 중복되었습니다.",
+   "out": "The {tag} id \"{id}\" appears twice."
+  },
+  {
+   "in": "<{tag}> 안에 쓸모없는 글자가 있습니다.",
+   "out": "<{tag}> contains leftover text."
+  },
+  {
+   "in": "<{tag} {attr}=\"{v}\"> 숫자가 아닙니다.",
+   "out": "<{tag} {attr}=\"{v}\"> is not a number."
+  },
+  {
+   "in": "<{tag} {attr}=\"{v}\"> 허용 값: {list}{*suggest}",
+   "out": "<{tag} {attr}=\"{v}\"> allowed values: {list}{*suggest}"
+  },
+  {
+   "in": "<{tag} {attr}=\"{v}\"> 경로는 작업폴더 안의 상대 경로여야 합니다 (절대경로·.. 금지).",
+   "out": "<{tag} {attr}=\"{v}\"> the path must be relative to the workspace (absolute paths and .. are not allowed)."
+  },
+  {
+   "in": "<clip src=\"{s}\"> 에 해당하는 <media id=\"{s}\"> 가 없습니다{*suggest}.",
+   "out": "<clip src=\"{s}\"> has no matching <media id=\"{s}\">{*suggest}."
+  },
+  {
+   "in": "<{tag} src=\"{s}\"> 에 해당하는 <media> 가 없고 파일 경로도 아닙니다.",
+   "out": "<{tag} src=\"{s}\"> has no matching <media> and is not a file path either."
+  },
+  {
+   "in": "<{tag}> 가 가리키는 media \"{m}\" 가 없습니다.",
+   "out": "The media \"{m}\" that <{tag}> points to does not exist."
+  },
+  {
+   "in": "<clip> 의 끝({b})이 시작({a})보다 같거나 앞입니다.",
+   "out": "The end of <clip> ({b}) is at or before its start ({a})."
+  },
+  {
+   "in": "<clip speed> 는 0보다 커야 합니다.",
+   "out": "<clip speed> must be greater than 0."
+  },
+  {
+   "in": "video 트랙에는 <{tag}> 를 둘 수 없습니다. overlay/audio 트랙을 쓰세요.",
+   "out": "<{tag}> cannot go on a video track. Use an overlay or audio track."
+  },
+  {
+   "in": "audio 트랙에는 <{tag}> 를 둘 수 없습니다.",
+   "out": "<{tag}> cannot go on an audio track."
+  },
+  {
+   "in": "overlay 트랙에는 <{tag}> 를 둘 수 없습니다.",
+   "out": "<{tag}> cannot go on an overlay track."
+  },
+  {
+   "in": "<captions> 에는 from=\"미디어id\"(받아쓰기) 또는 srt=\"파일.srt\" 중 하나가 필요합니다.",
+   "out": "<captions> needs either from=\"mediaId\" (transcription) or srt=\"file.srt\"."
+  },
+  {
+   "in": "<chart> 에는 data=\"CSV/JSON\" 또는 src=\"파일\" 중 하나가 필요합니다.",
+   "out": "<chart> needs either data=\"CSV/JSON\" or src=\"file\"."
+  },
+  {
+   "in": "<slides> 에는 data=\"JSON\" 또는 src=\"slides.json\" 중 하나가 필요합니다.",
+   "out": "<slides> needs either data=\"JSON\" or src=\"slides.json\"."
+  },
+  {
+   "in": "<transition> 은 앞뒤 모두 <clip> 이어야 합니다.",
+   "out": "<transition> must sit between two <clip> elements."
+  },
+  {
+   "in": "<timeline> 이 없습니다.",
+   "out": "There is no <timeline>."
+  },
+  {
+   "in": "video 트랙에 <clip> 이 하나도 없습니다.",
+   "out": "The video track has no <clip>."
+  },
+  {
+   "in": "<media id=\"{id}\" src=\"{s}\"> 작업폴더 밖을 가리킵니다(심볼릭 링크 포함). 작업폴더 안으로 옮겨 주세요.",
+   "out": "<media id=\"{id}\" src=\"{s}\"> points outside the workspace (symbolic links included). Move it inside the workspace."
+  },
+  {
+   "in": "<media id=\"{id}\" src=\"{s}\"> 파일을 찾을 수 없습니다.",
+   "out": "<media id=\"{id}\" src=\"{s}\">: the file does not exist."
+  },
+  {
+   "in": "<clip> 끝 {b} 가 원본 길이({len})를 넘습니다.",
+   "out": "The end of <clip> ({b}) is past the source length ({len})."
+  },
+  {
+   "in": "<clip> 시작 {a} 가 원본 길이({len}) 밖입니다.",
+   "out": "The start of <clip> ({a}) is outside the source length ({len})."
+  },
+  {
+   "in": "프로젝트 \"{name}\" 가 없습니다. 새로 만들려면 `cut new`.",
+   "out": "There is no project \"{name}\". Use `cut new` to create one."
+  },
+  {
+   "in": "이미 있는 프로젝트입니다: {name} (덮어쓰려면 --force)",
+   "out": "That project already exists: {name} (use --force to overwrite)"
+  },
+  {
+   "in": "프로젝트 내용이 비었거나 4MB 를 넘습니다.",
+   "out": "The project content is empty or larger than 4MB."
+  },
+  {
+   "in": "이 수정은 오류를 {before}개 → {after}개로 늘립니다. 저장하지 않았습니다.",
+   "out": "This change would grow the errors from {before} to {after}. Not saved."
+  },
+  {
+   "in": " - 줄 {line:number}: {*msg}",
+   "out": " - line {line}: {*msg}"
+  },
+  {
+   "in": " - {*msg}",
+   "out": " - {*msg}"
+  },
+  {
+   "in": "Chrome 또는 Edge를 찾지 못했습니다. 설치하거나 환경변수 TRAY_BROWSER에 실행 파일 경로를 지정하세요. (스크린샷·PDF·레이아웃 검사에 필요)",
+   "out": "Chrome or Edge was not found. Install one, or point TRAY_BROWSER at the executable. (needed for screenshots, PDF and layout checks)"
+  },
+  {
+   "in": "브라우저 실행 실패: {*msg}",
+   "out": "The browser failed to run: {*msg}"
+  },
+  {
+   "in": "시간 초과",
+   "out": "timed out"
+  },
+  {
+   "in": "스크린샷 파일이 만들어지지 않았습니다.",
+   "out": "The screenshot file was not created."
+  },
+  {
+   "in": "PDF 파일이 만들어지지 않았습니다.",
+   "out": "The PDF file was not created."
+  },
+  {
+   "in": "레이아웃 검사 결과를 얻지 못했습니다. (페이지가 완전히 로드되지 않았을 수 있습니다)",
+   "out": "Could not get a layout check report. (the page may not have loaded fully)"
+  },
+  {
+   "in": "레이아웃 검사를 건너뛰었습니다 — {*reason}",
+   "out": "The layout check was skipped — {*reason}"
+  },
+  {
+   "in": "값(계산 결과)으로 내보냅니다. 수식은 xlsx 로 내보내세요.",
+   "out": "Exported as values (calculated results). Export to xlsx to keep formulas."
+  },
+  {
+   "in": "GFM 표 — 셀 안의 | 는 \\| 로 이스케이프했습니다.",
+   "out": "GFM table — a | inside a cell was escaped as \\|."
+  },
+  {
+   "in": "엔진·데이터·스타일이 인라인된 단일 HTML — 인터넷 없이 열립니다.",
+   "out": "A single HTML file with the engine, data and styles inlined — it opens without the internet."
+  },
+  {
+   "in": "가로 A4 인쇄 — 쪽 나눔은 브라우저 인쇄 규칙을 따릅니다.",
+   "out": "Printed as landscape A4 — page breaks follow the browser's print rules."
+  },
+  {
+   "in": "CSV 인젝션 방지: =+-@ 로 시작하는 문자열에 ' 를 붙였습니다.",
+   "out": "CSV injection protection: a leading ' was added to text starting with =+-@."
+  },
+  {
+   "in": "xlsx: 조건부 서식 \"{rule}\" 은 기본형만 내보냅니다 (건너뜀).",
+   "out": "xlsx: conditional formatting \"{rule}\" is exported in its basic form only (skipped)."
+  },
+  {
+   "in": "xlsx: 차트 {n}개는 1차에서 이미지/도형으로 내보내지 않습니다 (데이터는 셀로 남습니다).",
+   "out": "xlsx: {n} {n|chart|charts} are not exported as images or shapes (their data stays in the cells)."
+  },
+  {
+   "in": "OOXML 구조·왕복만 검증했습니다. 엑셀 실제 열림은 확인하지 못했습니다.",
+   "out": "Only the OOXML structure and round trip were verified; opening the file in Excel itself was not checked."
+  },
+  {
+   "in": "없는 파일 {n}개",
+   "out": "{n} missing {n|file|files}"
+  }
+ ]
+}

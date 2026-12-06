@@ -14,6 +14,8 @@
     "app": "electron .",
     "dist": "electron-builder --win nsis portable",
     "test": "node test/run-node.js && node test/run-browser.js",
+    "test:i18n": "node test/run-i18n-cli.js",
+    "scan": "node scripts/i18n-scan.js",
     "doc": "node bin/tray-point.js doc list",
     "video": "node bin/tray-point.js video list"
   },
