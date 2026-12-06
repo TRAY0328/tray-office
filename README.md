@@ -57,18 +57,20 @@ The app is the renderer. The file is the product.
 
 **Windows 10/11, no account needed**
 
-- Installer: [TRAY-Office-Setup-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Setup-0.3.0.exe) (82.3 MB)
-- Portable: [TRAY-Office-Portable-0.3.0.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.0/TRAY-Office-Portable-0.3.0.exe) (82.1 MB)
+- Installer: [TRAY-Office-Setup-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Setup-0.3.1.exe) (82.8 MB)
+- Portable: [TRAY-Office-Portable-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Portable-0.3.1.exe) (82.5 MB)
 
 Both builds are unsigned, so SmartScreen shows a warning on first launch: **More info**,
 then **Run anyway**. The installer lets you choose the folder and creates a desktop
 shortcut; the portable file needs no installation.
 
-The 0.3.0 build covers slides, documents, spreadsheets and video, and its interface speaks
-English on non-Korean systems and Korean on Korean ones. Video preview and render need
-`ffmpeg` on `PATH`; see [docs/i18n.md](docs/i18n.md) for the language rules and the
-[release notes](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.0) for what is
-not translated yet.
+The 0.3.1 build covers slides, documents, spreadsheets and video, and its interface speaks
+English on non-Korean systems and Korean on Korean ones. The video editor's **Captions** tab
+transcribes a clip locally with whisper.cpp once the recognition model and the whisper binary
+are installed — neither is bundled, and the tab says which one is missing. Video preview and
+render need `ffmpeg` on `PATH`; see [docs/i18n.md](docs/i18n.md) for the language rules and the
+[release notes](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.1) for the caption
+setup and what is not translated yet.
 
 **From source**
 
@@ -245,6 +247,7 @@ The details and the method are in [`PERFORMANCE.md`](PERFORMANCE.md).
 ## Roadmap
 
 - **0.3** (released): video editor in the app, English interface, language switch, currency codes in sheets.
+- **0.3.1** (released): captions in the video editor (local whisper.cpp), refreshed TRAY Cut copy.
 - **0.4**: section-level orientation, `.docx` math as OMML, sheet charts in XLSX, spreadsheet pivots.
 - **0.5**: real-time collaboration over the local server, shared workspaces, mobile viewer.
 - Later: plugin-free template gallery, PDF import, a signed installer.
@@ -255,7 +258,7 @@ The details and the method are in [`PERFORMANCE.md`](PERFORMANCE.md).
 - HWPX and DOCX are validated structurally. Opening them in Hangul or Word is a manual step for every release; a font or margin difference can move a page break.
 - Charts and diagrams are embedded as PNG in DOCX and HWPX (headless Chrome or Edge is required); math is written as TeX text, not OMML.
 - Spreadsheet formulas are not 100% Excel compatible: no pivot tables, no macro, the 1900 leap-year bug is not reproduced.
-- Video preview and render depend on ffmpeg; a minimal build without libx264 fails. The vendored TRAY Cut snapshot is 0.1.0 and is refreshed separately.
+- Video preview and render depend on ffmpeg; a minimal build without libx264 fails. The vendored TRAY Cut snapshot is 0.1.0 and is refreshed separately; its speech-to-text needs a whisper binary and a model that are not shipped.
 - Fonts are not bundled; the system font stack (Pretendard → Noto Sans CJK → Malgun Gothic) is used.
 - Windows is the packaged target. macOS and Linux run from source; no installer is produced.
 
