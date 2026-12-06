@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# build output
+dist/
+out/
+build/
+release/
+*.exe
+*.blockmap
+
+# logs and caches
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+
+# local env and editor files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
