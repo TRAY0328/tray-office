@@ -76,8 +76,46 @@
         if (!this.name || !this.decks.find(d => d.name === this.name)) this.name = (this.decks[0] || {}).name || '';
       }
       this.buildUI();
+      if (this.mode === 'server' && !this.decks.length) { this.showEmpty(); this.connect(); return; }
       await this.load();
       if (this.mode === 'server') this.connect();
+    }
+
+    // 아직 발표(덱)가 없을 때: 테마를 골라 바로 시작합니다.
+    showEmpty() {
+      this.hideEmpty();
+      this.workspaceEl.style.display = 'none';
+      // 발표가 없으면 덱/테마 선택은 감춥니다(툴바의 다른 버튼은 그대로).
+      this.sel.hidden = true; this.themeSel.hidden = true;
+      const themes = [
+        { id: 'tray-white', label: '화이트', sub: '밝은 기본 테마' },
+        { id: 'tray-dark', label: '다크', sub: '어두운 발표장' },
+        { id: 'tray-ocean', label: '오션', sub: '파란 계열' },
+        { id: 'tray-sunset', label: '선셋', sub: '따뜻한 색' },
+      ];
+      this.emptyEl = window.TrayOfficeUI.emptyState({
+        icon: '▶',
+        title: '아직 발표가 없습니다',
+        text: '테마를 고르면 새 발표를 만들고 편집기를 엽니다. 만든 뒤에는 AI 대화로 “표지 다음에 목차를 넣어 줘”처럼 요청하세요.',
+        cards: themes.map(t => ({ title: t.label, sub: t.sub, onClick: () => this.createDeck(t.id, t.label) })),
+        note: '내보내기: 단일 HTML · PDF · 코드(.tp.html)',
+      });
+      this.root.append(this.emptyEl);
+    }
+    hideEmpty() { if (this.emptyEl) { this.emptyEl.remove(); this.emptyEl = null; } if (this.workspaceEl) this.workspaceEl.style.display = ''; this.sel.hidden = false; this.themeSel.hidden = false; }
+
+    async createDeck(theme, label) {
+      const base = label ? label + ' 발표' : '새 발표';
+      const name = window.TrayOfficeUI ? window.TrayOfficeUI.uniqueName(base, this.decks.map(d => d.name)) : base;
+      try {
+        const r = await post('/api/deck/new', { name, title: base, theme });
+        this.hideEmpty();
+        this.decks = (await api('/api/decks')).decks;
+        this.name = r.name;
+        history.replaceState(null, '', '?deck=' + encodeURIComponent(this.name));
+        await this.load();
+        this.toast('새 발표를 만들었습니다');
+      } catch (e) { this.toast('발표를 만들지 못했습니다: ' + e.message); }
     }
     // ───── UI ─────
     buildUI() {
@@ -103,6 +141,7 @@
         h('label', { class: 'chk', title: 'AI가 파일을 고치면 그 슬라이드로 따라가서 보여줍니다' }, this.followChk, 'AI 따라가기'),
         this.status,
         btn('AI 연결', () => this.showAI(), '', 'CLI·MCP로 AI와 연결하는 방법'),
+        (window.TrayOfficeUI ? window.TrayOfficeUI.helpButton('deck') : h('span')),
         btn('개요', () => this.player.toggleOverview(), '', '슬라이드 개요 (O)'),
         btn('발표자 뷰', () => this.openPresenter(), 'presenter-btn', '발표자 뷰 — 현재/다음 슬라이드 · 노트 · 타이머 (P)'),
         h('span', { class: 'menu-wrap' }, exportBtn, this.menu),
@@ -125,7 +164,8 @@
         h('span', { class: 'hint' }, '글자를 클릭하면 직접 고칠 수 있어요'),
         pbtn('↻ 애니메이션 보기', () => this.player.replaySlide(), '현재 슬라이드 등장 효과 다시 재생'));
       const prevPane = h('section', { class: 'previewpane' }, this.prevHost, bar);
-      r.append(top, h('main', { class: 'workspace' }, this.rail, codepane, prevPane), this.toastEl = h('div', { class: 'toast' }));
+      this.workspaceEl = h('main', { class: 'workspace' }, this.rail, codepane, prevPane);
+      r.append(top, this.workspaceEl, this.toastEl = h('div', { class: 'toast' }));
       document.title = 'TRAY Point';
 
       this.sel.addEventListener('change', () => { this.name = this.sel.value; history.replaceState(null, '', '?deck=' + encodeURIComponent(this.name)); this.load(); });
@@ -356,8 +396,9 @@
       if (!name) return;
       try {
         const r = await post('/api/deck/new', { name, title: name });
+        this.hideEmpty();
         this.decks = (await api('/api/decks')).decks; this.name = r.name; history.replaceState(null, '', '?deck=' + encodeURIComponent(this.name)); await this.load();
-        this.toast('새 덱을 만들었습니다: ' + r.name);
+        this.toast('새 덱을 만들었습니다');
       } catch (e) { this.toast('실패: ' + e.message); }
     }
     download(name, text, type) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -599,7 +640,7 @@
   function main() {
     const root = $('#app');
     // 코글(문서)·코셀(시트)·영상(TRAY Cut) 화면은 doc-app.js / sheet-app.js / cut-app.js 가 맡습니다
-    if (q.get('doc') || q.get('view') === 'doc' || q.get('sheet') != null || q.get('cut') != null) return;
+    if (q.get('doc') != null || q.get('view') === 'doc' || q.get('sheet') != null || q.get('cut') != null) return;
     if (window.__TRAY_EMBED__) {
       if (q.get('view') === 'presenter') return bootPresenter(window.__TRAY_EMBED__);
       return bootViewer(window.__TRAY_EMBED__);
@@ -608,7 +649,7 @@
     if (q.get('capture')) return bootCapture();
     if (q.get('print')) return bootPrint();
     // 아무 인자도 없으면 시작 화면(발표/문서 선택)을 doc-app.js 가 그립니다
-    if (!q.get('deck')) return;
+    if (q.get('deck') == null) return;
     const ed = new Editor(root); window.__editor = ed; ed.start();
   }
   window.TrayApp = { main, Print, Editor };

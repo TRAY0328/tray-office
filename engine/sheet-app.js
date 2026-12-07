@@ -33,11 +33,54 @@
       this.selList.innerHTML = '';
       for (const s of list) this.selList.appendChild(h('option', { value: s.name, selected: s.name === this.name ? 'selected' : null }, s.name));
       if (!this.name) {
-        this.status.textContent = '시트가 없습니다. tray-point sheet new <이름> 으로 만드세요.';
+        this.showEmpty();
         return;
       }
       await this.load(this.name, true);
       this.listen();
+    }
+
+    // 아직 시트가 없을 때: 템플릿을 골라 바로 시작합니다.
+    showEmpty() {
+      this.hideEmpty();
+      this.main.style.display = 'none'; this.tabs.style.display = 'none'; this.diag.style.display = 'none';
+      this.selList.hidden = true; this.badge.hidden = true;
+      this.title.textContent = this.name || '';
+      this.status.textContent = '새 시트를 만들면 여기에 계산 결과가 나타납니다.';
+      const items = [
+        { tpl: 'budget', label: '예산', sub: '수입·지출·합계' },
+        { tpl: 'grades', label: '성적', sub: '과목별 점수·평균' },
+        { tpl: 'inventory', label: '재고', sub: '품목·수량·금액' },
+        { tpl: 'survey', label: '설문', sub: '응답 집계' },
+        { tpl: 'schedule', label: '일정', sub: '날짜·할 일' },
+        { tpl: 'blank', label: '빈 시트', sub: '아무것도 없는 표' },
+      ];
+      this.emptyEl = window.TrayOfficeUI.emptyState({
+        icon: '▦',
+        title: '아직 시트가 없습니다',
+        text: '템플릿을 고르면 표와 수식이 들어 있는 시트를 바로 만듭니다. 그 뒤에는 칸을 눌러 값을 고치거나 AI에게 맡기면 됩니다.',
+        cards: items.map(it => ({ title: it.label, sub: it.sub, onClick: () => this.createFromTemplate(it.tpl, it.label) })),
+        note: '엑셀(xlsx) · CSV · Markdown · PDF 로 주고받을 수 있습니다.',
+      });
+      this.host.append(this.emptyEl);
+    }
+    hideEmpty() {
+      if (this.emptyEl) { this.emptyEl.remove(); this.emptyEl = null; }
+      this.main.style.display = ''; this.tabs.style.display = '';
+      this.selList.hidden = false; this.badge.hidden = false;
+      if (this.model) this.renderDiag();
+    }
+    async createFromTemplate(tpl, label) {
+      const base = label || '시트';
+      const name = window.TrayOfficeUI ? window.TrayOfficeUI.uniqueName(base, []) : base;
+      try {
+        const r = await api('/api/sheet/new', { method: 'POST', body: JSON.stringify({ name, template: tpl }) });
+        this.hideEmpty();
+        this.name = r.name;
+        location.href = '/?sheet=' + encodeURIComponent(this.name);
+      } catch (e) {
+        this.status.textContent = '✗ ' + e.message;
+      }
     }
     buildChrome() {
       const top = h('div', { class: 'cs-top' });
@@ -45,19 +88,21 @@
       this.title = h('span', { class: 'cs-title', 'data-i18n-skip': '' });
       this.badge = h('span', { class: 'cs-badge' });
       this.theme = h('select', { class: 'cs-theme' }, ...['tray-white', 'tray-dark', 'tray-ocean', 'tray-sunset'].map(t => h('option', { value: t }, t)));
-      this.codeBtn = h('button', { class: 'cs-btn', type: 'button', onclick: () => this.toggleCode() }, '코드');
+      this.codeBtn = h('button', { class: 'cs-btn cs-code-btn', type: 'button', onclick: () => this.toggleCode() }, '코드');
+      this.newBtn = h('button', { class: 'cs-btn cs-new', type: 'button', title: '새 시트 만들기', onclick: () => this.newSheet() }, '＋ 새 시트');
       this.rowAddBtn = h('button', { class: 'cs-btn', type: 'button', title: '현재 행 위에 빈 행 삽입', onclick: () => this.structOp('rows', 'add') }, '행+');
       this.rowRmBtn = h('button', { class: 'cs-btn', type: 'button', title: '현재 행 삭제', onclick: () => this.structOp('rows', 'rm') }, '행−');
       this.colAddBtn = h('button', { class: 'cs-btn', type: 'button', title: '현재 열 앞에 빈 열 삽입', onclick: () => this.structOp('cols', 'add') }, '열+');
       this.colRmBtn = h('button', { class: 'cs-btn', type: 'button', title: '현재 열 삭제', onclick: () => this.structOp('cols', 'rm') }, '열−');
       this.undoBtn = h('button', { class: 'cs-btn', type: 'button', onclick: () => this.undo() }, '되돌리기');
       this.redoBtn = h('button', { class: 'cs-btn', type: 'button', onclick: () => this.redo() }, '다시');
-      this.exportBtn = h('button', { class: 'cs-btn', type: 'button', onclick: () => this.exportMenu() }, '내보내기');
+      this.exportBtn = h('button', { class: 'cs-btn cs-export', type: 'button', onclick: () => this.exportMenu() }, '내보내기');
       top.append(
         h('span', { class: 'cs-brand' }, '코셀'),
         this.selList, this.title, this.badge,
         h('span', { class: 'cs-spacer' }),
-        this.theme, this.codeBtn, this.rowAddBtn, this.rowRmBtn, this.colAddBtn, this.colRmBtn, this.undoBtn, this.redoBtn, this.exportBtn);
+        this.theme, this.codeBtn, this.newBtn, this.rowAddBtn, this.rowRmBtn, this.colAddBtn, this.colRmBtn, this.undoBtn, this.redoBtn, this.exportBtn,
+        (window.TrayOfficeUI ? window.TrayOfficeUI.helpButton('sheet', 'cs-help') : null));
       this.selList.addEventListener('change', () => { location.href = '/?sheet=' + encodeURIComponent(this.selList.value); });
       this.theme.addEventListener('change', () => this.setTheme(this.theme.value));
       this.left = h('div', { class: 'cs-left' });
@@ -343,6 +388,32 @@
     toggleCode() {
       this.left.classList.toggle('off');
       this.codeBtn.classList.toggle('on');
+    }
+    // 새 시트: 템플릿을 고르는 작은 창
+    newSheet() {
+      if (this.newModal) { this.newModal.remove(); this.newModal = null; return; }
+      const items = [
+        { tpl: 'budget', label: '예산', sub: '수입·지출·합계' },
+        { tpl: 'grades', label: '성적', sub: '과목별 점수·평균' },
+        { tpl: 'inventory', label: '재고', sub: '품목·수량·금액' },
+        { tpl: 'survey', label: '설문', sub: '응답 집계' },
+        { tpl: 'schedule', label: '일정', sub: '날짜·할 일' },
+        { tpl: 'blank', label: '빈 시트', sub: '아무것도 없는 표' },
+      ];
+      const pick = (tpl, label) => { close(); this.createFromTemplate(tpl, label); };
+      const close = () => { if (this.newModal) { this.newModal.remove(); this.newModal = null; } document.removeEventListener('keydown', esc, true); };
+      const esc = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } };
+      const dlg = h('div', { class: 'modal' },
+        h('div', { class: 'dialog' },
+          h('h3', null, '새 시트'),
+          h('p', null, '템플릿을 고르면 표와 수식이 들어 있는 시트를 만듭니다.'),
+          h('div', { class: 'ou-empty-cards' }, items.map(it => h('button', { class: 'ou-empty-card', type: 'button', onclick: () => pick(it.tpl, it.label) },
+            h('b', null, it.label), h('span', null, it.sub)))),
+          h('div', { class: 'ou-empty-foot' }, h('button', { class: 'btn', type: 'button', onclick: close }, '취소'))));
+      dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+      document.addEventListener('keydown', esc, true);
+      document.body.append(dlg);
+      this.newModal = dlg;
     }
     listen() {
       try {

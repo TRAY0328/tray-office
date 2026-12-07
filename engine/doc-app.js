@@ -45,8 +45,54 @@
       try { await this.loadList(); } catch (e) { this.toast('목록을 불러오지 못했습니다: ' + e.message); }
       if (!this.name) this.name = (this.docs[0] || {}).name || '';
       if (this.name) await this.load();
-      else this.toast('왼쪽 위 ＋ 로 새 문서를 만드세요');
+      else this.showEmpty();
       this.connect();
+    }
+
+    // 아직 문서가 하나도 없을 때: 템플릿을 골라 바로 시작합니다.
+    showEmpty() {
+      this.hideEmpty();
+      const items = [
+        { tpl: 'report', label: '보고서', sub: '제목·요약·본문·결론' },
+        { tpl: 'official', label: '공문', sub: '기관 양식·수신·시행' },
+        { tpl: 'paper', label: '논문', sub: '초록·각주·참고문헌' },
+        { tpl: 'plan', label: '계획서', sub: '목표·일정·예산' },
+        { tpl: 'resume', label: '이력서', sub: '경력·활동 정리' },
+        { tpl: 'letter', label: '편지', sub: '짧은 안내문' },
+      ];
+      this.workspace.style.display = 'none';
+      // 문서가 없으면 테마·확대 선택은 의미가 없어 감춥니다(툴바는 그대로 보입니다).
+      this.themeSel.hidden = true; this.zoomSel.hidden = true; this.modeSel.hidden = true;
+      this.emptyEl = window.TrayOfficeUI.emptyState({
+        icon: '📄',
+        title: '아직 문서가 없습니다',
+        text: '템플릿을 고르면 바로 시작합니다. 만든 뒤에는 AI 대화로 “3장에 예산 표를 넣어 줘”처럼 요청할 수 있어요.',
+        cards: items.map(it => ({ title: it.label, sub: it.sub, onClick: () => this.createFromTemplate(it.tpl, it.label) })),
+        note: 'PDF · 한글(hwpx) · 워드(docx) · HTML · Markdown 로 내보낼 수 있습니다.',
+      });
+      this.root.append(this.emptyEl);
+    }
+    hideEmpty() {
+      if (this.emptyEl) { this.emptyEl.remove(); this.emptyEl = null; }
+      if (this.workspace) this.workspace.style.display = '';
+      this.themeSel.hidden = false; this.zoomSel.hidden = false; this.modeSel.hidden = false;
+    }
+
+    async createFromTemplate(tpl, label) {
+      const base = label || '문서';
+      const name = window.TrayOfficeUI ? window.TrayOfficeUI.uniqueName(base, this.docs.map(d => d.name)) : base;
+      try {
+        const r = await post('/api/doc/new', { name, template: tpl, title: base });
+        this.hideEmpty();
+        this.name = r.name;
+        await this.loadList();
+        this.sel.value = this.name;
+        history.replaceState(null, '', '?doc=' + encodeURIComponent(this.name));
+        await this.load();
+        this.toast('새 문서를 만들었습니다');
+      } catch (e) {
+        this.toast('문서를 만들지 못했습니다: ' + e.message);
+      }
     }
 
     // ───── UI ─────
@@ -86,6 +132,7 @@
         h('span', { class: 'menu-wrap' }, exportBtn, this.menu),
         btn('↺ 되돌리기', () => this.undo(), '', '마지막 저장 이전으로'),
         btn('AI 연결', () => this.showAI(), '', 'CLI·MCP 연결 방법'),
+        (window.TrayOfficeUI ? window.TrayOfficeUI.helpButton('doc') : h('span')),
         (window.TRAY_I18N ? window.TRAY_I18N.settingsButton() : h('span')),
         btn('⎙ 인쇄', () => this.print(), 'primary', '인쇄 / PDF'));
 
@@ -107,7 +154,8 @@
         h('span', { class: 'hint' }, '글자를 클릭하면 직접 고칠 수 있어요'),
         this.timing);
       const prevPane = h('section', { class: 'previewpane' }, this.prevHost, bar);
-      r.append(top, h('main', { class: 'workspace' }, codepane, prevPane), this.toastEl = h('div', { class: 'toast' }));
+      this.workspace = h('main', { class: 'workspace' }, codepane, prevPane);
+      r.append(top, this.workspace, this.toastEl = h('div', { class: 'toast' }));
       document.title = '코글 · TRAY Doc';
 
       this.sel.addEventListener('change', () => { this.name = this.sel.value; history.replaceState(null, '', '?doc=' + encodeURIComponent(this.name)); this.load(); });
@@ -132,7 +180,7 @@
       this.docs = r.docs || [];
       this.sel.textContent = '';
       if (!this.docs.length) this.sel.append(h('option', { value: '' }, '(문서 없음)'));
-      this.docs.forEach(d => this.sel.append(h('option', { value: d.name, 'data-i18n-skip': '' }, d.title ? `${d.title} · ${d.name}` : d.name)));
+      this.docs.forEach(d => this.sel.append(h('option', { value: d.name, 'data-i18n-skip': '' }, d.title && d.title !== d.name ? `${d.title} · ${d.name}` : d.name)));
       if (this.name) this.sel.value = this.name;
     }
     async load() {
@@ -151,7 +199,7 @@
       this.es = es;
     }
     async onEvent(m) {
-      if (m.type === 'docs') { const cur = this.name; try { await this.loadList(); } catch (e) {} if (cur) this.sel.value = cur; return; }
+      if (m.type === 'docs') { const cur = this.name; try { await this.loadList(); } catch (e) {} if (cur) this.sel.value = cur; if (!this.name && this.docs.length) { this.hideEmpty(); this.name = this.docs[0].name; this.sel.value = this.name; await this.load(); } return; }
       if (m.type !== 'doc' || m.name !== this.name) return;
       if (m.hash === this.lastHash) return;
       if (document.activeElement === this.code && this.dirty) { this.toast('⚠ 파일이 외부에서 바뀌었지만 입력 중이라 반영하지 않았습니다'); return; }
@@ -383,6 +431,7 @@
       if (!tpl) return;
       try {
         const r = await post('/api/doc/new', { name, template: tpl, title: name });
+        this.hideEmpty();
         this.name = r.name; await this.loadList(); this.sel.value = this.name;
         history.replaceState(null, '', '?doc=' + encodeURIComponent(this.name));
         await this.load();
@@ -592,23 +641,25 @@
     try { decks = (await api('/api/decks')).decks || []; } catch (e) {}
     try { sheets = (await api('/api/sheet/list')).sheets || []; } catch (e) {}
     try { videos = (await api('/api/cut/list')).videos || []; } catch (e) {}
-    const card = (title, sub, items, hrefOf, icon, icoCls) => h('a', { class: 'home-card', href: '#' },
+    // 카드는 항상 해당 화면으로 이동합니다(목록이 비어 있어도 새로 만들 수 있는 화면으로).
+    const hrefOf = (base, list) => (list && list.length) ? base + encodeURIComponent(list[0].name) : base;
+    const card = (title, sub, items, href, icon, icoCls) => h('a', { class: 'home-card', href },
       h('div', { class: 'home-ico' + (icoCls ? ' ' + icoCls : '') }, icon),
       h('h2', null, title), h('p', null, sub),
-      h('ul', null, ...(items.length ? items.slice(0, 6).map(i => h('li', { 'data-i18n-skip': '' }, i.title && i.title !== i.name ? `${i.title} · ${i.name}` : i.name)) : [h('li', { class: 'empty' }, '아직 없습니다 — 새로 만들 수 있어요')])));
-    const c1 = card('발표 (.tp)', '코드포인트 — 슬라이드로 발표합니다', decks, n => '/?deck=' + encodeURIComponent(n), '▶');
-    c1.addEventListener('click', e => { if (decks.length) { e.preventDefault(); location.href = '/?deck=' + encodeURIComponent(decks[0].name); } });
-    const c2 = card('문서 (.kg)', '코글 — A4 문서를 쓰고 PDF·한글·워드로 내보냅니다', docs, n => '/?doc=' + encodeURIComponent(n), '📄');
-    c2.addEventListener('click', e => { if (docs.length) { e.preventDefault(); location.href = '/?doc=' + encodeURIComponent(docs[0].name); } });
-    const c3 = card('시트 (.cs)', '코셀 — 표를 계산하고 엑셀·CSV로 주고받습니다', sheets, n => '/?sheet=' + encodeURIComponent(n), '▦');
-    c3.addEventListener('click', e => { if (sheets.length) { e.preventDefault(); location.href = '/?sheet=' + encodeURIComponent(sheets[0].name); } });
-    const c4 = card('영상 (.cut)', 'TRAY Cut — AI가 코드로 편집하는 영상, ffmpeg로 렌더합니다', videos, n => '/?cut=' + encodeURIComponent(n), '🎬', 'cut');
+      h('ul', null, ...(items.length ? items.slice(0, 6).map(i => h('li', { 'data-i18n-skip': '' }, i.title && i.title !== i.name ? `${i.title} · ${i.name}` : i.name)) : [h('li', { class: 'empty' }, '아직 없습니다 — 눌러서 새로 만드세요')])),
+      h('span', { class: 'home-new' }, '＋ 새로 만들기'));
+    const c1 = card('발표 (.tp)', '코드포인트 — 슬라이드로 발표합니다', decks, hrefOf('/?deck=', decks), '▶');
+    const c2 = card('문서 (.kg)', '코글 — A4 문서를 쓰고 PDF·한글·워드로 내보냅니다', docs, hrefOf('/?doc=', docs), '📄');
+    const c3 = card('시트 (.cs)', '코셀 — 표를 계산하고 엑셀·CSV로 주고받습니다', sheets, hrefOf('/?sheet=', sheets), '▦');
+    const c4 = card('영상 (.cut)', 'TRAY Cut — AI가 코드로 편집하는 영상, ffmpeg로 렌더합니다', videos, hrefOf('/?cut=', videos), '🎬', 'cut');
     c4.setAttribute('data-kind', 'cut');
-    c4.addEventListener('click', e => { e.preventDefault(); location.href = '/?cut=' + (videos.length ? encodeURIComponent(videos[0].name) : ''); });
     root.append(
       (window.TRAY_I18N ? h('div', { class: 'home-settings' }, window.TRAY_I18N.settingsButton()) : h('span')),
       h('div', { class: 'home-hero' }, h('h1', null, 'TRAY Office'), h('p', null, 'AI가 코드로 쓰고, 사람은 결과를 봅니다. 발표·문서·시트·영상을 한 앱에서.')),
       h('div', { class: 'home-grid home-grid-4' }, c1, c2, c3, c4),
+      h('div', { class: 'home-actions' },
+        h('button', { class: 'home-cta', type: 'button', onclick: () => { if (window.TrayAIGuide) window.TrayAIGuide.open(); } }, 'AI 연결 가이드'),
+        h('button', { class: 'home-cta ghost', type: 'button', onclick: () => { if (window.TrayTutorial) window.TrayTutorial.start('home'); } }, '사용법 둘러보기')),
       h('p', { class: 'home-foot' }, '시작: ', h('code', null, 'tray-point serve --open'), ' · AI: ', h('code', null, 'tray-point mcp'), ' · 영상: ', h('code', null, 'ffmpeg')));
     document.title = 'TRAY Office';
     document.body.dataset.ready = '1';
@@ -616,13 +667,13 @@
 
   function main() {
     if (window.__KG_EMBED__) return bootViewer(window.__KG_EMBED__);
+    const wantDoc = q.get('doc') != null || q.get('view') === 'doc';
     // 코드포인트(발표) 화면·내보낸 덱은 건드리지 않습니다
-    if (window.__TRAY_EMBED__ || q.get('deck') || q.get('view') === 'presenter' || q.get('capture') || (q.get('print') && !q.get('doc'))) return;
-    if (q.get('print') && q.get('doc')) return bootPrint();
+    if (window.__TRAY_EMBED__ || q.get('deck') != null || q.get('view') === 'presenter' || q.get('capture') || (q.get('print') && !wantDoc)) return;
+    if (q.get('print') && wantDoc) return bootPrint();
     if (q.get('sheet') != null) return; // 코셀(sheet-app.js)이 처리
     if (q.get('cut') != null) return; // 영상(cut-app.js)이 처리
-    if (q.get('doc') || q.get('view') === 'doc') { const ed = new DocEditor($('#app')); window.__kgEditor = ed; return ed.start(); }
-    if (q.get('deck') || q.get('view') === 'presenter' || q.get('capture')) return; // 코드포인트가 처리
+    if (wantDoc) { const ed = new DocEditor($('#app')); window.__kgEditor = ed; return ed.start(); }
     return bootHome();
   }
   window.TrayDocApp = { main, DocEditor };

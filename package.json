@@ -1,7 +1,7 @@
 {
   "name": "tray-office",
   "productName": "TRAY Office",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "TRAY Office — AI가 코드로 만들고 사람이 보는 발표(코드포인트)·문서(코글)·시트(코셀)·영상(TRAY Cut). PDF·HTML·docx·hwpx·md·txt·xlsx 내보내기, 영상은 ffmpeg로 렌더.",
   "main": "electron/main.js",
   "bin": {

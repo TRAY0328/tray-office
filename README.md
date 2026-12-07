@@ -178,8 +178,16 @@ Three routes, all optional, all local:
 claude mcp add tray-point -- node /path/to/tray-office/bin/tray-point.js mcp --root /path/to/workspace
 ```
 
-The panel in the corner (Ctrl+J) is a chat with whichever official CLI you connected. When
-none is installed it shows the install command for Claude Code, Codex and Gemini CLI.
+The panel in the corner (Ctrl+J) chats with **any connected AI**: a free local model
+(Ollama · LM Studio), an API key (OpenAI · Anthropic · Gemini), an OpenAI-compatible server,
+or an official CLI. The **AI setup guide** (button in the panel, `?ai=1`, or the File menu)
+shows every provider with a one-click **Test connection**, saves keys to `.tray/ai.json` in
+the workspace (mode 600, never echoed back), and registers the CLI's MCP in the same place.
+If nothing is connected the chat still opens and walks you to the guide instead of failing.
+
+The first launch also shows an **interactive tutorial** that spotlights the real UI step by
+step (CodePoint, Cogle, Cosel, TRAY Cut, AI chat), with skip / replay and Korean and English
+text. The **?** button at the bottom left reopens it, and every editor has its own **?**.
 
 [`docs/ai-cli.md`](docs/ai-cli.md) lists every command, tool and HTTP endpoint.
 

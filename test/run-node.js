@@ -1252,6 +1252,133 @@ test('영상 편집기: 프로그램이 없으면 무엇이 없는지 적은 오
   } finally { await srv.close(); }
 });
 
+// ───────────────── AI 연결 (로컬 · API 키) ─────────────────
+const ai = require(path.join(root, 'server/ai.js'));
+const http = require('http');
+
+/** OpenAI 호환 서버를 하나 띄워 실제 HTTP 왕복을 테스트합니다. */
+function fakeOpenAI(handler) {
+  return new Promise(resolve => {
+    const srv = http.createServer((req, res) => {
+      const chunks = [];
+      req.on('data', c => chunks.push(c));
+      req.on('end', () => {
+        const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : null;
+        const out = handler(req, body);
+        const text = JSON.stringify(out.json || {});
+        res.writeHead(out.status || 200, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(text) });
+        res.end(text);
+      });
+    });
+    srv.listen(0, '127.0.0.1', () => resolve({ srv, url: 'http://127.0.0.1:' + srv.address().port, close: () => new Promise(r => srv.close(r)) }));
+  });
+}
+
+test('AI: 제공자 목록에 무료 로컬과 API 키 제공자가 함께 있고, 키는 가려서 보여 준다', () => {
+  const ws = newWs();
+  const st = ai.status(ws.root);
+  const ids = st.providers.map(p => p.id);
+  for (const id of ['ollama', 'lmstudio', 'openai', 'anthropic', 'gemini', 'custom']) assert.ok(ids.includes(id), id);
+  assert.ok(st.providers.find(p => p.id === 'ollama').free, 'Ollama 는 무료');
+  ai.save(ws.root, 'openai', { key: 'sk-test-1234567890abcd' });
+  const p = ai.status(ws.root).providers.find(x => x.id === 'openai');
+  assert.strictEqual(p.hasKey, true);
+  assert.ok(!p.keyMask.includes('1234567890'), '키 원문은 돌려주지 않는다: ' + p.keyMask);
+  assert.match(p.keyMask, /^sk\-.*cd$|…|•/);
+  const saved = JSON.parse(fs.readFileSync(path.join(ws.root, '.tray', 'ai.json'), 'utf8'));
+  assert.strictEqual(saved.providers.openai.key, 'sk-test-1234567890abcd', '키는 내 컴퓨터에만 저장');
+});
+
+test('AI: 연결 테스트가 모델 목록과 지연을 돌려주고, 꺼진 서버는 이유와 해결책을 알려 준다', async () => {
+  const ws = newWs();
+  const fake = await fakeOpenAI((req, body) => {
+    if (req.url.endsWith('/models')) return { json: { data: [{ id: 'tray-test' }, { id: 'big' }] } };
+    return { json: { choices: [{ message: { content: '안녕하세요! 코드를 고쳤습니다.' } }] } };
+  });
+  try {
+    ai.save(ws.root, 'custom', { base: fake.url + '/v1', model: 'tray-test' });
+    const r = await ai.probe('custom', ws.root);
+    assert.strictEqual(r.ok, true, JSON.stringify(r));
+    assert.deepStrictEqual(r.models, ['tray-test', 'big']);
+    assert.ok(typeof r.latency === 'number');
+  } finally { await fake.close(); }
+  const off = await ai.probe('ollama', ws.root);
+  assert.strictEqual(off.ok, false);
+  assert.ok(off.error, '이유를 알려 준다');
+  assert.ok(off.hint, '해결책을 알려 준다');
+});
+
+test('AI: 대화가 실제 HTTP 로 나가고, 연결된 제공자 순서대로 폴백한다', async () => {
+  const ws = newWs();
+  const seen = [];
+  const fake = await fakeOpenAI((req, body) => { seen.push(body); return { json: { choices: [{ message: { content: '네, 3번 슬라이드를 고쳤습니다.' } }] } }; });
+  try {
+    ai.save(ws.root, 'custom', { base: fake.url + '/v1', model: 'tray-test' });
+    const out = await ai.complete('custom', ws.root, { messages: [{ role: 'user', content: '3번 슬라이드를 고쳐 줘' }] });
+    assert.strictEqual(out.ok, true, JSON.stringify(out));
+    assert.match(out.text, /고쳤|고쳤|고쳤/);
+    assert.strictEqual(seen[0].model, 'tray-test');
+    assert.strictEqual(seen[0].messages[0].content, '3번 슬라이드를 고쳐 줘');
+    const d = await ai.diagnose(ws.root);
+    assert.ok(d.ready.includes('custom'), JSON.stringify(d.ready));
+  } finally { await fake.close(); }
+});
+
+test('HTTP /api/ai: 상태·설정·테스트·대화 + 키 없는 CLI 대신 연결 안내', async () => {
+  const ws = newWs();
+  const fake = await fakeOpenAI((req) => req.url.endsWith('/models')
+    ? { json: { data: [{ id: 'tray-test' }] } }
+    : { json: { choices: [{ message: { content: '문서를 고쳤습니다.' } }] } });
+  const srv = createServer({ workspace: ws });
+  const { url } = await srv.listen(0);
+  try {
+    const j = async (p, opt) => { const r = await fetch(url + p, opt); return { status: r.status, body: await r.json() }; };
+    const post = (p, b) => j(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+
+    const prov = await j('/api/ai/providers');
+    assert.strictEqual(prov.status, 200);
+    assert.ok(prov.body.providers.length >= 6);
+    assert.ok(prov.body.cli, 'CLI 상태도 함께 알려 준다');
+
+    const set = await post('/api/ai/settings', { id: 'custom', base: fake.url + '/v1', model: 'tray-test' });
+    assert.strictEqual(set.status, 200, JSON.stringify(set.body));
+    assert.strictEqual(set.body.providers.find(p => p.id === 'custom').hasKey, false);
+    assert.strictEqual(set.body.providers.find(p => p.id === 'custom').base, fake.url + '/v1');
+
+    const test1 = await post('/api/ai/test', { id: 'custom' });
+    assert.strictEqual(test1.status, 200);
+    assert.strictEqual(test1.body.ok, true);
+    assert.deepStrictEqual(test1.body.models, ['tray-test']);
+
+    const chat = await post('/api/ai/chat', { provider: 'custom', message: '고쳐 줘', kind: 'doc', name: '보고서' });
+    assert.strictEqual(chat.status, 200, JSON.stringify(chat.body));
+    assert.strictEqual(chat.body.ok, true);
+    assert.strictEqual(chat.body.text, '문서를 고쳤습니다.');
+
+    const diag = await j('/api/ai/diagnose');
+    assert.strictEqual(diag.status, 200);
+    assert.ok(diag.body.ready.includes('custom'));
+    for (const p of diag.body.providers) assert.ok(!String(p.keyMask || '').includes('sk-'), '키 원문 비노출');
+  } finally { await srv.close(); await fake.close(); }
+});
+
+test('HTTP /api/ai: 연결된 AI 가 하나도 없으면 설정 안내(needsSetup)를 돌려준다', async () => {
+  const ws = newWs();
+  const srv = createServer({ workspace: ws });
+  const { url } = await srv.listen(0);
+  const savedPath = process.env.PATH;
+  try {
+    process.env.PATH = '';   // 공식 CLI 도, 로컬 AI 도 없는 상황
+    Object.assign(process.env, { TRAY_CLI_BIN_CLAUDE: '', TRAY_CLI_BIN_CODEX: '', TRAY_CLI_BIN_GEMINI: '' });
+    const r = await fetch(url + '/api/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: '안녕' }) });
+    assert.strictEqual(r.status, 200);
+    const b = await r.json();
+    assert.strictEqual(b.ok, false);
+    assert.strictEqual(b.needsSetup, true, JSON.stringify(b));
+    assert.match(b.message, /AI/);
+  } finally { process.env.PATH = savedPath; await srv.close(); }
+});
+
 // ───────────────── 실행 ─────────────────
 (async () => {
   for (const t of queue) {

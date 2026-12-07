@@ -87,6 +87,7 @@
         this.ffPill,
         this.status,
         btn('작업 폴더', () => this.folder(), '', '작업 폴더 경로 보기'),
+        (window.TrayOfficeUI ? window.TrayOfficeUI.helpButton('cut') : null),
         (window.TRAY_I18N ? window.TRAY_I18N.settingsButton() : h('span')));
 
       r.append(top, this.hint, h('main', { class: 'cut-stage' }, this.loading, this.frame, this.empty), this.toastEl = h('div', { class: 'toast' }));

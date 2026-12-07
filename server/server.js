@@ -308,10 +308,55 @@ function createServer(opts) {
             cliConnect.writeState(ws.root, rec);
             return send(res, 200, { ok: results.every(r => r.ok) || results.some(r => r.ok), path: reg, results, status: st });
           }
-          case 'POST ai/chat':
-            return cliConnect.chat({ workspace: ws.root, cli: b.cli, message: b.message, kind: b.kind, name: b.name, hint: b.hint, timeout: b.timeout })
-              .then(r => { setTimeout(() => scan(false), 120); send(res, 200, r); })
+          // ── AI 연결: 상태 · 진단 · 설정 · 대화(CLI 또는 로컬/API) ──
+          case 'GET ai/providers': {
+            const ai = require('./ai.js');
+            const cli = (() => { try { return cliConnect.status(ws.root); } catch (e) { return null; } })();
+            return send(res, 200, Object.assign(ai.status(ws.root), { cli }));
+          }
+          case 'GET ai/diagnose': {
+            const ai = require('./ai.js');
+            const cli = (() => { try { return cliConnect.status(ws.root); } catch (e) { return null; } })();
+            return ai.diagnose(ws.root)
+              .then(r => send(res, 200, Object.assign(r, { cli })))
               .catch(e => fail(res, e));
+          }
+          case 'POST ai/test': {
+            const ai = require('./ai.js');
+            const id = b.id || b.provider;
+            return ai.probe(id, ws.root, { key: b.key, base: b.base, model: b.model })
+              .then(r => send(res, 200, Object.assign({ id }, r)))
+              .catch(e => fail(res, e));
+          }
+          case 'POST ai/settings': {
+            const ai = require('./ai.js');
+            const id = b.id || b.provider;
+            if (!ai.byId(id)) return send(res, 400, { error: '알 수 없는 AI 제공자입니다: ' + id });
+            const saved = ai.save(ws.root, id, { key: b.key, base: b.base, model: b.model, default: b.default });
+            return send(res, 200, Object.assign({ ok: true, id, saved: { model: saved.model || '', base: saved.base || '', hasKey: !!saved.key, keyMask: ai.mask(saved.key) } }, ai.status(ws.root)));
+          }
+          case 'POST ai/chat': {
+            const ai = require('./ai.js');
+            const want = b.provider || (b.cli && b.cli !== 'cli' && b.cli !== 'auto' ? b.cli : '');
+            const useCli = b.cli === 'cli' || b.provider === 'cli' || (!want && !b.provider);
+            const ctx = { workspace: ws.root, kind: b.kind, name: b.name, hint: b.hint };
+            const finish = r => { setTimeout(() => scan(false), 120); send(res, 200, r); };
+            if (useCli || b.provider === 'cli') {
+              return cliConnect.chat({ workspace: ws.root, cli: b.cli, message: b.message, kind: b.kind, name: b.name, hint: b.hint, timeout: b.timeout })
+                .then(r => {
+                  if (r && r.ok) return finish(r);
+                  if (b.noFallback) return finish(r);
+                  // 공식 CLI 가 없거나 실패하면 준비된 다른 AI 로 한 번 더 시도합니다.
+                  return aiFallback(ai, ws.root, ctx, b, r).then(finish);
+                })
+                .catch(e => fail(res, e));
+            }
+            if (!ai.byId(want)) return send(res, 400, { error: '알 수 없는 AI 제공자입니다: ' + want });
+            const prompt = cliConnect.buildPrompt(b.message, ctx);
+            return ai.complete(want, ws.root, { messages: [{ role: 'user', content: prompt }] })
+              .then(r => finish(Object.assign({ label: (ai.byId(want) || {}).label || want }, r)))
+              .catch(e => fail(res, e));
+          }
           case 'GET decks': return send(res, 200, { decks: ops.listDecks(ws) });
           case 'GET deck': { const d = ops.readDeck(ws, name); return send(res, 200, { name: d.name, source: d.source, hash: d.hash }); }
           case 'PUT deck': { const r = ops.writeDeck(ws, deck, b.source || '', { force: !!b.force }); return done(r, r.name); }
@@ -366,3 +411,38 @@ function createServer(opts) {
 }
 
 module.exports = { createServer };
+
+/**
+ * 공식 CLI 가 없거나 실패했을 때, 준비된 로컬·API AI 로 이어서 시도합니다.
+ *  - 작업 폴더의 같은 안내문을 쓰고, 어떤 AI 가 답했는지 화면에 알려 줍니다.
+ */
+async function aiFallback(ai, root, ctx, b, prev) {
+  const prompt = cliConnect.buildPrompt(b.message, ctx);
+  const messages = [{ role: 'user', content: prompt }];
+  let order = [];
+  try { const d = await ai.diagnose(root); order = d.ready.slice(); if (d.default && order.includes(d.default)) order = [d.default].concat(order.filter(x => x !== d.default)); } catch (e) { order = []; }
+  if (!order.length) {
+    return Object.assign({}, prev, {
+      ok: false,
+      error: prev.error || 'no-ai',
+      message: 'AI 가 아직 연결되지 않았습니다. 위의 「AI 연결 가이드」에서 무료 로컬 AI(Ollama)나 API 키를 한 번만 설정하면 여기서 바로 대화할 수 있습니다.',
+      prevError: prev.error || '',
+      needsSetup: true,
+    });
+  }
+  const tried = [];
+  for (const id of order) {
+    const r = await ai.complete(id, root, { messages });
+    if (r.ok) {
+      const def = ai.byId(id) || {};
+      return Object.assign({}, r, { fallbackFrom: prev.error || prev.cli || '', note: prev.error === 'no-cli' ? '공식 CLI 대신 ' + (def.label || id) + ' 로 답했습니다.' : '' });
+    }
+    tried.push({ id, error: r.message || r.error });
+  }
+  return {
+    ok: false,
+    error: 'all-failed',
+    message: '연결된 AI 가 모두 응답하지 않았습니다.',
+    details: tried,
+  };
+}

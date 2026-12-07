@@ -668,9 +668,12 @@ console.log('완료: 슬라이드를 고쳤습니다.');
     assert.strictEqual(await page.locator('.tray-chat-fab').count(), 1, '대화창 열기 버튼');
     await page.locator('.tray-chat-fab').click();
     await page.waitForSelector('.tray-chat.open');
-    await page.waitForFunction(() => /연결|감지/.test(document.querySelector('.tc-badge').textContent), null, { timeout: 8000 });
-    assert.ok(/감지|연결/.test(await page.locator('.tc-badge').textContent()), await page.locator('.tc-badge').textContent());
-    assert.strictEqual(await page.locator('.tc-sel option').count(), 1, 'CLI 선택');
+    await page.waitForFunction(() => /연결|감지|준비/.test(document.querySelector('.tc-badge').textContent), null, { timeout: 8000 });
+    assert.ok(/연결|감지|준비/.test(await page.locator('.tc-badge').textContent()), await page.locator('.tc-badge').textContent());
+    // 선택 목록: 공식 CLI 가 첫 번째(선택됨)이고, 무료 로컬·API 키 AI 도 함께 보인다
+    const firstOpt = await page.locator('.tc-sel option').first().textContent();
+    assert.match(firstOpt, /CLI/, 'CLI 가 기본 선택: ' + firstOpt);
+    assert.ok(await page.locator('.tc-sel option').count() >= 6, '무료 AI·API 키 AI 선택지');
     await page.locator('.tc-input').fill('2번 슬라이드를 더 임팩트 있게 고쳐 줘');
     await page.locator('.tc-btn.primary').click();
     await page.waitForFunction(() => /완료/.test(document.querySelector('.tc-list').textContent), null, { timeout: 20000 });
@@ -686,22 +689,33 @@ console.log('완료: 슬라이드를 고쳤습니다.');
   }
 });
 
-test('AI 대화창: CLI 가 없어도 깨지지 않고 설치 안내를 보여 준다', async () => {
+test('AI 대화창: AI 가 없어도 깨지지 않고 연결 가이드로 안내한다', async () => {
   const saved = {};
   for (const k of ['TRAY_CLI_BIN_CLAUDE', 'TRAY_CLI_BIN_CODEX', 'TRAY_CLI_BIN_GEMINI']) { saved[k] = process.env[k]; delete process.env[k]; }
+  const oldPath = process.env.PATH;
+  process.env.PATH = '';   // CLI 도, 로컬 AI 도 없는 상황
   try {
     const page = await browser.newPage({ locale: 'ko-KR', viewport: { width: 1200, height: 800 } });
     await page.goto(url + '/?doc=sample-report'); await page.waitForSelector('.tray-chat-fab', { timeout: 8000 });
     await page.locator('.tray-chat-fab').click();
-    await page.waitForFunction(() => /CLI 없음|없음/.test(document.querySelector('.tc-badge').textContent), null, { timeout: 8000 });
-    assert.ok(/설치 안내/.test(await page.locator('.tc-hint').textContent()), await page.locator('.tc-hint').textContent());
-    assert.ok((await page.locator('.tc-inst').count()) >= 3, '설치 명령 3종');
+    await page.waitForFunction(() => /AI 연결 필요|연결/.test(document.querySelector('.tc-badge').textContent), null, { timeout: 8000 });
+    assert.match(await page.locator('.tc-hint').textContent(), /AI 연결 가이드|연결되지 않았습니다/);
+    // 연결이 없어도 보내기는 안내 카드로 이어진다
     await page.locator('.tc-input').fill('안녕');
     await page.locator('.tc-input').press('Enter');
     await page.waitForTimeout(600);
-    assert.ok(/CLI 가 필요합니다|설치/.test(await page.locator('.tc-list').textContent()));
+    assert.match(await page.locator('.tc-list').textContent(), /AI 를 먼저 연결해 주세요|연결/);
+    // 안내 카드의 버튼 → AI 연결 가이드(무료 로컬 + API 키 제공자 카드)
+    await page.locator('.tc-list .tc-btn.primary').click();
+    await page.waitForSelector('#tray-ai-guide', { timeout: 8000 });
+    assert.ok(await page.locator('#tray-ai-guide .ag-card').count() >= 6, '제공자 카드');
+    assert.ok(await page.locator('#tray-ai-guide [data-provider="ollama"]').count() === 1, '무료 로컬 AI');
+    assert.ok(await page.locator('#tray-ai-guide [data-provider="openai"]').count() === 1, 'API 키 AI');
     await page.close();
-  } finally { for (const k in saved) if (saved[k] != null) process.env[k] = saved[k]; }
+  } finally {
+    process.env.PATH = oldPath;
+    for (const k in saved) if (saved[k] != null) process.env[k] = saved[k];
+  }
 });
 
 // ───────────────── 영상: TRAY Cut 통합 ─────────────────
@@ -773,6 +787,93 @@ test('영상: /cut/ 화면은 Office 출처이고, 새 프로젝트 만들 수 �
   assert.strictEqual(await frame.locator('#project').inputValue(), '새로 만든 영상');
   assert.deepStrictEqual(errs, []);
   await page.close();
+});
+
+// ───────────────── 접근(빈 작업 폴더) · AI 연결 가이드 · 튜토리얼 ─────────────────
+test('접근: 문서·시트가 없어도 시작 화면 카드로 들어가 템플릿으로 새로 만든다', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tray-empty-'));
+  const s2 = createServer({ workspace: new ops.Workspace(dir) });
+  const u2 = (await s2.listen(0)).url;
+  const page = await browser.newPage({ locale: 'ko-KR', viewport: { width: 1400, height: 900 } });
+  const errs = []; consoleGuard(page, errs);
+  try {
+    await page.goto(u2 + '/?tour=0');
+    await page.waitForSelector('.home-card');
+    // 목록이 비어 있어도 카드는 새로 만들 수 있는 화면으로 연결된다(예전에는 href="#" 라 아무 일도 없었다)
+    assert.deepStrictEqual(await page.$$eval('.home-card', els => els.map(e => e.getAttribute('href'))),
+      ['/?deck=', '/?doc=', '/?sheet=', '/?cut='], '카드 링크');
+
+    // 코글
+    await page.locator('.home-card').nth(1).click();
+    await page.waitForURL(/\?doc=/); await page.waitForSelector('.ou-empty');
+    assert.match(await page.locator('.ou-empty h2').textContent(), /문서가 없습니다/);
+    await page.locator('.ou-empty-card').first().click();
+    await page.waitForSelector('.kg-page', { timeout: 20000 });
+    assert.ok(fs.existsSync(path.join(dir, '보고서.kg.html')), '보고서.kg.html 생성');
+
+    // 코셀
+    await page.goto(u2 + '/?tour=0'); await page.waitForSelector('.home-card');
+    await page.locator('.home-card').nth(2).click();
+    await page.waitForURL(/\?sheet=/); await page.waitForSelector('.ou-empty');
+    await page.locator('.ou-empty-card').first().click();
+    await page.waitForSelector('.cs-cell', { timeout: 20000 });
+    assert.ok(fs.existsSync(path.join(dir, '예산.cs.html')), '예산.cs.html 생성');
+
+    // 코드포인트 — /?deck= 은 시작 화면이 아니라 편집기를 연다
+    await page.goto(u2 + '/?deck=&tour=0');
+    await page.waitForSelector('.editor .ou-empty', { timeout: 10000 });
+    await page.locator('.ou-empty-card').first().click();
+    await page.waitForSelector('.thumb', { timeout: 15000 });
+    assert.strictEqual(fs.readdirSync(dir).filter(f => f.endsWith('.tp.html')).length, 1, '발표 파일 1개');
+    assert.deepStrictEqual(errs, []);
+  } finally { await page.close(); await s2.close(); }
+});
+
+test('AI 연결 가이드: 무료 로컬·API 키 카드 · 연결 테스트 안내 · ?ai=1 로 바로 열기', async () => {
+  const page = await browser.newPage({ locale: 'ko-KR', viewport: { width: 1280, height: 900 } });
+  const errs = []; consoleGuard(page, errs);
+  try {
+    await page.goto(url + '/?ai=1&tour=0');
+    await page.waitForSelector('#tray-ai-guide', { timeout: 10000 });
+    assert.ok(await page.locator('#tray-ai-guide .ag-card').count() >= 6, '제공자 카드 6종 이상');
+    for (const id of ['ollama', 'lmstudio', 'openai', 'anthropic', 'gemini']) {
+      assert.strictEqual(await page.locator(`#tray-ai-guide [data-provider="${id}"]`).count(), 1, id + ' 카드');
+    }
+    // 꺼져 있는 로컬 서버는 이유와 해결책을 보여 준다
+    await page.locator('#tray-ai-guide [data-provider="ollama"] .ag-btn').first().click();
+    await page.waitForFunction(() => /연결 실패|연결됨|실행|ECONNREFUSED|응답/.test(document.querySelector('#tray-ai-guide [data-provider="ollama"] .ag-result').textContent), null, { timeout: 15000 });
+    const res = await page.locator('#tray-ai-guide [data-provider="ollama"] .ag-result').textContent();
+    assert.match(res, /연결|실행|응답|ECONNREFUSED/, res);
+    await page.locator('#tray-ai-guide .ag-x').click();
+    assert.strictEqual(await page.locator('#tray-ai-guide').count(), 0, '닫기');
+    assert.deepStrictEqual(errs, []);
+  } finally { await page.close(); }
+});
+
+test('튜토리얼: 첫 실행에 뜨고, 건너뛰기 뒤 도움말 버튼으로 다시 시작된다', async () => {
+  const page = await browser.newPage({ locale: 'ko-KR', viewport: { width: 1280, height: 860 } });
+  const errs = []; consoleGuard(page, errs);
+  try {
+    await page.goto(url + '/');
+    await page.waitForSelector('.tour-card', { timeout: 10000 });
+    assert.strictEqual(await page.locator('.tour-root').isVisible(), true);
+    const first = await page.locator('.tour-card h3').textContent();
+    assert.ok(first.length > 0);
+    await page.locator('.tour-btn.primary').click();          // 다음
+    await page.waitForTimeout(400);
+    assert.match(await page.locator('.tour-step').textContent(), /^2 \/ /);
+    await page.keyboard.press('Escape');                       // 건너뛰기
+    await page.waitForTimeout(300);
+    assert.strictEqual(await page.locator('.tour-root').isVisible(), false);
+    // 도움말 버튼 → 튜토리얼 목록 → 다시 시작
+    await page.locator('.tour-help').click();
+    await page.waitForSelector('.tour-menu:not([hidden])');
+    assert.ok(await page.locator('.tour-mi').count() >= 6, '화면별 튜토리얼 + AI 연결 가이드');
+    await page.locator('.tour-mi').first().click();
+    await page.waitForTimeout(600);
+    assert.strictEqual(await page.locator('.tour-root').isVisible(), true);
+    assert.deepStrictEqual(errs, []);
+  } finally { await page.close(); }
 });
 
 (async () => {

@@ -132,15 +132,36 @@ The local server exposes the same operations, which is convenient from another p
 /api/doc/{list,read,write,new,assets,outline,blocks,validate,schema,block/*,vars,undo,history,export,check,shot}
 /api/sheet/{list,read,write,new,outline,get,set,rows,cols,sheet,tag,calc,validate,check,undo,history,export,shot,schema}
 /api/cut/{list,read,write,new,validate,schema,delete,info,start,stop,doctor}
+/api/ai/{providers,diagnose,test,settings,chat}
 ```
 
 Writes are JSON only, paths are resolved inside the workspace, and the server rejects
 requests whose `Host` or `Origin` is not loopback.
 
+### /api/ai — the chat's model connections
+
+```
+GET  /api/ai/providers           provider list (keys masked) + CLI status
+GET  /api/ai/diagnose            every provider with ready / needs-key / offline
+POST /api/ai/test                {id, key?, base?, model?} → {ok, models, latency, error, hint}
+POST /api/ai/settings            {id, key?, base?, model?, default?} → saved, masked
+POST /api/ai/chat                {message, kind?, name?, provider?} or {cli:"cli"}
+```
+
+Providers: `ollama` and `lmstudio` (free, local), `openai`, `anthropic`, `gemini`,
+`custom` (any OpenAI-compatible `base`). Keys live in `<workspace>/.tray/ai.json` with mode
+600 and are never returned — only `hasKey` and a mask. `/api/ai/chat` falls back from the
+official CLI to any ready provider, and answers `{ok:false, needsSetup:true}` with a guide
+message when nothing is connected.
+
 ## In-app chat
 
-The panel in the bottom right corner (Ctrl+J) talks to the official CLI you connected. Ask
-in plain language ("make slide 3 hit harder", "halve the budget sheet's share column"); the
-CLI edits the file, the app reloads and the change appears immediately. If no CLI is
-installed the panel shows the install command for Claude Code, Codex and Gemini CLI instead
-of failing.
+The panel in the bottom right corner (Ctrl+J) talks to **any connected model**: a free local
+AI (Ollama · LM Studio), an API key (OpenAI · Anthropic · Gemini), an OpenAI-compatible
+server, or an official CLI. Ask in plain language ("make slide 3 hit harder", "halve the
+budget sheet's share column"); the model edits the file, the app reloads and the change
+appears immediately.
+
+The **AI setup guide** (panel button, `?ai=1`, or File → AI setup guide) tests each provider
+in one click. If nothing is connected the chat opens a guide card with the two ways to get
+started instead of failing, and the reply still lands as a normal message.

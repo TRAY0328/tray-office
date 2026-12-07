@@ -14,13 +14,28 @@ const ops = require('../server/ops.js');
 let server, win, baseUrl;
 
 function seedWorkspace() {
-  const dir = process.env.TRAY_WORKSPACE || path.join(app.getPath('documents'), 'TRAY Office');
-  fs.mkdirSync(dir, { recursive: true });
+  const wanted = process.env.TRAY_WORKSPACE || path.join(app.getPath('documents'), 'TRAY Office');
   const tpl = path.join(__dirname, '..', 'workspace-template');
-  if (fs.existsSync(tpl) && !fs.readdirSync(dir).some(f => f.endsWith('.tp.html') || f.endsWith('.kg.html') || f.endsWith('.cs.html') || f.endsWith('.cut.html'))) {
-    for (const f of fs.readdirSync(tpl)) fs.cpSync(path.join(tpl, f), path.join(dir, f), { recursive: true });
+  const fill = dir => {
+    if (!fs.existsSync(tpl)) return;
+    // 파일마다 빠진 것만 복사합니다.
+    //  (예전 버전에서 이미 폴더를 만들어 둔 사용자도 새 템플릿을 받을 수 있도록)
+    for (const f of fs.readdirSync(tpl)) {
+      const src = path.join(tpl, f), dst = path.join(dir, f);
+      try { if (!fs.existsSync(dst)) fs.cpSync(src, dst, { recursive: true }); } catch (e) { /* 하나 실패해도 나머지는 복사 */ }
+    }
+  };
+  try {
+    fs.mkdirSync(wanted, { recursive: true });
+    fill(wanted);
+    return wanted;
+  } catch (e) {
+    // 문서 폴더에 쓸 수 없으면(권한·OneDrive 잠금 등) 앱 전용 폴더로 물러섭니다.
+    const fallback = path.join(app.getPath('userData'), 'TRAY Office');
+    try { fs.mkdirSync(fallback, { recursive: true }); fill(fallback); } catch (e2) { /* 아래에서 안내 */ }
+    dialog.showMessageBox({ type: 'warning', title: 'TRAY Office', message: '문서 폴더를 쓸 수 없어 앱 폴더에 작업 공간을 만들었습니다.', detail: fallback + '\n\n' + String(e && e.message || e) });
+    return fallback;
   }
-  return dir;
 }
 
 async function start() {
@@ -40,10 +55,12 @@ async function start() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: '파일', submenu: [
       { label: '시작 화면 (발표/문서/시트/영상 선택)', click: () => win.loadURL(baseUrl) },
-      { label: '새 발표(코드포인트) 화면', click: () => win.loadURL(baseUrl + '/?deck=') },
-      { label: '새 문서(코글) 화면', click: () => win.loadURL(baseUrl + '/?doc=') },
-      { label: '새 시트(코셀) 화면', click: () => win.loadURL(baseUrl + '/?sheet=') },
-      { label: '새 영상(TRAY Cut) 화면', click: () => win.loadURL(baseUrl + '/?cut=') },
+      { label: '코드포인트 (새 발표)', click: () => win.loadURL(baseUrl + '/?deck=') },
+      { label: '코글 (새 문서)', click: () => win.loadURL(baseUrl + '/?doc=') },
+      { label: '코셀 (새 시트)', click: () => win.loadURL(baseUrl + '/?sheet=') },
+      { label: 'TRAY Cut (새 영상)', click: () => win.loadURL(baseUrl + '/?cut=') },
+      { type: 'separator' },
+      { label: 'AI 연결 가이드', click: () => win.loadURL(baseUrl + '/?ai=1') },
       { label: '영상 편집 화면을 기본 브라우저로 열기', click: () => shell.openExternal(baseUrl + '/?cut=') },
       { label: '작업 폴더 열기', click: () => shell.openPath(ws.root) },
       { type: 'separator' }, { role: 'quit', label: '끝내기' }] },
