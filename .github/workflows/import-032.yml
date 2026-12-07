@@ -1,0 +1,29 @@
+name: import-032
+
+# Temporary: unpacks the uploaded change set onto main, then removes itself
+# from history in the next commit (deleted by hand right after the run).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the change set
+        run: |
+          set -e
+          git config user.name "TRAY0328"
+          git config user.email "tray0328@users.noreply.github.com"
+          unzip -q -o tray-office-032.zip -d .
+          rm -f tray-office-032.zip
+          git add -A
+          git status --short
+          git commit -m "Fix empty-workspace access, add AI setup guide and tutorial"
+          git push origin HEAD:main
