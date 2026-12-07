@@ -1,0 +1,33 @@
+name: attach-assets-032
+
+# Temporary: takes the Windows build artifact from run 47865076393 and attaches
+# the two exe files and SHA256SUMS.txt to the v0.3.2 release. Deleted right after.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the Windows build artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download 47865076393 --repo "$GITHUB_REPOSITORY" --name tray-office-windows --dir dist
+
+      - name: Rename to the release asset names and hash
+        run: |
+          mv "dist/TRAY Office Setup 0.3.2.exe" "dist/TRAY-Office-Setup-0.3.2.exe"
+          mv "dist/TRAY Office 0.3.2.exe" "dist/TRAY-Office-Portable-0.3.2.exe"
+          ( cd dist && sha256sum *.exe > SHA256SUMS.txt )
+          cat dist/SHA256SUMS.txt
+          ls -l dist
+
+      - name: Attach to the v0.3.2 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.3.2 "dist/TRAY-Office-Setup-0.3.2.exe" "dist/TRAY-Office-Portable-0.3.2.exe" "dist/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" --clobber
