@@ -57,19 +57,23 @@ The app is the renderer. The file is the product.
 
 **Windows 10/11, no account needed**
 
-- Installer: [TRAY-Office-Setup-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Setup-0.3.1.exe) (82.8 MB)
-- Portable: [TRAY-Office-Portable-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Portable-0.3.1.exe) (82.5 MB)
+- Installer: [TRAY-Office-Setup-0.3.2.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.2/TRAY-Office-Setup-0.3.2.exe) (82.8 MB)
+- Portable: [TRAY-Office-Portable-0.3.2.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.2/TRAY-Office-Portable-0.3.2.exe) (82.6 MB)
 
 Both builds are unsigned, so SmartScreen shows a warning on first launch: **More info**,
 then **Run anyway**. The installer lets you choose the folder and creates a desktop
 shortcut; the portable file needs no installation.
 
-The 0.3.1 build covers slides, documents, spreadsheets and video, and its interface speaks
-English on non-Korean systems and Korean on Korean ones. The video editor's **Captions** tab
+The 0.3.2 build covers slides, documents, spreadsheets and video, and its interface speaks
+English on non-Korean systems and Korean on Korean ones. Every editor opens from an empty
+workspace, each one offers templates to start from, and the chat panel's **AI setup guide**
+connects a free local model (Ollama, LM Studio), an API key (OpenAI, Anthropic, Gemini) or an
+OpenAI-compatible server; a first-run interactive tutorial walks through the real UI. The video
+editor's **Captions** tab
 transcribes a clip locally with whisper.cpp once the recognition model and the whisper binary
 are installed — neither is bundled, and the tab says which one is missing. Video preview and
 render need `ffmpeg` on `PATH`; see [docs/i18n.md](docs/i18n.md) for the language rules and the
-[release notes](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.1) for the caption
+[release notes](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.2) for the caption
 setup and what is not translated yet.
 
 **From source**
@@ -256,6 +260,7 @@ The details and the method are in [`PERFORMANCE.md`](PERFORMANCE.md).
 
 - **0.3** (released): video editor in the app, English interface, language switch, currency codes in sheets.
 - **0.3.1** (released): captions in the video editor (local whisper.cpp), refreshed TRAY Cut copy.
+- **0.3.2** (released): empty-workspace access fixed, template pickers, AI setup guide, interactive tutorial.
 - **0.4**: section-level orientation, `.docx` math as OMML, sheet charts in XLSX, spreadsheet pivots.
 - **0.5**: real-time collaboration over the local server, shared workspaces, mobile viewer.
 - Later: plugin-free template gallery, PDF import, a signed installer.

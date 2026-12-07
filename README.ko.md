@@ -46,17 +46,20 @@ DOM만 쓰고, 외부 CDN·폰트·API 호출 없이 오프라인에서 그대�
 
 **Windows 10/11, 계정 필요 없음**
 
-- 설치본: [TRAY-Office-Setup-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Setup-0.3.1.exe) (82.8 MB)
-- 포터블: [TRAY-Office-Portable-0.3.1.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.1/TRAY-Office-Portable-0.3.1.exe) (82.5 MB)
+- 설치본: [TRAY-Office-Setup-0.3.2.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.2/TRAY-Office-Setup-0.3.2.exe) (82.8 MB)
+- 포터블: [TRAY-Office-Portable-0.3.2.exe](https://github.com/TRAY0328/tray-office/releases/download/v0.3.2/TRAY-Office-Portable-0.3.2.exe) (82.6 MB)
 
 서명이 없어 첫 실행 때 SmartScreen 경고가 뜹니다. **추가 정보 → 실행**을 누르면 됩니다.
 
-0.3.1 빌드는 발표·문서·시트·영상을 담고 있고, 한국어 시스템에서는 한국어로, 그 밖에서는
-영어로 동작합니다. 영상 편집기의 **자막** 탭은 인식 모델과 whisper 바이너리가 설치되어 있으면
+0.3.2 빌드는 발표·문서·시트·영상을 담고 있고, 한국어 시스템에서는 한국어로, 그 밖에서는
+영어로 동작합니다. 빈 작업 폴더에서도 모든 편집기가 바로 열리고, 편집기마다 템플릿을 골라
+시작할 수 있으며, 대화창의 **AI 연결 가이드**에서 무료 로컬 AI(Ollama·LM Studio), API 키
+(OpenAI·Anthropic·Gemini), OpenAI 호환 서버를 연결합니다. 첫 실행에는 실제 화면을 짚어 주는
+인터랙티브 튜토리얼이 뜨고, 영상 편집기의 **자막** 탭은 인식 모델과 whisper 바이너리가 설치되어 있으면
 whisper.cpp로 로컬에서 받아쓰기를 합니다(둘 다 동봉되지 않고, 탭이 무엇이 없는지 그대로 알려 줍니다).
 영상 미리보기·렌더에는 `ffmpeg`가 `PATH`에 있어야 합니다. 언어 규칙은
 [docs/i18n.md](docs/i18n.md), 받아쓰기 준비 절차와 아직 번역하지 않은 부분은
-[릴리스 노트](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.1)에 정리해 두었습니다.
+[릴리스 노트](https://github.com/TRAY0328/tray-office/releases/tag/v0.3.2)에 정리해 두었습니다.
 
 **소스에서 실행**
 
